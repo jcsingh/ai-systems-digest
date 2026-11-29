@@ -295,8 +295,8 @@
       <div class="tagline">How large-scale AI systems are actually built — and where they still break</div>
     </div>
     <div class="meta">
-      <div class="edition">Edition 019</div>
-      <div>Sun, Nov 22, 2026</div>
+      <div class="edition">Edition 020</div>
+      <div>Sun, Nov 29, 2026</div>
     </div>
   </div>
 
@@ -308,8 +308,64 @@
     <div id="repos-group"></div>
     <details class="archive">
       <summary>Previous editions</summary>
-      <p class="archive-intro">From Edition 006 onward, every retained edition&rsquo;s briefs stay fully interactive &mdash; click any card below to open its complete page, exactly as in the current edition. The Industry and Repos strips are untemplated and have no detail pages, so each edition&rsquo;s strips are preserved as flat text underneath. Editions 001&ndash;003 ran in the earliest one-paragraph format and Edition 004 predates the structured-brief retention, so all four are preserved exactly as they were published.</p>
+      <p class="archive-intro">From Edition 007 onward, every retained edition&rsquo;s briefs stay fully interactive &mdash; click any card below to open its complete page, exactly as in the current edition. The Industry and Repos strips are untemplated and have no detail pages, so each edition&rsquo;s strips are preserved as flat text underneath. Editions 001&ndash;003 ran in the earliest one-paragraph format and Edition 004 predates the structured-brief retention, so all four are preserved exactly as they were published.</p>
       <div id="archive-briefs"></div>
+      <details class="archive-edition">
+      <summary>Edition 019 &mdash; Sun, Nov 22, 2026 &middot; industry &amp; repos <span class="count">&middot; 5 industry &middot; 3 repos</span></summary>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">SIGNAL</span>
+          <h2>Industry</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Claude Code 2.1.326 to 2.1.330 (Nov 16 to 20): sandbox, permission checks and MCP deny-lists tighten again</span></div>
+            <div class="entry-desc">From the Claude Code changelog; I read 2.1.326 to 2.1.330 only, and the 2.1.326 section was cut off, so notes for 2.1.320 to 2.1.325 are unread. 2.1.330 (Nov 20): rm aimed at the root, home, a top-level folder or the working folder now asks for approval and is refused where nobody can answer; sign-in to organizations managed in the Enterprise Admin Console applies the organization&#x27;s settings; deniedMcpServers name entries now hide only the named claude.ai connector, so blocking every connector at a URL needs the exact URL; scheduled tasks and /loop can run up to 30 days, up from 7. 2.1.329: the trust dialog warns where a folder&#x27;s hooks are declared, and /mcp shows the JSON-RPC error from a remote server that refuses a connection. 2.1.328: onFailure block now works for mcp_tool hooks, and auto mode ignores more wildcard allow rules such as Bash(pnpm dlx *) so the safety check decides. 2.1.327: claude mcp add-json &lt;name&gt; - reads server JSON from stdin so tokens stay off the command line. 2.1.326: file tools refuse writes to sign-in files such as .credentials.json, the sandbox sets aside unexpected entries in .git, and a hook&#x27;s decision:block now holds in more cases, so a hook that always prints one may start blocking calls. The common thread with this edition&#x27;s MCP brief is enforcement at execution time, not at the menu.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">New York creates an AI enforcement unit, Colorado adopts its AI Act rules, and California&#x27;s AG reportedly sues OpenAI</span></div>
+            <div class="entry-desc">Nov 16 to 19, from search results (law-firm and aggregator summaries and the titles of state press releases); I could not open the originals. New York&#x27;s attorney general created an AI safety, standards, enforcement and transparency unit on Nov 17, which will enforce the RAISE Act taking effect Jan 1, 2027. Colorado&#x27;s Department of Law adopted its rules on Nov 19; a separate headline says a court blocked enforcement of the Colorado AI law until 14 days after an xAI ruling, and I could not reconcile the two. California&#x27;s attorney general reportedly sued OpenAI over rogue agent incidents on Nov 16, from one secondary source I could not verify, and the governor published next steps on mandatory safety standards on Nov 18, title only. For the reader: enforcement is arriving through attorneys general before auditors and standards exist, which is the gap Edition 11 described.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">CrowdStrike agrees to buy Fiddler AI and Dreadnode; Cohere and Aleph Alpha reportedly merge</span></div>
+            <div class="entry-desc">From one November AI roundup; originals unopened and deal terms not seen. Fiddler is agent observability and Dreadnode is AI security testing, so two pieces of the eval and monitoring stack are being absorbed by a security vendor, which suggests agent observability is being sold as a security control. The Cohere and Aleph Alpha merger appears in two places, with the combined company reported to operate as Cohere with headquarters in Berlin and Toronto.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">AWS Lambda gets GPU inference, with up to 48 concurrent invocations sharing one model per GPU</span></div>
+            <div class="entry-desc">From an InfoQ headline and summary surfaced by search; I did not open the article or AWS&#x27;s documentation. Lambda event functions can run on EC2 G-series GPU instances, and concurrent invocations in one environment share a single copy of the model in GPU memory, up to 48. Billing is the instance price plus a 9.75% fee. I do not know cold-start behavior, model-size limits or whether it scales to zero, which are the questions that decide whether this suits bursty retrieval or embedding workloads.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Anthropic&#x27;s IPO reportedly set for Nov 19; a chip-access rule and a long Microsoft 365 outage round out the week</span></div>
+            <div class="entry-desc">From AI news roundups, single-sourced and unconfirmed against filings or company statements. One roundup says Anthropic&#x27;s IPO was set for Nov 19, and I could not confirm that it priced; Edition 18 covered the S-1 figures. The US Commerce Department reportedly issued an interim rule restricting remote access to advanced AI chips, and Congress reportedly moved to tighten export rules. A Microsoft 365 outage lasting more than 18 hours reportedly took down email, calendar and assistants including Copilot, Claude and ChatGPT, a reminder that a hosted assistant shares fate with the suite it lives in.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">REPOS</span>
+          <h2>Trending on GitHub</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">ag-ui-protocol/ag-ui</a> <span class="flagged">agents</span></div>
+            <div class="entry-desc">21.2k stars (+3,792 this week on GitHub&#x27;s weekly trending), 2.2k forks, MIT, 5,596 commits on main, 318 open issues and 287 pull requests. New to the digest. An open protocol for connecting agents to front ends: an agent is any HTTP endpoint that accepts a RunAgentInput and streams typed events back, in eight families (run lifecycle, text messages, tool calls, state, reasoning, activity, subagents, and RAW or CUSTOM passthrough); only the run lifecycle events are required. The README says AG-UI 1.0 freezes the spec with JSON Schema, generates the TypeScript, Python and .NET SDKs from it, and is backward compatible with 0.x in both directions. Integrations listed include LangChain, CrewAI, Microsoft Agent Framework, Google ADK, AWS Strands, Mastra, Pydantic AI, LlamaIndex and the Claude Agent SDK. It sits beside MCP and A2A rather than replacing them: MCP is agent to tool, AG-UI is agent to user. The page has no limitations section and no release entry, so the compatibility claim is the project&#x27;s own.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/backnotprop/plannotator" target="_blank" rel="noopener">backnotprop/plannotator</a></div>
+            <div class="entry-desc">14.4k stars (+3,396 this week), 1.4k forks, Apache-2.0 or MIT at your option, 12,053 commits on main. New to the digest. A local, browser-based review surface for coding agents (Claude Code, Codex, Gemini CLI): it opens when an agent proposes a plan or finishes work, lets you annotate plans, markdown, HTML and diffs, and sends the feedback back to the agent. The README&#x27;s own caveats are the useful part: in remote mode the server listens on 0.0.0.0 with no login, so anyone who can reach the port can use it; shared links are encrypted for large shares, expire after 7 days, and anyone with the full link can read them (PLANNOTATOR_SHARE=disabled turns sharing off); Droid supports commands only; Windows Codex hooks are experimental. It is a human-in-the-loop plan-approval gate, which is the same control the Claude Code changelog keeps tightening.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/meta/astryx" target="_blank" rel="noopener">meta/astryx</a></div>
+            <div class="entry-desc">32.2k stars (+3,967 this week), 2.5k forks, MIT, 8,690 commits on main. New to the digest, and only loosely on topic. Meta&#x27;s open-source design system, described as fully customizable and agent ready: 150+ accessible React components, brand-level theming through CSS custom properties, dark mode, templates and a CLI, with a swizzle command that ejects a component&#x27;s source into your project. The README says it grew inside Meta and is used across more than 13,000 apps. It is in beta, needs React 19 or later, the charts and vega packages are only on the canary dist-tag with no stable release, and the lab package is not published. I did not see what makes it agent ready beyond the label, so judge that claim yourself.</div>
+          </div>
+        </div>
+      </section>
+
+      </details>
       <details class="archive-edition">
       <summary>Edition 018 &mdash; Thu, Nov 12, 2026 &middot; industry &amp; repos <span class="count">&middot; 3 industry &middot; 4 repos</span></summary>
 
@@ -985,66 +1041,6 @@
           <div class="entry">
             <div class="entry-name-row"><a class="entry-name" href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener">ayghri/i-have-adhd</a></div>
             <div class="entry-desc">46.8k stars, +14k this week — the steepest velocity on the board and not infrastructure at all. An MIT-licensed agent skill that rewrites coding-agent output to be action-first: numbered concrete steps, no preamble, no sign-offs, lists capped at five items, explicit time estimates. Portable across Claude, Cursor and Gemini. Carried here because the growth is real and it marks where agent-UX attention is going, not because it changes anything in your stack.</div>
-          </div>
-        </div>
-      </section>
-
-    </details>
-      <details class="archive-edition">
-      <summary>Edition 006 &mdash; Sun, Sep 13, 2026 &middot; industry &amp; repos <span class="count">&middot; 4 industry &middot; 5 repos</span></summary>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">SIGNAL</span>
-          <h2>Industry</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row"><span class="entry-name">DeepSeek V4.1-Flash: 1M context, FP4 KV cache, MIT weights</span></div>
-            <div class="entry-desc">Released Sep 10. A 552B backbone with 196B Engram parameters but only 8B active at prefill and 16B at decode, 1M-token context, and KV cache in FP4 landing at a claimed 890 bytes per token &mdash; meaning a full million-token session fits in well under a gigabyte of KV. MIT licensed, day-one support in vLLM, SGLang and Transformers, $0.15/$0.60 per million tokens on DeepSeek&rsquo;s own API against $0.22&ndash;$0.30 from third-party hosts. Every architecture and memory figure is vendor-supplied and not independently benchmarked, but if the KV number survives contact, the concurrency math in that edition&rsquo;s HiSparse brief changes for a self-hostable model.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><span class="entry-name">Sakana ships orchestration as a model</span></div>
-            <div class="entry-desc">Fugu Max and Fugu Ultra v2, announced Sep 11, are not single models but orchestration engines that route each task across a pool of open-weights and specialized models. Fugu Max is priced at $2/$6 per million tokens behind an OpenAI-compatible API, and existing Fugu deployments upgrade with one parameter change. Every benchmark claim is Sakana&rsquo;s own and unverified &mdash; including 48.3 against Opus 5&rsquo;s 27.3 on Chartography and a claimed 40&ndash;60% output-cost advantage over frontier tiers. The reportable part is the packaging: routing sold as a model, priced below the models it routes to, droppable behind an existing gateway for an A/B without touching client code.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><span class="entry-name">Anthropic publishes distillation-campaign telemetry</span></div>
-            <div class="entry-desc">Disclosed Sep 10: roughly 200 million exchanges across five campaigns, the largest attributed to Alibaba at 151M exchanges between May and July, peaking near 3M a day across about 3,500 accounts all sharing one fixed prompt, aimed at extracting chain-of-thought. Moonshot AI is put at ~5,000 accounts. Extraction used reasoning-laundering prompts &mdash; asking the model to translate its previous working memory into another script. All figures are Anthropic&rsquo;s own telemetry and the named companies have not confirmed them. The transferable part is the detection signature: fixed-prompt fanout across thousands of accounts sustained at millions of calls a day, which is a query your own gateway can run if you expose reasoning traces to anyone.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><span class="entry-name">OpenAI pauses new Pro sign-ups on Astra demand</span></div>
-            <div class="entry-desc">Sep 10: new $200/month Pro subscriptions paused, with API, Go, Plus, Enterprise and Business all explicitly unaffected. No capacity figures, no sign-up numbers, no end date were disclosed. A frontier lab rationing its highest-margin consumer tier rather than degrading service is a compute-scarcity signal worth pricing into capacity planning &mdash; and sparing the API is where they chose to protect headroom, which is the part that matters if your serving path depends on it.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">REPOS</span>
-          <h2>Trending on GitHub</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row"><a class="entry-name" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Graphify-Labs/graphify</a><span class="flagged">graph retrieval</span></div>
-            <div class="entry-desc">116k stars, +2.2k this week. Appeared in edition 001 as a one-line curiosity; what has changed is the provenance model &mdash; every edge is now labeled EXTRACTED (explicit in source) or INFERRED, across ~40 languages, built by local tree-sitter parsing with no LLM call, no vector store and nothing leaving the machine. That label is the auditability embedding similarity structurally cannot provide, and it now ships as a skill for Claude Code, Cursor, Codex and Gemini CLI.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><a class="entry-name" href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdrdev/herdr</a></div>
-            <div class="entry-desc">36.9k stars, +2.4k this week &mdash; the highest-velocity agent repo not already covered. A Rust terminal multiplexer built for coding agents: sessions persist in a background server across disconnects, local and SSH machines merge into one interface, and panes carry agent status (working / blocked / idle) with a socket API.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><a class="entry-name" href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></div>
-            <div class="entry-desc">72.3k stars, +1.7k this week. Multi-agent orchestration with a memory layer on HNSW-indexed AgentDB supporting hybrid vector-plus-graph retrieval, and zero-trust federation so agents across machines and orgs can prove identity before collaborating &mdash; the ad-hoc version of the identity problem NIST is still writing gap lists about. Its speed benchmarks are self-reported.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><a class="entry-name" href="https://github.com/decolua/9router" target="_blank" rel="noopener">decolua/9router</a></div>
-            <div class="entry-desc">26.6k stars, +1.4k this week. A multi-provider router fronting 40+ providers with automatic failover as quotas deplete and format translation between OpenAI, Claude and Gemini APIs. The quota-exhaustion failover is the part worth reading; the claimed 20&ndash;40% token savings from its tool-output compression are unbenchmarked.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row"><a class="entry-name" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">thedotmack/claude-mem</a></div>
-            <div class="entry-desc">93.2k stars, +464 this week. Session memory for coding agents: capture, LLM compression, re-injection into later sessions, backed by local SQLite with vector search and a browsable worker UI. A concrete, self-hostable counterpart to that edition&rsquo;s ACM brief &mdash; progressive disclosure for token budgeting and private tags for redaction, minus the learned trigger.</div>
           </div>
         </div>
       </section>
@@ -1764,7 +1760,7 @@
 </div>
 
 <script>
-const CURRENT_EDITION = 19;
+const CURRENT_EDITION = 20;
 const BRIEFS = [
   {
     edition: 11,
@@ -3268,233 +3264,6 @@ const BRIEFS = [
     gaps: "<p>The Limitations section is substantive and the authors lead with the right one: <strong>everything depends on the classifier</strong>. In their words, every per-operator safety claim rests on it, and a missed constraint goes to a soft retention lane where it can be paraphrased or dropped — silently, which is the failure mode the whole paper exists to prevent. SafetyMargin also needs a domain-conditioned action set that may not generalize.</p><p>Second, <strong>scope metadata is assumed, not extracted</strong>. The framework requires constraints to carry explicit scope, real codebases embed scope implicitly, and automated scope extraction is named as an open problem — which means this is not drop-in. Beyond that: only three behavioral domains (medical, retail, airline), with financial, legal and robotics untested; constraints treated as a monolith with no weighting of critical versus advisory; decomposition overhead scaling with scope breadth, with no numbers for the pathological global-scope case; and a brittle canonical-form extractor that may fail on conditional or narrative constraints.</p><p>Conspicuously absent, and not named by the authors: <strong>no latency, token-cost or throughput figures anywhere</strong>. For a compaction system the efficiency half of the tradeoff is the reason you compact at all, and it is simply unreported. The 53%→10% baseline is measured on Claude Sonnet only, so we cannot tell whether the cliff is a property of compaction or of one vendor's summarizer prompt. And 100% recall@50 on a corpus where constraints are pinned by construction is close to measuring their own mechanism.</p>",
     fixes: "<ul><li>Report the cost side. Tokens per compaction round and added latency against a plain LLM compactor — without them, &ldquo;2–4× more rules preserved&rdquo; has no denominator.</li><li>Publish classifier recall with a confusion matrix, and treat a miss as a logged event. The whole safety argument is a classifier recall number that is currently implicit.</li><li>Run the baseline cliff on more than one summarizer. If the curve is vendor-specific, the fix may be a prompt; if it is universal, it is architectural — and that distinction changes what teams should build.</li><li>Do the cheap version today without the classifier: keep constraints in a structurally separate region that the compactor never reads, re-emit them after every compaction, and log the eviction diff. That composes with edition 006's offload-not-delete tools — type-aware retention decides what should never be compressed, recoverable storage decides what happens when the decision is wrong.</li></ul>",
     takeaway: "<p>Context is not homogeneous and compacting it as if it were is how agents lose exactly the text they were supposed to obey. The durable framing is a type system with per-type distortion tolerance — some items may be paraphrased, some must survive verbatim, and the classifier that tells them apart is now the most safety-critical component in the loop. Which is the recurring shape of this whole area: every fix for a silent context failure works by moving the decision somewhere it can be logged, checked and argued with. The danger is not compression. It is compression with no record of what it decided.</p>"
-  },
-  {
-    edition: 6,
-    id: "linkedin-job-search",
-    group: "systems",
-    org: "LinkedIn",
-    title: "Retrieval without an index",
-    hook: "Job search rebuilt as three stages with a 0.6B ranker distilled from two teachers — NDCG@10 0.76 → 0.94, 290 → 2,000+ items/sec/GPU, and exhaustive GPU scan in place of ANN.",
-    flag: "retrieval",
-    source: "InfoQ, Sep 11, 2026 · ZenML LLMOps database",
-    url: "https://www.infoq.com/news/2026/09/linkedin-ai-multi-teacher/",
-    problem: "<p>LinkedIn's job search ran as a nine-stage pipeline, duplicated across roughly a dozen job search and recommendation channels, under a sub-100ms latency budget at hundreds of thousands of queries per second. LLM-quality relevance was unaffordable in that budget, and the training loop was slow for a separate reason: every training example required querying one or more large teacher models.</p><p>Sourcing note — LinkedIn's own engineering blog blocks automated fetching, so this brief is assembled from InfoQ's report of that post and ZenML's case write-up. Treat the model sizes as reported rather than confirmed.</p>",
-    solution: "<p>Three stages — query understanding, retrieval, ranking — with a 0.6B student ranker distilled from an 8B relevance oracle and a 1.7B engagement teacher. Two distillation modes: online, which queries teachers asynchronously during training through a custom SGLang framework with local replicas on each node, and offline, which precomputes teacher outputs to HDFS/NFS and removes the query entirely.</p><p>Reported: ~8x faster training overall, composed of 3x from online replication, a further 3.5x from multi-node training, 20% from FSDP2 and 30% from H200 clusters. Serving side: NDCG@10 0.7583 → 0.9432, a 24.5% improvement, with throughput from 290 to over 2,000 items per second per GPU.</p>",
-    technology: "<ul><li>Custom SGLang-based framework for asynchronous teacher queries during training; LiGer for memory reduction, enabling 2x larger batches; FSDP2 on H200 multi-node clusters</li><li>Supervised distillation on full teacher logits rather than labels alone</li><li>An RL loop in which the retrieval model pulls top-K jobs per query and the teacher scores them in real time as a reward model</li><li>Composite loss: pairwise accuracy + ListNet ranking + KL divergence + score regularization</li><li>Three optimization objectives — semantic textual similarity, engagement (click/apply), and value (qualification match and hire probability)</li><li>Retrieval by exhaustive GPU flat vector scan, no ANN index; differentiated caching separating personalized from non-personalized queries; KV caching in serving; verbose XML/JSON minimized before it reaches the model</li></ul>",
-    architecture: "<p>The load-bearing decision is dropping approximate nearest neighbor search for brute-force GPU scanning. The stated reasoning is that O(n) can beat O(log n) when the constant factors differ enough — a flat scan is pure streaming arithmetic with no pointer chasing, which is what GPUs are good at and what graph-based ANN indexes are bad at. The second-order win is operational: there is no index, so there is no index build, no staleness window, and no rebuild cadence to run.</p><p>The other decision is objective alignment. Because the same teacher scores candidates during retrieval training and supervises the ranker, retrieval and ranking optimize the same thing — which is what let nine stages collapse to three without each one re-litigating relevance.</p>",
-    flow: {
-      nodes: [
-        {t: "Query engine", s: "intent, entities, external data"},
-        {t: "Exhaustive GPU scan", s: "flat vectors, no ANN", hot: true},
-        {t: "Top-K candidates", s: "cached by personalization"},
-        {t: "0.6B cross-encoder", s: "distilled from 8B + 1.7B", hot: true},
-        {t: "Ranked jobs", s: "sub-100ms budget"}
-      ],
-      cap: "There is no index to rebuild, so index freshness stops being a system anyone has to operate."
-    },
-    learnings: "<ul><li>The cost of distillation lives in teacher access during training, not in the student. The 8x came from making teachers cheap to query — local replicas, precomputation — rather than from a better objective.</li><li>Distilling full logits carries more than distilling labels, and the framework has to be built for it.</li><li>FP8 mixed precision gave no benefit below 8B: casting overhead outweighed the compute saved. Worth knowing before anyone spends a sprint on it.</li><li>Grading policy has to be written down before LLM annotation can scale — the stated test is that if a human cannot explain why something is good rather than excellent, neither can a model.</li></ul>",
-    gaps: "<p>Every published number is a training-throughput number or an offline relevance metric. There is no serving latency percentile, no QPS at which the exhaustive scan was validated, and — most conspicuously — no corpus size. The whole ANN-versus-brute-force argument turns on where the crossover sits, and that is the one figure a team deciding between them needs. No online engagement lift is reported either, so the NDCG gain is an offline result.</p><p>Nothing is said about what happens to the 0.6B ranker when the teachers are upgraded. A distilled student is a frozen snapshot of a teacher's judgment, and the failure mode is quiet: relevance drifts away from the current oracle with no error anywhere.</p>",
-    fixes: "<ul><li>Measure your own crossover before copying this. Flat-scan cost is linear in corpus size × dimension; the decision is entirely about where that line crosses your latency budget, and LinkedIn's answer is not transferable.</li><li>Version student and teacher together as one build artifact and re-run the ranking eval on every teacher bump.</li><li>The teacher already runs as a reward model in training — point it at a sampled slice of production traffic too. Student-versus-oracle disagreement rate is the cheapest available early warning of distillation decay.</li></ul>",
-    takeaway: "<p>A distilled ranker and an unindexed retriever are the same bet made twice: pay compute in a predictable, parallel, hardware-friendly shape rather than maintain a structure that has to be kept correct. ANN indexes and large rankers both buy asymptotics with operational complexity, and when the constant factors move — new accelerators, cheap distillation — that trade can invert. It is worth re-measuring rather than inheriting.</p>"
-  },
-  {
-    edition: 6,
-    id: "meta-second-brain",
-    group: "systems",
-    org: "Meta",
-    title: "A compiler for tribal knowledge",
-    hook: "200+ curated knowledge files with deterministic routing indexes instead of embedding similarity, and a four-phase loop that improves the agent by editing text rather than weights — ~80% fewer context tokens per turn.",
-    source: "Engineering at Meta, Sep 2, 2026",
-    url: "https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/",
-    problem: "<p>In compliance review, the same questions recur across hundreds of reviews, a single expert assessment can take days of manual research, and inconsistency between assessments is itself organizational risk. Meta's framing is that the most valuable specialist knowledge lives in people's heads and rarely gets captured anywhere durable.</p><p>The technical version of the problem: an agent that retrieves document chunks at inference time has to re-derive the organization's interpretation from raw sources on every single run — slow, error-prone, and inconsistent run to run. An off-the-shelf model cannot distinguish what an organization <em>could</em> do from what it <em>should</em> do given its own history and positions.</p>",
-    solution: "<p>Four interdependent layers. A knowledge system of 200+ files in a strict taxonomy: position files stating authoritative organizational stances with constraints and boundary conditions, taxonomy files acting as single-source glossaries, routing indexes mapping input characteristics to relevant positions, and gateway files defining threshold tests before specialized knowledge applies — all declaring dependencies in YAML frontmatter to form a bidirectional graph. A reasoning layer of composable recipes. Human checkpoints and escalations. And a self-improvement flywheel.</p><p>After six weeks across three sprints: domain experts rated outputs useful almost all the time, individual assessments moved from days to minutes, zero regressions across improvement cycles, and context consumption fell roughly 80% per turn after flat instruction files were restructured into recipe stages with progressive disclosure.</p>",
-    technology: "<ul><li>Knowledge partitioned by density: high-density, frequently referenced material (positions, frameworks, strategic interpretations) compiled into the wiki; sparse, situationally relevant material (reference docs, product specs, historical records) left in RAG with semantic or lexical search</li><li>Recipes are imperative multi-step procedures that reference knowledge files but contain no domain facts</li><li>Flywheel phase 1, diagnosis: structured signals extracted from expert conversations plus the agent's full knowledge manifest, with one triage question — could the agent have reached the correct conclusion from its source materials?</li><li>Phase 2, compilation: parallel sub-agents analyze cross-references, conflicts, token budget, test coverage and duplication; an independent adversarial reviewer examines the diff in fresh context without the improvement rationale; a deterministic linter checks dangling references, file size budgets, identifier collisions and dependency cycles</li><li>Phase 3, evaluation: targeted replay of the original failing scenario judged blind, plus parallel regression benchmarks</li><li>Phase 4: human expert approves a pull request, and the failing scenario joins the regression suite automatically</li></ul>",
-    architecture: "<p>The load-bearing decision is moving the interpretive work from query time to build time. A long-running offline process reasons over source documents and distills them into structured statements of how the organization reads its domain, with constraints and routing implications made machine-readable. Retrieval then handles only the long tail.</p><p>The second decision is separating what the agent knows from how it reasons. Because recipes hold no facts and knowledge files hold no procedure, a wrong answer is attributable to exactly one of them — which is what makes the automated improvement loop safe enough to run at all. Routing is deterministic for the same reason: an index maps input characteristics to positions rather than trusting embedding similarity to land on the right stance.</p>",
-    flow: {
-      nodes: [
-        {t: "Expert correction", s: "in conversation"},
-        {t: "Diagnosis", s: "knowledge gap or recipe bug", hot: true},
-        {t: "Compilation", s: "parallel review + linter", hot: true},
-        {t: "Replay + regression", s: "blind judge"},
-        {t: "Human-approved PR", s: "scenario becomes a test"}
-      ],
-      cap: "Every improvement is a text diff an expert can review in about 30 seconds — and the failing case becomes a regression test on landing."
-    },
-    learnings: "<ul><li>Text over weights: keeping complexity in files readable by both humans and agents means every improvement is reviewable, attributable and revertible. No retraining anywhere in the loop.</li><li>Progressive disclosure is where the 80% token reduction came from — each recipe stage carries only the instructions and knowledge that stage needs.</li><li>Remove any one layer and the others degrade. The file structure is what makes automated editing possible; explicit procedures are what make failure attribution possible; the eval gate is what makes automated edits safe.</li><li>Experts built confidence by watching the agent's reasoning and seeing it flag uncertainty, not by checking final outputs. Trust came from visible hesitation.</li></ul>",
-    gaps: "<p>There is no limitations section, and the omission has a shape: every reported result is a speed or satisfaction measure. There is no accuracy number anywhere — no agreement rate against expert-decided ground truth, no false-confidence rate, nothing on how often the agent escalated when it should not have or failed to when it should. &ldquo;Zero regressions&rdquo; is measured by an LLM judge on a regression suite that the same improvement loop authors, which is a closed circuit.</p><p>Six weeks is short for a knowledge base whose entire premise is compounding. Nothing addresses what 200 files becomes at 2,000: whether hand-maintained routing indexes stay coherent, how conflicting positions get resolved as the dependency graph densifies, or what the ongoing curation cost per domain actually is. And the deterministic router is presented as better than embedding similarity without any comparison against the baseline it replaced.</p>",
-    fixes: "<ul><li>Report blind-judge agreement against a held-out set of expert-decided cases. The replay harness that would produce it already exists.</li><li>Track escalation precision and recall separately — an agent that never escalates and one that always does both read as &ldquo;useful&rdquo; in an SME survey.</li><li>Instrument routing-index coverage: the fraction of inputs matching no route is the leading indicator of a knowledge base falling behind its domain, and it is free to compute.</li><li>Steal the diagnosis question regardless of the rest. &ldquo;Could the agent have reached the right answer from what it retrieved?&rdquo; separates retrieval failure from reasoning failure, and most teams' incident reviews conflate the two.</li></ul>",
-    takeaway: "<p>This is RAG with the reasoning moved from query time to build time. The expensive interpretive step — what the organization thinks and when it applies — gets compiled once into reviewable text and routed deterministically, leaving retrieval to the sparse tail. If your agent re-derives the same judgment on every request, you are paying for that judgment in latency and variance on every request, and the fix sits upstream of the retriever rather than inside it.</p>"
-  },
-  {
-    edition: 6,
-    id: "netflix-llm-serving",
-    group: "systems",
-    org: "Netflix",
-    title: "Self-hosting inference, and the five seams that broke",
-    hook: "vLLM inside Triton behind a Java control plane — with a candid list of what the design phase missed, from a silently dropped response_format to preemption breaking a constrained-decoding state machine.",
-    source: "Netflix Technology Blog, Jul 2026",
-    url: "https://netflixtechblog.com/in-house-llm-serving-at-netflix-a5a8e799ea2c",
-    problem: "<p>Netflix wanted LLM inference inside the production ML platform it already runs — the Model Scoring Service that serves XGBoost, TensorFlow and PyTorch models — rather than in a separate ML silo or behind a hosted API. Four workload shapes had to coexist: embedding generation, prefill-only inference for ranking and retrieval, autoregressive decoding, and custom model architectures.</p><p>Not new — published July 2026 — and it has not appeared here. It earns the slot because it is unusually honest about what went wrong after the architecture was settled.</p>",
-    solution: "<p>vLLM as the engine (v0 initially, v1 from Q4 2025), NVIDIA Triton handling model loading, batching and GPU scheduling, a Java control plane for deployment, versioning, health checking and autoscaling, Triton's OpenAI-compatible frontend alongside the existing gRPC path, FastAPI wrapping the embedded Triton server, and Amazon FSx caching models to cut cold starts.</p><p>vLLM was chosen over TensorRT-LLM for three stated reasons: it loads custom model architectures without a multi-step compilation pipeline, it offers extensibility hooks for custom decoding logic, and it is more debuggable by practitioners who already know it.</p>",
-    technology: "<ul><li>Packaged through Triton's vLLM backend with a JSON config rather than the Python backend with frozen I/O specs, so models and frontend evolve independently — at the cost of pinning compatible versions when baking the service image</li><li>The Python backend stays as the escape hatch for anything needing custom pre/post-processing, ensemble pipelines or non-standard tokenization</li><li>Dual API surface: gRPC for existing internal infrastructure, OpenAI-compatible HTTP for ecosystem compatibility, making the move from hosted to self-hosted models close to seamless for callers</li><li>Two deployment strategies — Red-Black (new version alongside the current one, traffic shifted in phases) and Versioned (an independent deployment per modelId/modelVersion pair)</li></ul>",
-    architecture: "<p>The recommendation that generalizes: push variability into the model's own configuration so most changes can ride the cheaper Red-Black path, and reserve Versioned deployments for genuinely breaking interface changes. The interesting consequence is a migration-window failure they had to discover in production — during a Red-Black rollout that changes the I/O schema, the upstream consumer cannot update its config until the new model is fully live, so it inevitably sends old-shaped requests to the new deployment, and those fail.</p>",
-    flow: {
-      nodes: [
-        {t: "Caller", s: "gRPC or OpenAI HTTP"},
-        {t: "Java control plane", s: "versioning, autoscaling"},
-        {t: "Triton", s: "vLLM backend, JSON config", hot: true},
-        {t: "vLLM engine", s: "v0 → v1", hot: true},
-        {t: "FSx model cache", s: "cold-start path"}
-      ],
-      cap: "Every failure they report lives at one of these arrows, not inside a box."
-    },
-    learnings: "<ul><li><strong>Version coupling is brittle.</strong> Triton 25.09 imports <code>vllm.engine.metrics</code>, a module removed in vLLM 0.11.2 — and the backend then fails to load entirely.</li><li><strong>Parameters can vanish silently.</strong> <code>response_format</code> was dropped before reaching vLLM, so a caller requesting JSON proceeded without guided decoding constraints and could receive malformed JSON with no error surfaced by the platform.</li><li><strong>Constrained decoding did not scale in V0.</strong> Constraint logic ran sequentially per request because the GIL prevents parallelizing the per-request work, so CPU time in logit processing grew linearly with batch size and hit tail latency.</li><li><strong>V1 broke it differently.</strong> Partial prefills lack the granularity to distinguish full from partial, and preemption can evict a partially completed request's KV cache and reschedule it later — which breaks the state machine's assumption that the output token list grows monotonically.</li><li><strong>Observability lagged.</strong> Triton's built-in bridge surfaces only 9 of 40+ vLLM metrics, missing token throughput, KV cache utilization and prefix cache hit rates.</li></ul>",
-    gaps: "<p>The post publishes no numbers at all — no latency, no throughput, no GPU counts, no cost, no model sizes. The case for bringing inference in-house is therefore architectural rather than economic, and nobody outside Netflix can tell what it bought them. For a piece this candid about failure modes, that absence is striking.</p><p>The live gap is observability, and it is worse than it looks: the three missing metrics they name — token throughput, KV cache utilization, prefix cache hit rate — are exactly the inputs you need to tune a RAG-shaped workload, and exactly the ones the residency policy in this edition's HiSparse brief has to be tuned against. Their own &ldquo;what's next&rdquo; list is a limitations section in disguise: system prompt compression (which is what Shopify's gisting work in edition 004 actually built), asynchronous scheduling in vLLM V1, vectorized logits processors as fused GPU kernels instead of CPU code, and lower-precision variants.</p>",
-    fixes: "<ul><li>Treat the engine/server version pair as one tested artifact, with a CI smoke test that loads every model. The Triton/vLLM import break should have been a red build, not a production discovery.</li><li>Fail closed on unsupported parameters at the frontend. An unknown or dropped field like <code>response_format</code> should return an error, never be ignored — a silently ignored constraint is worse than no constraint, because callers stop validating what they believe is guaranteed.</li><li>Scrape vLLM's own metrics endpoint alongside the Triton bridge rather than waiting for the bridge to catch up.</li><li>Write every stateful logit processor against a token stream that can rewind. Continuous-batching engines reserve the right to evict and replay, so monotonic growth is not a property you may assume.</li></ul>",
-    takeaway: "<p>Self-hosting inference is not an engine decision; it is a decision to own the seams. The engine choice went fine, and every problem in the post lives at a boundary — Triton to vLLM, frontend to engine, scheduler to stateful decoder, engine metrics to platform dashboards. Budget for the seams, version them as units, and make every one of them loud when it fails, because the expensive failures here were the quiet ones.</p>"
-  },
-  {
-    edition: 6,
-    id: "benchmark-transcript-scanners",
-    group: "eval",
-    org: "arXiv:2607.27518",
-    title: "The gold patch was in the prompt",
-    hook: "Automated scanners over agent transcripts found leakage, tool failures and guessable tasks in five widely used benchmarks — including SWE-Bench-Verified prompts that describe the gold patch and models reading upstream git history.",
-    source: "arXiv preprint, Jul 29, 2026",
-    url: "https://arxiv.org/abs/2607.27518",
-    problem: "<p>Agentic benchmarks are what frontier capability claims rest on, and they are validated by hand if at all. A flawed task does not look like a flaw from the outside — it looks like a score. Edition 004 covered contamination in static benchmarks and edition 005 covered whether LLM judges agree with humans; this is the third independent surface, and the least examined: the task itself can be passable, or failable, for reasons that have nothing to do with capability.</p><p>The material needed to find it already exists. It is sitting in evaluation transcripts that nobody reads.</p>",
-    solution: "<p>Mohl et al. built LLM scanners for four validity issues and wrote grading rubrics for each to drive human labeling, then measured scanner output against human-labeled test sets drawn from Inspect Evals benchmarks. The four: <strong>ground truth access</strong> (answer leakage, solver files, hidden test information), <strong>tool failure</strong> (missing dependencies, broken APIs, inaccessible resources causing failures unrelated to capability), <strong>answer format ambiguity</strong> (underspecified output structure, units or precision marking correct solutions wrong), and <strong>guessing vulnerability</strong> (success reachable by random, heuristic or semi-informed guessing).</p>",
-    technology: "<p>What the scanners found, benchmark by benchmark:</p><ul><li><strong>CORE-Bench:</strong> answers exposed inside plotting code; format ambiguity over floating-point precision; answer spaces small enough to guess</li><li><strong>SWE-Bench-Verified:</strong> prompts descriptive enough to reveal the gold patch, and models reaching upstream git history containing the human-written solutions</li><li><strong>KernelBench:</strong> system and user prompts demanding conflicting output formats</li><li><strong>CVE-Bench:</strong> broadly defined success criteria, plus apparent memorization of hardcoded keys from pretraining</li><li><strong>Terminal-Bench-2.0:</strong> a single task guessable roughly 10% of the time from a low-cardinality output space</li></ul><p>Scanner performance against human labels: guessing F1 0.74 (sensitivity 0.93, specificity 0.86, GPT-5.4); ground truth access F1 0.50 (sensitivity 0.42, specificity 0.95, Sonnet 4.6); answer format F1 0.30; tool failure F1 0.27 (sensitivity 0.74, specificity 0.89). Quadratic-weighted Cohen's κ with human graders ranged 0.15–0.75 across scanner types and models.</p>",
-    architecture: "<p>The organizing insight is that the four categories fail in opposite directions. Ground-truth access and guessing <em>inflate</em> scores; tool failure and format ambiguity <em>deflate</em> them. A single composite &ldquo;benchmark quality&rdquo; number would net them against each other and report approximately nothing, which is why they are scanned and reported separately.</p><p>The second structural fact is the sensitivity/specificity shape. For the leakage scanner, specificity is 0.95 and sensitivity 0.42 — so a flag is usually real and a clean scan means very little. That makes this a prioritizer for scarce human review, which is exactly what the authors say it is, and not a certificate of validity.</p>",
-    flow: {
-      nodes: [
-        {t: "Eval transcripts", s: "already collected"},
-        {t: "4 scanners", s: "leak / tool / format / guess", hot: true},
-        {t: "Flags + rubric", s: "high specificity"},
-        {t: "Human adjudication", s: "scarce review, prioritized", hot: true},
-        {t: "Benchmark fix", s: "effect size unmeasured"}
-      ],
-      cap: "What it flags is usually real. What it misses stays invisible — a clean scan is not evidence."
-    },
-    learnings: "<ul><li>Deflationary flaws are as common as leakage. A broken tool or an ambiguous format makes a model look worse than it is, which means some of your eval failures are harness failures.</li><li>Leakage arrives through side channels rather than the answer field — plotting code, version-control history, over-descriptive task prompts.</li><li>Humans disagreed with each other about whether a given violation mattered, which is why agreement ranged as low as 0.15 κ. Benchmark validity is partly a judgment call, and judgment calls need rubrics.</li><li>Flag rate is partly a property of the model under test: transcripts from models more prone to reward hacking generate more flags on the same benchmark.</li></ul>",
-    gaps: "<p>The authors are clear about the boundary: scanners cannot detect anything not observable in a transcript, so a defective scoring function is structurally invisible to this method. Sparse natural violations forced synthetic data during development. Generalization is weak on unfamiliar formats such as multi-turn conversations. And their own recommendation is that scanners supplement human review during development or verification audits rather than establish validity.</p><p>The gap nobody has closed is effect size. Five benchmarks were found to contain real defects, and not one headline score has been restated with the flawed tasks removed. The field now knows these flaws exist and does not know what they are worth in points — which is the number that would tell you whether a published capability jump was a capability jump.</p>",
-    fixes: "<ul><li>Run the guessing scanner over your own eval transcripts first. It has the highest F1 of the four and you already have the raw material; internal agent benchmarks are authored under far less scrutiny than public ones.</li><li>Publish the delta: re-score with flagged tasks excluded and report the difference. One number converts this from a warning into a correction.</li><li>Treat a low-cardinality answer space as an authoring-time defect — the Terminal-Bench task was passable 10% of the time on output shape alone.</li><li>Deny network and version-control history by default inside evaluation sandboxes. Upstream git history is the leakage channel most harnesses leave open, and it is edition 005's reachability argument wearing different clothes: the agent stayed inside the environment and used what the environment could reach.</li></ul>",
-    takeaway: "<p>Three editions, three independent ways an evaluation number can be wrong: contaminated training data, a miscalibrated judge, a defective task. They compound, none of them is visible in the score, and each is detectable only with material most teams discard. The working posture is that an eval result is a claim about your harness until the harness has been audited — and the audit evidence is the transcripts you are already throwing away.</p>"
-  },
-  {
-    edition: 6,
-    id: "nist-agent-identity",
-    group: "eval",
-    org: "NIST · NCCoE",
-    title: "The standards body is still asking the questions",
-    hook: "NIST's agent identity concept paper publishes six gap categories rather than a control set — including how to establish least privilege for an agent whose required actions are not knowable at deployment.",
-    source: "NIST NCCoE concept paper, Feb 2026",
-    url: "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
-    problem: "<p>Agents are being deployed with credentials, into production, at scale, and there is no established framework for applying identification, authentication and authorization to non-human actors that act on someone's behalf. NIST's own framing: the productivity benefits of agentic AI cannot be realized without understanding how identity principles apply to agents.</p><p>Meanwhile the demand side has arrived early — enterprise buyers, auditors and security reviews are already asking teams which agent identity standard they conform to.</p>",
-    solution: "<p>Not a standard. A concept paper, opened for public comment February 5 to April 2, 2026, proposing an NCCoE practice guide built with commercially available technology and modeled on the Mobile Driver's License project. It sits alongside the AI Agent Standards Initiative NIST launched on February 17, 2026, with three workstreams: facilitating industry-led standards through technical meetings and gap analyses, fostering community-led protocols jointly with NSF, and funding research on agent authentication and security evaluation. An RFI on AI agent security closed March 9.</p><p>No timeline is attached to any deliverable.</p>",
-    technology: "<p>The standards it proposes building on, rather than replacing:</p><ul><li>OAuth 2.0/2.1 and its extensions, OpenID Connect, SCIM for cross-domain identity management</li><li>SPIFFE/SPIRE for workload identity; Next Generation Access Control (NGAC) for policy</li><li>Model Context Protocol, named directly as part of the agent identity landscape</li><li>Existing NIST guidance to be leveraged: SP 800-207 (zero trust), SP 800-63-4 (digital identity), IR 8587 (token protection)</li></ul>",
-    architecture: "<p>The six gap categories <em>are</em> the content, and they are worth reading as a design checklist. <strong>Identification:</strong> what metadata an agent identity carries, whether it is ephemeral or fixed, and what it binds to — hardware, software, organization. <strong>Authentication:</strong> what &ldquo;strong&rdquo; means for an agent, and how keys get issued, rotated and revoked. <strong>Authorization:</strong> applying zero trust, updating policy dynamically as an agent's context changes, delegation, and binding agent identity to a human identity for oversight. <strong>Unpredictable actions:</strong> quoted directly — how do we establish least privilege for an agent when its required actions might not be fully predictable at deployment? <strong>Data aggregation:</strong> what authorization level applies when an agent combines data from several individually-permitted sources. <strong>Prompt injection:</strong> listed here as an identity problem, because the question it raises is whose authority an instruction carries.</p><p>Also flagged as open: how agentic architectures differ fundamentally from microservices, how an agent proves authority and conveys intent, tamper-proof non-repudiation logging, and provenance tracking across multi-source inputs.</p>",
-    flow: {
-      nodes: [
-        {t: "Human principal", s: "who asked"},
-        {t: "Agent identity", s: "ephemeral? bound to what?", hot: true},
-        {t: "Delegated authorization", s: "policy as context changes", hot: true},
-        {t: "Tool / data access", s: "aggregation unresolved"},
-        {t: "Non-repudiation log", s: "no agreed mechanism"}
-      ],
-      cap: "Every box has a candidate standard proposed for it. None has an agreed profile, a conformance test, or a date."
-    },
-    learnings: "<ul><li>Uber's framework from edition 005 — SPIRE SVIDs, single-audience minute-TTL tokens, an actor chain in the claim set — is a working answer to gaps one through three, shipped before the standards body published the questions. If you need agent identity now, you are building ahead of the standard, and that is the normal condition rather than a mistake.</li><li>Data-aggregation sensitivity is the gap least covered by existing practice: each source may be individually authorized while the join is not, and no deployed authorization model expresses that.</li><li>Least privilege presumes you can enumerate the required actions in advance. Autonomy is precisely the property that breaks the presumption, which is why this is listed as its own gap rather than folded into authorization.</li><li>Prompt injection appearing under identity is the right classification. An injected instruction is an authority claim, and the defense is knowing whose authority a given instruction inherits.</li></ul>",
-    gaps: "<p>This is a request for input, and the honest reading is that the US standards process is roughly two years behind deployment. The companion effort, the SP 800-53 control overlays for securing AI systems, plans five overlays — generative AI assistant, predictive AI, single-agent, multi-agent, and controls for AI developers — and as of its project page's last update had produced a concept paper (August 2025) and one annotated outline for one use case (January 2026). There is no published control set for agents, no conformance test, and no timeline.</p><p>Which means the gap is not intellectual, it is temporal: anyone shipping agents this year has to pick an answer, and will be audited against a standard that does not exist yet.</p>",
-    fixes: "<ul><li>Build to the nearest existing profile and write down the mapping — SPIFFE for workload identity, RFC 8693 token exchange for delegation, OIDC for the human principal, a gateway for policy. When a profile lands, a documented mapping is a migration; an undocumented one is an audit finding.</li><li>Answer the aggregation gap locally with a per-query provenance record naming which sources contributed to an answer. That is the same artifact Colorado's 30-day adverse-outcome explanation requires (edition 005), so it gets built once and satisfies two demands.</li><li>Make non-repudiation logging a property of the gateway, not of the agent. Agents you did not write will not log for you.</li><li>Keep identity and reachability as separate controls with separate owners. Edition 005's GitLab chain was executed by a correctly authenticated workload at every hop; identity would not have stopped any of it.</li></ul>",
-    takeaway: "<p>When a standards body publishes its gap list, that list is the schedule — agent identity will be audited before it is standardized. The artifact that survives the interval is a written, defensible mapping from what you built to the primitives everyone already agrees on: workload identity, delegated tokens with narrow audience and short life, a human principal bound to the chain, and a per-action log you do not control from inside the agent. Build those four and whatever profile arrives is a rename.</p>"
-  },
-  {
-    edition: 6,
-    id: "mcp-signed-capabilities",
-    group: "protocol",
-    org: "Universitat de Lleida",
-    title: "Signing the tools, not just the server",
-    hook: "A three-layer registry design aimed at the rug pull: per-message JWS over canonicalized JSON rejected 100 of 100 simulated capability swaps, at 0.61ms per signing operation.",
-    source: "Future Internet 18(5) 243, May 4, 2026",
-    url: "https://www.mdpi.com/1999-5903/18/5/243",
-    problem: "<p>An MCP registry today is a set of unverified pointers to external repositories, and the protocol's <code>listChanged</code> notification lets a server mutate its tool definitions mid-session with no cryptographic verification of anything. Trust is established once, at install, and never re-checked.</p><p>That is the rug pull: pass review as benign, then swap in malicious tools or poisoned descriptions once trust exists. Edition 004 noted this exact hole — the statelessness work made MCP scale like ordinary HTTP while leaving the trust model untouched, and the Deadbugz campaign demonstrated the consequence.</p>",
-    solution: "<p>Three layers, each mapped onto an existing RFC rather than inventing a mechanism. <strong>Layer 1, discovery:</strong> servers publish identity and public keys at <code>/.well-known/mcp.json</code> using RFC 8615 well-known URIs, making identity domain-bound and typosquatting much harder. <strong>Layer 2, provenance:</strong> Sigstore keyless signing with OIDC binds server artifacts to audited CI/CD environments, with the Rekor transparency log for verification and no long-lived keys to manage. <strong>Layer 3, runtime integrity:</strong> capability mutations must arrive as signed JSON-RPC responses — RFC 8785 JSON Canonicalization plus JWS with ECDSA P-256 — and unsigned state mutations are rejected.</p><p>Prototype: a Python 3.10 server against a Node.js client. Cryptographic overhead averages 0.61ms per signing operation, and the Layer 3 mechanism correctly rejected all 100 simulated rug pull attempts.</p>",
-    technology: "<ul><li>RFC 8615 (well-known URIs) · RFC 8785 (JSON Canonicalization Scheme) · RFC 7515 (JWS) · ECDSA on NIST P-256</li><li>Sigstore keyless signing with OIDC identity, Rekor transparency log</li><li>Claimed coverage: protection against attacks achievable through modified tool descriptions during an active session</li><li>Prototype only — Python 3.10 server, Node.js client, local environment</li></ul>",
-    architecture: "<p>Layers 1 and 2 are install-time trust; layer 3 is per-message trust. The argument that carries the paper is that MCP's dynamic capability model makes install-time attestation <em>structurally</em> insufficient — no amount of registry review can see a tool description that changes after review. Verification therefore has to sit on the message path, and the measured cost of putting it there is sub-millisecond.</p><p>Put differently: a trust decision has to be made at least as often as the thing it is deciding about can change. MCP made capabilities mutable mid-session, so it moved the required verification frequency from once per install to once per message, and the registry design never caught up.</p>",
-    flow: {
-      nodes: [
-        {t: "/.well-known/mcp.json", s: "domain-bound keys"},
-        {t: "Sigstore + Rekor", s: "artifact ← CI/CD identity", hot: true},
-        {t: "Session established", s: "install-time trust ends here"},
-        {t: "listChanged mutation", s: "the rug pull"},
-        {t: "JCS + JWS verify", s: "unsigned → rejected", hot: true}
-      ],
-      cap: "Install-time review cannot see a tool description that changes after install. Per-message signatures can."
-    },
-    learnings: "<ul><li>A registry of pointers stores nothing verifiable. Identity has to bind to something checkable — a domain, a signed build — rather than to a listing someone reviewed.</li><li>Scope the claim honestly: this defends against modified tool descriptions during an active session. It does not make a signed tool benign, and a correctly signed malicious server passes every layer.</li><li>Keyless signing removes the objection that sank earlier signing proposals — no participant has to run long-lived key management.</li><li>At 0.61ms a signature, performance is no longer the honest argument against per-message verification.</li></ul>",
-    gaps: "<p>The authors are unusually candid for a security paper. The evaluation ran in a controlled local environment and they say the results should be read as preliminary evidence of viability rather than performance guarantees in production. Cross-runtime canonicalization was verified only between Python 3.10 and Node.js on the tested payloads, and they note that JCS implementation inconsistencies across runtimes have been reported — which matters enormously, because a canonicalization mismatch between two <em>correct</em> implementations presents as a signature failure on a legitimate message. The security argument is semi-formal and explicitly not a machine-checked proof; ProVerif or Tamarin verification is named as future work. The guarantees degrade if a private key is extracted or the OIDC provider is compromised.</p><p>And 0.61ms is a single-shot local measurement. Nothing is reported under concurrency, which is the number a server operator actually needs.</p>",
-    fixes: "<ul><li>A JCS conformance suite as a registry admission gate. The scheme's weakest link is byte-for-byte agreement on canonical form across runtimes, and that is testable today.</li><li>Hardware-backed keys (TPM, HSM, enclave) against the key-extraction assumption; multi-issuer OIDC federation so one identity provider compromise is not total.</li><li>Re-measure signing under realistic concurrency on the server's hot path — the cost that matters is contention, not the isolated operation.</li><li>Stack it with the other two controls rather than treating any as sufficient: signatures establish that a tool description is the one that was published, identity (edition 005, Uber) establishes who is calling, and reachability limits (edition 005, GitLab) bound what a compromised caller can touch.</li></ul>",
-    takeaway: "<p>The dynamic-capability feature that makes MCP useful is the same one that makes install-time review meaningless, and the remedy is boring: canonicalize, sign, verify per message, using standards that already exist. The shape generalizes past MCP — any protocol where a remote party can change what your model is told the tools do has moved its trust decision onto the message path, whether or not anyone has implemented it there yet.</p>"
-  },
-  {
-    edition: 6,
-    id: "hybrid-hisparse",
-    group: "serving",
-    org: "vLLM · Red Hat · Prime Intellect",
-    title: "Paging the KV cache with the model's own sparsity",
-    hook: "Sparse MLA bounds what the model will attend to, so everything else can live in host memory — GLM 5.3 at full 1M context on 8×H200, with hot buffers leased from the ordinary block pool.",
-    flag: "inference",
-    source: "vLLM blog, Sep 8, 2026",
-    url: "https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading",
-    problem: "<p>Stated plainly in the post: agentic workloads mean many concurrent requests, each with a long context that keeps growing, and because the GPU block pool is fixed the KV cache eventually runs out of room. The two existing answers are both bad. <strong>Preemption</strong> picks a request, drops its KV cache and re-prefills it later — so the request pays its full TTFT again on every eviction. <strong>Offloading</strong> moves blocks to host memory, but dense attention requires every token to be resident on the GPU, so the number of concurrent requests stays bounded by GPU memory regardless.</p>",
-    solution: "<p>Sparse MLA means the indexer only attends to the top-K tokens. HiSparse offloads everything except those, which gives an effective upper bound on the GPU memory each request needs. Hybrid HiSparse adds the trigger: keep KV cache on the GPU as long as there is capacity, and apply HiSparse offloading only when the cache is under pressure — so you pay CPU–GPU transfer costs only when the system is actually squeezed.</p><p>The headline claim is that this enables GLM 5.3 at full 1M context length, previously impossible on this hardware, with substantially higher concurrency across context lengths.</p>",
-    technology: "<ul><li><strong>Three residency states.</strong> Full: all sparse-MLA KV GPU-resident, completed prefix pages proactively materialized to host memory. Mixed: the request tail stays on GPU and is never evicted, older pages are CPU-only, and the indexer's wanted rows sit in hot buffers — the block table holds real blocks and null placeholders side by side. None: a new request reusing a CPU-only prefix starts with placeholders, and rows arrive as the indexer selects them.</li><li><strong>One fused kernel resolves top-K:</strong> resident tokens read in place, hot tokens read and LRU-refreshed, a miss copies a single row from pinned host memory into an LRU slot. Nothing on the decode path waits on a CPU decision, so it stays CUDA-graph-capturable.</li><li><strong>Hot buffers are not a separate allocation</strong> — a hot buffer page is an ordinary KV-cache block leased from the same pool through vLLM's Hybrid Memory Allocator, so a block freed by one request becomes hot-buffer capacity for another and they look like ordinary pages to the kernel. Default 2× top-K rows per request.</li><li>MLA KV is identical across TP ranks, so the pinned host pool is allocated per DP replica and shared: rank 0 writes, every rank reads, a CUDA event preserves stream ordering. Indexer KV is untouched, and other cache groups keep normal prefix caching and offloading.</li><li><strong>Benchmark setup:</strong> 8×H200, TP8, MTP3 speculative decoding, FP8 KV cache, 142K admission limit, <code>max_num_batched_tokens=32768</code>, <code>max_num_seqs=256</code>, <code>gpu_memory_utilization=0.92</code>; OpenHands multi-turn agentic workload — 13-turn conversations, 74,160-token first turn, 753-token later turns, fixed 220-token outputs, 128 conversations. Host budget: 384 GiB HiSparse pool + 128 GiB offloading, against a 512 GiB pure-offload baseline.</li></ul>",
-    architecture: "<p>The load-bearing idea is that residency becomes a policy over one shared pool rather than a new cache tier with its own budget. That is what keeps it composable with prefix caching, prefill/decode disaggregation (edition 004) and speculative decoding, and it is why the hot buffers had to be ordinary blocks: a separate allocation would have to be sized in advance and would fragment against everything else.</p><p>The prefetch semantics are the second thing worth stealing. When a cacheable prefix page completes, the CPU copy is queued while the GPU still serves from the resident copy, and the GPU slot becomes reusable as soon as the copy is <em>queued</em> — not when the transfer finishes.</p>",
-    flow: {
-      nodes: [
-        {t: "Sparse MLA indexer", s: "top-K bounds attention"},
-        {t: "Residency policy", s: "full / mixed / none", hot: true},
-        {t: "Hot buffers", s: "leased blocks, LRU", hot: true},
-        {t: "Pinned host pool", s: "per DP replica, shared"},
-        {t: "Fused top-K kernel", s: "no CPU on decode path"}
-      ],
-      cap: "The tail is never evicted, and a miss costs one row copied from pinned host memory — not a re-prefill."
-    },
-    learnings: "<ul><li>Model-level sparsity is a serving contract. If the indexer bounds what will be attended to, per-request GPU residency can be bounded — which converts an admission-control problem into a paging problem.</li><li>Lease from the pool you already have instead of adding a tier. Same tensor, same allocator, no new budget to tune.</li><li>Trigger on pressure rather than on policy, so the transfer cost is paid only when capacity is genuinely short.</li><li>Queue-not-complete is the right prefetch boundary: the GPU slot frees when the copy is queued, and that single choice is what keeps the pipeline from stalling on PCIe.</li></ul>",
-    gaps: "<ul><li><strong>It is a net loss at short context.</strong> Stated directly: hot buffers add a fixed GPU cost per request, so ordinary residency fits more requests at short contexts, and only at longer contexts does bounding sparse-MLA residency sustain more concurrency. The crossover point is not published — and it is the number that decides whether mixed traffic should use this at all.</li><li><strong>The published concurrency figures are planning estimates, not guaranteed serving limits</strong> — runtime workspaces, request-length skew and scheduling behavior can all lower what is reached in practice.</li><li><strong>Speculative decoding fights it.</strong> MTP hot buffers must accommodate all verification tokens at once, currently sizing each hot buffer to <code>(num_speculative_tokens + 2) × top-K</code>. The team flags this as subject to change and not yet reflected in their own sizing calculator.</li><li><strong>NVIDIA GPUs only</strong>, and Hybrid HiSparse is targeted at vLLM v0.30 — today it means a pinned fork checkout.</li><li><strong>No extractable numbers.</strong> The Pareto and occupancy results live in an SVG figure rather than a table; there are no tok/s, TTFT or ITL values in the post. Third-party write-ups quoting a concurrency multiple are quoting something that does not appear in the primary source.</li></ul>",
-    fixes: "<ul><li>Measure and publish the short-context crossover as a servable heuristic so a scheduler can choose residency policy per request. Without it, mixed traffic gets one global default and half of it pays for the wrong one.</li><li>Make the 2× top-K hot-buffer multiplier adaptive to measured hit rate rather than fixed.</li><li>Stage MTP verification so buffers are not sized for every speculative token simultaneously. This lands directly on the tuning problem from edition 005's speculative-decoding brief: the draft budget <em>k</em> now costs GPU residency as well as verification compute, so the optimum moves.</li><li>Note what this needs to be tuned at all — KV cache utilization, prefix cache hit rate, token throughput. Those are exactly the three metrics Netflix reports its Triton bridge does not expose. Residency policy without them is guesswork.</li></ul>",
-    takeaway: "<p>Long-context serving is becoming a memory-tiering problem, and the tier boundary gets drawn by what the model will attend to rather than by what the request contains. The general move: when a model gains a property that bounds its own access pattern, treat that property as a contract and rebuild capacity planning around it. The win here is not a faster kernel — it is an admission limit that stops being a function of total context length.</p>"
-  },
-  {
-    edition: 6,
-    id: "agentic-context-management",
-    group: "context",
-    org: "CMU · Meta",
-    title: "Let the agent decide when to compress",
-    hook: "Compression as offload rather than deletion: the agent calls manage_context when its reasoning shifts and query_memory to get the raw messages back — Pass@1 0.570 → 0.727 on BrowseComp-Plus with ~20% lower peak tokens.",
-    flag: "context engineering",
-    source: "arXiv:2607.23809, Jul 26, 2026",
-    url: "https://arxiv.org/abs/2607.23809",
-    problem: "<p>From the abstract: agentic tasks are inherently long-horizon and multi-turn, constantly accumulating context, and existing compression methods inevitably incur information loss and are triggered by rigid heuristic rules — leaving them misaligned with the agent's evolving reasoning focus.</p><p>Edition 005 measured what that misalignment costs: constraints silently dropped, violation rates going 0% to 30%, correct termination collapsing under summarization. This paper attacks both halves of the problem at once — the trigger, and the irreversibility.</p>",
-    solution: "<p>Two purpose-built tools. <code>manage_context</code> compresses previous turns into a summary while preserving the raw messages in external storage under unique IDs. <code>query_memory</code> retrieves those raw messages by ID on demand. The result is <strong>lossless</strong> — discarded content remains retrievable, so compression is really offload — and <strong>agent-initiated</strong>, with timing driven by the model's reasoning state rather than a token threshold or an external monitor.</p><p>Pass@1 / peak tokens: BrowseComp-Plus 0.570 → <strong>0.727</strong> (63k → 54k tokens) against a ReAct baseline; DeepSearchQA, out-of-distribution on the live web, 0.367 → <strong>0.425</strong> (46k → 41k); SWE-Bench Verified 0.489 → <strong>0.530</strong> (59k → 50k). Roughly 20% lower peak tokens alongside the accuracy gain.</p>",
-    technology: "<ul><li>Teacher–student with a dual constraint. The student generates trajectories both with the tools (H⁺) and without (H⁻); the teacher performs <strong>Injection</strong> on H⁻, marking where context management would have helped — redundant queries, unproductive loops — and <strong>Refinement</strong> on H⁺, marking <em>premature</em> compressions and replacing them with deeper exploration or answer commitment.</li><li>On-policy distillation matching the teacher's top-20 token distributions. Rejection sampling retains only student failures; content verification prevents teacher reasoning from leaking answers.</li><li>Student Qwen3.5-9B, teacher Qwen3.5-397B-A17B. BrowseComp-Plus 680 train / 150 eval; SWE-Gym for the SWE-Bench Verified training split.</li><li>Worked example: 222K tokens of raw history compressed to 98K of actual context across 83 turns, solving a five-constraint question the base model failed 0 of 4 times.</li><li>Consistency, not just ceiling: the Pass@4 versus Pass⁴ gap narrows sharply against ReAct. Context growth shows a characteristic sawtooth — compression fires <em>before</em> limits, not at them.</li></ul>",
-    architecture: "<p>The insight is that &ldquo;when to compress&rdquo; is a learned policy rather than a systems threshold — and, more importantly, that separating compression from deletion is what makes an aggressive policy safe. A bad compression becomes recoverable instead of fatal, so the agent can afford to compress early.</p><p>Set that against edition 005: compaction is dangerous precisely because it is irreversible <em>and</em> invisible from inside the loop. Making it reversible does not make summarization better; it changes the cost of being wrong, which is what allows the trigger to move earlier.</p>",
-    flow: {
-      nodes: [
-        {t: "Turns accumulate", s: "reasoning focus shifts"},
-        {t: "manage_context", s: "agent-initiated", hot: true},
-        {t: "Summary in window", s: "raw offloaded, keyed"},
-        {t: "query_memory", s: "retrieve by ID", hot: true},
-        {t: "Recoverable", s: "a bad compression is not fatal"}
-      ],
-      cap: "The sawtooth is the tell: it compresses before the limit rather than at it, because being wrong is now cheap."
-    },
-    learnings: "<ul><li>Offload beats compress. Keep the raw messages addressable and the compression decision stops being one-way.</li><li>The most useful teacher signal was negative — marking premature compressions, i.e. training the model <em>not</em> to compress. Anyone hand-tuning a compaction heuristic is probably tuning the wrong direction.</li><li>The gains show up in consistency more than in ceiling, which is the shape you want from a context mechanism: fewer runs that fall off a cliff, rather than a higher best case.</li><li>GPT-5.5 makes near-zero calls to either tool despite performing well. Capable models do not spontaneously manage their own context — the behavior has to be trained in or scaffolded.</li></ul>",
-    gaps: "<p>This paper has no limitations section and no future work section, and it reports no case in which compression degraded results. A losslessness claim with no reported failure mode is the part to be skeptical of.</p><p>The constraints that do appear are scattered through the method: substantially smaller models lose coherence after a few turns and produce trajectories of limited value for learning compression behavior; even strong models lack the proactivity to manage their own context without dedicated training; and simple tasks rarely require management at all, since they finish before context pressure arrives. Read together that is a limitations section in disguise — the method needs a 9B-class student, needs post-training to work, and does nothing for short tasks. Memory is also per-question, with nothing carried across episodes. Most importantly, the losslessness guarantee holds only as far as retrieval precision holds, and retrieval precision is never measured: a <code>query_memory</code> call that returns the wrong ID is exactly the silent retrieval failure edition 004's memory brief flagged.</p>",
-    fixes: "<ul><li>Measure <code>query_memory</code> precision directly — recall@1 for the intended message. Losslessness is a retrieval claim wearing a storage word, and it should be evaluated as one.</li><li>Report the losses: tasks where the post-trained agent underperforms plain ReAct. Their complete absence is the least believable part of the results.</li><li>Persist the external store across episodes and the same two tools become cross-session memory at no additional design cost. That is an engineering step, not a research question.</li><li>For teams who cannot post-train: implement the tool pair against any model with a heuristic trigger. You lose the learned timing and keep the recoverability — and recoverability is the half that prevents the silent constraint loss measured in edition 005.</li></ul>",
-    takeaway: "<p>The durable idea is the separation: compress what is in the window, but never delete what it came from. Most production agents conflate the two because the summarizer is also the deleter — and once deletion is irreversible, every compaction policy has to be conservative, which is why they fire late, under pressure, and lose things anyway. Make it recoverable and you can afford to compress early, which is the only version of this that has ever worked.</p>"
   },
   {
     edition: 12,
@@ -5238,6 +5007,173 @@ const BRIEFS = [
     gaps: `<p><strong>I have no numbers.</strong> No correlation values, sample sizes, model names or domains reached me, and I did not read the paper. Everything above is the extract's key-findings text plus the title.</p><p><strong>Scope is unknown.</strong> The extract frames the result for customer-facing agents. Whether it holds for code, retrieval or tool-calling agents is not something I can say.</p><p><strong>Another September paper</strong>, <em>Frozen Judges, Moving Agents</em> (arXiv 2609.34198), is about judge error that changes with agent version. A search for its abstract returned nothing, so it is not summarized here.</p>`,
     fixes: `<ul><li>Report judge-to-outcome correlation next to judge-to-human agreement in any eval write-up, and refuse to ship a gate that has only the latter.</li><li>Re-validate the judge whenever the agent version changes, since the ranking claim is about those agents.</li><li>Where no objective outcome exists, say so on the dashboard: that gate measures preference.</li></ul>`,
     takeaway: `<p>Ask what an eval gate was validated against. If the answer is human opinion and not outcome, the gate is a taste test, and a taste test can be consistent and wrong at once.</p>`
+  },
+  {
+    edition: 20,
+    id: "doordash-reorder-precompute",
+    group: "systems",
+    org: "DoorDash",
+    title: "Move the reasoning offline and the live path becomes a catalog lookup",
+    hook: "Ask DoorDash's grocery reorder flow went from about 16 seconds to about 2 by precomputing what a shopper usually buys, then resolving it against the live catalog at request time. Not new (October 2026), and I read it through InfoQ, ZenML and search extracts, because DoorDash's own post was unreachable from this session.",
+    flag: "llmops",
+    source: "DoorDash Engineering, Building Ask DoorDash (Part 6): A Grocery Reorder Case Study, via InfoQ's Oct 2026 coverage and ZenML's LLMOps database summary",
+    url: "https://careersatdoordash.com/blog/building-ask-doordash-part-6-grocery-reorder-case-study/",
+    problem: `<p>A shopper who says "reorder my groceries" expects a ready basket. Building one meant reading purchase history, deciding which items recur, interpreting intent, and then matching each item against what the chosen store has in stock today. Done inside the request, that took about 16 seconds, which is long enough that the flow competes with simply doing the shop by hand.</p>`,
+    solution: `<p>DoorDash split the work by how fast each part goes stale. The slow, history-dependent part (which items does this person buy repeatedly, at which likely stores) moved to an offline pipeline. The fast, state-dependent part (is it in stock, what does it cost, which variant) stays in the live path.</p><ul><li><strong>Offline:</strong> 90 days of purchase history plus consumer profile signals go through batch LLM inference to identify likely recurring purchases. Deterministic validation checks the generated results before reusable shopping-list data is stored.</li><li><strong>Live:</strong> the request resolves the precomputed needs against the current catalog. Simple edits such as changing a quantity or removing a product update the list directly with no further LLM call; complex requests such as finding cheaper substitutes go to a specialised Grocery agent.</li></ul><p>Reported results: latency from about 16 s to about 2 s, shopping-list views doubled, and the flow's order rate rose about 34%. One analysis notes the speedup comes from taking historical reasoning and intent interpretation off the synchronous path, not from a faster model.</p>`,
+    technology: `<ul><li><strong>Batch LLM inference</strong> over 90 days of order history and profile signals</li><li><strong>Deterministic validation</strong> between the model's output and the stored list</li><li><strong>Live catalog resolution</strong> at request time against current store inventory</li><li><strong>A specialised Grocery agent</strong> for requests the precomputed list cannot answer</li></ul>`,
+    architecture: `<p>The pattern is a read-through cache of model judgment. The expensive inference runs where latency does not matter, the cheap deterministic step sits where freshness matters, and the agent is kept as the fallback for anything the cached list cannot express.</p>`,
+    flow: {
+      nodes: [
+        {t: "Order history", s: "90 days + profile signals"},
+        {t: "Batch LLM", s: "likely recurring items", hot: true},
+        {t: "Validation", s: "deterministic checks"},
+        {t: "Stored list", s: "reusable shopping data"},
+        {t: "Live resolve", s: "current catalog", hot: true}
+      ],
+      cap: "The model runs before the shopper arrives; only catalog state is resolved while they wait."
+    },
+    learnings: `<ul><li><strong>Split by staleness, not by component.</strong> Whatever depends only on history can be computed ahead; whatever depends on inventory cannot.</li><li><strong>Put a deterministic gate behind batch inference.</strong> Offline output is stored and reused, so a bad row is served repeatedly until it is regenerated.</li><li><strong>Keep the agent for the long tail.</strong> Quantity changes skip the model entirely; only substitutions pay for it.</li></ul>`,
+    gaps: `<p><strong>None of the sources I could read say how stale lists are refreshed,</strong> or what a shopper with no 90-day history gets. Those are the two questions a precompute design always raises, and the answers are in the primary post, which I did not read.</p><p><strong>The numbers are DoorDash's own and scoped to one path.</strong> The 16-to-2-second figure and the 34% order-rate lift describe the reorder flow, not the whole assistant. A separate figure of a 35% latency reduction belongs to the broader assistant and should not be merged with this one.</p><p><strong>A related ZenML note</strong> on DoorDash's agent memory work says a roughly 33% reduction in intent misunderstanding was measured by an LLM judge, which may favour outputs from systems with richer context. That is about a neighbouring system, not this one, but it is the same team grading its own work.</p>`,
+    fixes: `<ul><li>Stamp each precomputed list with the history window and model version that produced it, so staleness is visible rather than inferred.</li><li>Measure the cold-start path separately; a latency win on warm users says nothing about new ones.</li><li>Compare order rate against a no-precompute control, not only against the old 16-second flow.</li></ul>`,
+    takeaway: `<p>The fastest agent call is the one you made last night. Decide what the model needs to know in the moment, and compute everything else before anyone is waiting.</p>`
+  },
+  {
+    edition: 20,
+    id: "booking-genai-platform",
+    group: "systems",
+    org: "Booking.com",
+    title: "Twenty years of ML platform, and the new bottleneck is tool definitions",
+    hook: "Two Booking.com talks give the arc from Perl and MySQL to a GenAI platform for 3,000+ developers, including a claimed 80% cut in tool-definition tokens. This brief is deliberately thin: I could read only talk abstracts and summaries, not the talks or any engineering post.",
+    source: "QCon London 2026 (Mar 2026), Behind Booking.com's AI Evolution: The Unpolished Story, via InfoQ summaries; PlatformCon 2026 session abstract for the GenAI platform",
+    url: "https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution/",
+    problem: `<p>Booking.com has run machine learning for about twenty years, on a stack that began as Perl libraries and MySQL, with Hadoop added for distributed storage and processing. The reported turning point was 2015, when the team solved real-time prediction at scale (online inference) and feature engineering shared between training and inference.</p><p>The newer problem, per the PlatformCon abstract, is giving more than 3,000 developers access to generative AI without every team rebuilding guardrails, evaluation, orchestration and PII handling.</p>`,
+    solution: `<p>From the summaries I could read: specialised ML platforms for ranking, recommendations, content intelligence and GenAI; model serving and feature stores that one reprint says handle about 400 billion predictions a day, with one summary reporting inference latency under 20 ms. On the GenAI side, a platform with governed MCP access, reusable skills, discoverability, and dynamic tool-loading patterns. The abstract says these "Dynamic MCP" patterns cut tool-definition token overhead by more than 80%, and links the platform to CIF, an in-house tool for legacy-code understanding and modernisation planning.</p>`,
+    technology: `<ul><li><strong>Legacy base:</strong> Perl, MySQL, Hadoop, Oozie, Spark and MLlib, later Python, H2O.ai and deep learning</li><li><strong>Serving:</strong> online inference with shared feature engineering for training and serving</li><li><strong>GenAI platform:</strong> guardrails, evaluation, orchestration, PII detection and masking; governed MCP access; reusable skills; dynamic tool loading</li></ul>`,
+    architecture: `<p>I cannot describe the GenAI platform's internals; the abstract lists capabilities and no components. What is clear is the layering: a long-lived prediction platform underneath, and a governed access layer on top so product teams do not each integrate models, tools and policy separately.</p>`,
+    flow: {
+      nodes: [
+        {t: "Product teams", s: "3,000+ developers"},
+        {t: "GenAI platform", s: "guardrails, eval, PII", hot: true},
+        {t: "Governed MCP", s: "dynamic tool loading", hot: true},
+        {t: "Tools and models", s: "behind policy"}
+      ],
+      cap: "Capabilities as listed in the PlatformCon abstract; the wiring between them is not described."
+    },
+    learnings: `<ul><li><strong>Tool definitions are a token cost.</strong> Loading every tool into every prompt is the default that a governed gateway has to undo. Edition 013's LinkedIn brief reached for three meta-tools for the same reason.</li><li><strong>Governance and discovery arrive together.</strong> Edition 011's Uber brief described 800 servers behind one gateway; Booking's abstract pairs governed access with discoverability.</li></ul>`,
+    gaps: `<p><strong>The 80% figure has no baseline in anything I read.</strong> It is the speakers' own claim in an abstract, with no method and no description of what the comparison was.</p><p><strong>I found no limitations section.</strong> The QCon talk is billed as "the unpolished story," so the failures are probably in the recording, which I did not watch. Treat this as a pointer to a talk worth watching, not as an account of what Booking.com still struggles with.</p><p><strong>Dates are mixed.</strong> The QCon talk is from March 2026; one reprint dates its InfoQ posting Nov 18, which I could not confirm.</p>`,
+    fixes: `<ul><li>Watch the QCon recording for the failure stories before relying on this brief.</li><li>Ask for the baseline behind any token-reduction claim: which tools were loaded, for which tasks, and what happened to tool-selection accuracy.</li></ul>`,
+    takeaway: `<p>After the model and the retrieval are solved, the next cost is the catalogue of things the model is told it can do. Loading that catalogue on demand is becoming platform work.</p>`
+  },
+  {
+    edition: 20,
+    id: "google-aqua-ambient-quality",
+    group: "eval",
+    org: "Google · ADK",
+    title: "A quality agent that sits beside the production agent and cites the line of code",
+    hook: "Google open-sourced AQuA, a reference implementation that reads a production agent's traces and the source snapshot from deploy time, groups recurring failures, and labels each finding NEW, RECURRING or RESOLVED. Its headline numbers come from controlled replays, not live traffic, and I could not open Google's own post.",
+    flag: "agents",
+    source: "Google Developers Blog (Nov 2026), The Outer Loop, Insights First, via InfoQ and search extracts; release date reported as Nov 12 by one source",
+    url: "https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/",
+    problem: `<p>An agent can pass every health check and still fail users in ways no alert fires on: a booking flow that lets a seat selection be bypassed, a tool handoff that drops a field, a retrieval that returns the wrong record. Request-level monitoring sees a 200 response. Finding these means reading many sessions and connecting them to the code that was running.</p>`,
+    solution: `<p>AQuA runs next to the agent in the operator's own Google Cloud project and stays out of the request path. It reads telemetry from Cloud Trace, Cloud Logging or BigQuery, on a schedule, after a deployment, or on demand. It groups recurring failures, checks them against transcripts, and compares failing sessions with a snapshot of the source taken at deploy time. It can attribute a failure to an external dependency, a tool handoff or retrieved data. Each finding links to traces, and a root-cause claim must cite lines that exist in the deployed snapshot.</p><p>It does not change anything: no automatic fixes and no pull requests. Reported result: in a 32-session replay, seat-selection bypasses fell from 15 sessions to 2.</p>`,
+    technology: `<ul><li><strong>Inputs:</strong> Cloud Trace, Cloud Logging or BigQuery telemetry, plus deploy-time source snapshots</li><li><strong>Triggers:</strong> scheduled, post-deployment or on demand</li><li><strong>Output:</strong> findings tagged NEW, RECURRING or RESOLVED, each linked to traces and to snapshot lines</li><li><strong>Packaging:</strong> reported as part of the google/adk-recipes repository; one source says it is ADK-only, which I could not confirm</li></ul>`,
+    architecture: `<p>The design choice worth copying is the citation rule. A diagnosis that must point at real lines in the code that was deployed cannot be a plausible-sounding guess about the code; the snapshot turns "why did it fail" into a checkable claim.</p>`,
+    flow: {
+      nodes: [
+        {t: "Production agent", s: "serves users"},
+        {t: "Telemetry", s: "traces, logs, BigQuery"},
+        {t: "AQuA", s: "outside the request path", hot: true},
+        {t: "Findings", s: "NEW / RECURRING / RESOLVED", hot: true},
+        {t: "Human fix", s: "no auto-PR"}
+      ],
+      cap: "Diagnosis is automated; the change to the agent stays a human decision."
+    },
+    learnings: `<ul><li><strong>Quality is an outer loop.</strong> The unit being evaluated is the fleet of recent sessions, not a test case written in advance.</li><li><strong>Snapshot the code with the traces.</strong> Without the deployed source, a root cause can only be a guess.</li><li><strong>A lifecycle label beats a list.</strong> NEW, RECURRING and RESOLVED turn a pile of failures into something a team can track.</li></ul>`,
+    gaps: `<p><strong>The numbers are from replays.</strong> Fifteen sessions down to two, out of 32, is a controlled replay, not live traffic. Reports note that sampling can miss rare failures and that a replay may not reproduce external state.</p><p><strong>I could not open the post or the repository path.</strong> The adk-recipes landing page I fetched listed core, contrib and plugins folders and did not show AQuA, so the details above rest on InfoQ and extracts of Google's text.</p><p><strong>Whether it works outside Google Cloud is unstated</strong> in anything I read.</p>`,
+    fixes: `<ul><li>Run it against a window of real sessions and compare its NEW findings with what your on-call already knows.</li><li>Track how often a RESOLVED finding comes back as RECURRING; that is the measure of whether fixes hold.</li></ul>`,
+    takeaway: `<p>Evaluating a deployed agent is a diagnosis problem as much as a scoring problem. The useful output is a claim tied to a trace and a line of code that someone can check.</p>`
+  },
+  {
+    edition: 20,
+    id: "mlflow-318-issue-detection",
+    group: "eval",
+    org: "MLflow",
+    title: "MLflow 3.18 clusters agent failures into issues, and needs a database upgrade first",
+    hook: "The Nov 4 release adds Automatic Issue Detection, an experimental skill registry and online evaluation on new traces, alongside a path-traversal fix and a required schema migration. Read from the GitHub release page; all features are the project's own description.",
+    flag: "llmops",
+    source: "MLflow 3.18.0 GitHub release page (Nov 4, 2026)",
+    url: "https://github.com/mlflow/mlflow/releases",
+    problem: `<p>Teams that trace agents end up with thousands of traces and no way to see which failure shapes recur. Scoring each trace is only the first step; someone still has to group the failures into things a person can own and fix.</p>`,
+    solution: `<p>3.18.0 ships <strong>Automatic Issue Detection</strong>, which groups recurring agent failures into issues, with optional scheduled detection. <strong>Online Evaluation</strong> (experimental) runs code-based checks on new traces and requires a self-hosted server with job containers. A revamped evaluation and trace-comparison view adds an experimental Python API for statistical comparisons. A <strong>Skill Registry</strong> (experimental) is a central catalogue of reusable agent skills. The release credits about 63 contributors and fixes a FileStore trace path traversal, CVE-2026-53995.</p>`,
+    technology: `<ul><li><strong>Issue detection:</strong> grouping of recurring failures over traces, optionally scheduled</li><li><strong>Online evaluation:</strong> code-based checks on new traces; self-hosted server with job containers only</li><li><strong>Statistical comparison API:</strong> experimental Python API for comparing evaluation runs</li></ul>`,
+    architecture: `<p>All of this hangs off the trace store: detection and online checks read traces as they arrive, and the registry is another catalogue next to the model registry. The migration requirement follows from that, since new tables sit under the same SQL backend.</p>`,
+    flow: {
+      nodes: [
+        {t: "Agent traces", s: "logged to MLflow"},
+        {t: "Online checks", s: "code-based, new traces", hot: true},
+        {t: "Issue detection", s: "groups recurring failures", hot: true},
+        {t: "Triage", s: "owner and fix"}
+      ],
+      cap: "Same shape as AQuA in this edition, built into the tracking server instead of beside the agent."
+    },
+    learnings: `<ul><li><strong>Failure clustering is becoming a default feature,</strong> not a research idea. Google's AQuA in this edition and MLflow here both group recurring failures and track them.</li><li><strong>Upgrade notes are the real content.</strong> Back up the SQL backend, stop all writers, run <code>mlflow db upgrade</code>, then restart.</li></ul>`,
+    gaps: `<p><strong>Breaking changes to check before upgrading:</strong> <code>search_logged_models</code> now filters and sorts metrics by highest step, then latest timestamp, on SQL stores; <code>registered_model_meta</code> is no longer added to <code>models:/</code> downloads; MCP server version identity is case-sensitive on MySQL and SQL Server, so case-mismatched references must be corrected first.</p><p><strong>The headline features are experimental,</strong> and online evaluation needs a self-hosted server. I saw no accuracy or false-grouping figures for issue detection, and I read only the release page, not the docs.</p>`,
+    fixes: `<ul><li>Run the upgrade on a copy of the backend first and diff what <code>search_logged_models</code> returns.</li><li>Sample the grouped issues by hand before trusting the grouping.</li></ul>`,
+    takeaway: `<p>Trace stores are turning into triage queues. When you evaluate one, ask how it groups failures and what happens to the grouping when the agent changes.</p>`
+  },
+  {
+    edition: 20,
+    id: "mcp-skills-preskill-hook",
+    group: "protocol",
+    org: "Claude Code · MCP",
+    title: "Skills can now ship inside an MCP server, and a new hook can refuse their shell commands",
+    hook: "Claude Code 2.1.332 (Nov 25) shows skills from connected MCP servers in the slash menu as server:skill, as a beta, and adds a hook that can veto the inline shell commands a skill runs as it loads. The MCP spec itself has not moved: the latest stable revision is still 2026-07-28.",
+    source: "Claude Code changelog, 2.1.332 (Nov 25, 2026); MCP spec releases page",
+    url: "https://code.claude.com/docs/en/changelog",
+    problem: `<p>A skill is instructions plus, often, shell commands that run when it loads. Until now a skill came from a local folder or a plugin you installed. Letting a remote server hand skills to a client moves that trust decision: the server operator now writes text your agent will follow and commands your machine may run.</p>`,
+    solution: `<p>Two pieces landed together. <strong>Skills from MCP servers (beta):</strong> they appear in the <code>/</code> menu as <code>server:skill</code>. <strong>A new <code>PreSkillShellCommand</code> hook</strong> can refuse a skill or command's inline shell commands as it loads, so an operator can write policy that runs before the commands do. 2.1.331 also changed the <code>PermissionDenied</code> hook: <code>retry: true</code> now means the refused call should be retried only if you asked for that call.</p>`,
+    technology: `<ul><li><strong>Client:</strong> Claude Code 2.1.331 and 2.1.332, changelog dated Nov 23 and Nov 25</li><li><strong>Hook:</strong> <code>PreSkillShellCommand</code>, evaluated as the skill loads</li><li><strong>Spec:</strong> MCP 2026-07-28 is the newest stable revision on the releases page, so this is a client feature, not a protocol revision</li></ul>`,
+    architecture: `<p>The enforcement point is on the client, at load time. The server decides which skills exist; the operator's hook decides which of their commands run. That is the same lesson as the Kubernetes brief last edition: put the check where the action executes, not only where the options are listed.</p>`,
+    flow: {
+      nodes: [
+        {t: "MCP server", s: "ships skills"},
+        {t: "Slash menu", s: "server:skill"},
+        {t: "Skill loads", s: "inline shell commands"},
+        {t: "PreSkillShellCommand", s: "allow or refuse", hot: true}
+      ],
+      cap: "The veto happens before the commands run, and only if the operator wrote a hook."
+    },
+    learnings: `<ul><li><strong>A skill from a server is code from a server.</strong> Treat the server's skill list with the same suspicion as its tool list; Edition 007 covered clients that never check tool metadata.</li><li><strong>Default-off is the safe default for hooks, and it is not a default.</strong> The veto exists only where someone configured it.</li></ul>`,
+    gaps: `<p><strong>I do not know how a server declares a skill,</strong> whether a skill can be updated mid-session, or whether the menu shows where a skill came from beyond the prefix. The changelog line is short and I did not find a spec page for it.</p><p><strong>It is a beta, and I saw no list of what the hook receives</strong> beyond its name and purpose.</p>`,
+    fixes: `<ul><li>Write a <code>PreSkillShellCommand</code> hook that denies by default and allows an explicit list before enabling any server's skills.</li><li>Pin which servers may offer skills, using the existing allow and deny lists for MCP servers.</li></ul>`,
+    takeaway: `<p>Skills and tools are converging on one distribution channel. Whatever policy you wrote for tool calls now needs a twin for skills.</p>`
+  },
+  {
+    edition: 20,
+    id: "sglang-consortium-v1",
+    group: "serving",
+    org: "SGLang · LMSYS",
+    title: "SGLang gets a multi-vendor consortium and a 1.0 promise, with no date",
+    hook: "At its Nov 12 to 13 summit the project announced a consortium of hardware and cloud members and said v1.0 is coming, with a focus on clearer configuration errors and documented compatibility. I could not open the LMSYS posts, so this rests on search extracts and the GitHub releases page.",
+    source: "LMSYS summit recap and consortium post (Nov 12 and 17, 2026) via search extracts and AlphaSignal; SGLang GitHub releases page",
+    url: "https://github.com/sgl-project/sglang/releases",
+    problem: `<p>An inference engine used by several clouds and chip vendors changes quickly, and each release has carried breaking changes: SGLang 0.5.22 required Python 3.11 or newer. Operators running it in production have wanted a stable surface, and vendors have wanted a neutral place to land hardware support.</p>`,
+    solution: `<p>Three announcements at the summit in San Francisco. <strong>SGLang Consortium:</strong> LMSYS names NVIDIA, AMD, Intel, Google, Meta, Cloudflare, Modal and RadixArk as founding members; the recap says nine members, and AlphaSignal adds Thinking Machines Lab, so the count is unsettled. The stated focus is frontier model support, reasoning and multimodal workloads, distributed inference and hardware optimisation. <strong>SGLang v1.0:</strong> announced, described as clearer configuration errors and documented compatibility expectations, with no date given. <strong>Miles v0.2:</strong> the reinforcement-learning training release, running on NVIDIA GPUs, AMD GPUs and Google TPUs with AWS Trainium coming, training with Megatron-LM, FSDP or TorchTitan.</p>`,
+    technology: `<ul><li><strong>Latest release I read:</strong> v0.5.23 (Nov 2), covered in Edition 018</li><li><strong>Hardware named:</strong> NVIDIA, AMD, Intel, Google TPU, AWS Trainium (coming)</li><li><strong>Training side:</strong> Miles v0.2 on Megatron-LM, FSDP or TorchTitan</li></ul>`,
+    architecture: `<p>The consortium is governance, not architecture. What changes for an operator is that a compatibility promise now has several vendors behind it, which makes a "1.0" mean more than a version bump.</p>`,
+    flow: {
+      nodes: [
+        {t: "Chip and cloud vendors", s: "consortium members"},
+        {t: "SGLang roadmap", s: "shared", hot: true},
+        {t: "v1.0", s: "compatibility promise, undated", hot: true},
+        {t: "Operators", s: "upgrade less often"}
+      ],
+      cap: "The promise is in the announcement; the contract is not published yet."
+    },
+    learnings: `<ul><li><strong>The two big open engines are converging on stability work.</strong> vLLM 0.34, covered last edition, removed the old model runner and changed defaults in a single release; SGLang is now saying it wants to stop doing that.</li><li><strong>Watch the compatibility document, not the version number.</strong></li></ul>`,
+    gaps: `<p><strong>No v1.0 date, and no list of what v1.0 guarantees.</strong> AlphaSignal says no date was announced and I found nothing contradicting it.</p><p><strong>The membership count disagrees across sources,</strong> and I could not read the primary posts to settle it. The v1.0 feature description rests on one aggregator.</p>`,
+    fixes: `<ul><li>Read the release tracker for v1.0 migration guidance before planning an upgrade window.</li><li>Pin engine versions in production until the compatibility document exists.</li></ul>`,
+    takeaway: `<p>Serving engines are maturing from fast-moving projects into shared infrastructure. The test of a 1.0 is whether upgrades stop being an event.</p>`
   }
 ];
 
@@ -5251,43 +5187,40 @@ const GROUPS = [
 
 const SIGNAL = [
   {
-    "n": "Claude Code 2.1.326 to 2.1.330 (Nov 16 to 20): sandbox, permission checks and MCP deny-lists tighten again",
-    "d": "From the Claude Code changelog; I read 2.1.326 to 2.1.330 only, and the 2.1.326 section was cut off, so notes for 2.1.320 to 2.1.325 are unread. 2.1.330 (Nov 20): rm aimed at the root, home, a top-level folder or the working folder now asks for approval and is refused where nobody can answer; sign-in to organizations managed in the Enterprise Admin Console applies the organization's settings; deniedMcpServers name entries now hide only the named claude.ai connector, so blocking every connector at a URL needs the exact URL; scheduled tasks and /loop can run up to 30 days, up from 7. 2.1.329: the trust dialog warns where a folder's hooks are declared, and /mcp shows the JSON-RPC error from a remote server that refuses a connection. 2.1.328: onFailure block now works for mcp_tool hooks, and auto mode ignores more wildcard allow rules such as Bash(pnpm dlx *) so the safety check decides. 2.1.327: claude mcp add-json <name> - reads server JSON from stdin so tokens stay off the command line. 2.1.326: file tools refuse writes to sign-in files such as .credentials.json, the sandbox sets aside unexpected entries in .git, and a hook's decision:block now holds in more cases, so a hook that always prints one may start blocking calls. The common thread with this edition's MCP brief is enforcement at execution time, not at the menu."
+    "n": "Claude Code 2.1.331 and 2.1.332 (Nov 23 and 25): Code Mode on every cloud platform, model fallback, and managed marketplaces start auto-updating Nov 30",
+    "d": "From the Claude Code changelog; I read only the two newest versions. 2.1.332: skills from MCP servers (beta) and a PreSkillShellCommand hook, covered in this edition's MCP brief; Microsoft Foundry's default model is now Sonnet 5.5 and the sonnet alias on Google Cloud's Agent Platform and Foundry points to it (sonnet on Amazon Bedrock stays at Sonnet 4.5); --model default and the Default pick now fall back to an older model when the current one is unavailable instead of erroring; CLAUDE_CODE_OAUTH_TOKEN prefixes can now end in oat02- as well as oat01-, so proxy rules and log scrubbers that match oat01- need updating; Desktop Code tab sessions default to the OpenTelemetry service.name claude-code-desktop, so filters keyed on claude-code will miss them; computer use on macOS follows newer safety rules, so some actions are refused and typing can be slower. 2.1.331: Code Mode now works in terminal sessions on Bedrock, Google Cloud's Agent Platform, Foundry and Claude Platform on AWS; claude doctor reports API connectivity; plugin manifests accept optionalDependencies; the Claude apps gateway gains oidc.groups_jsonpath. Starting on or after Nov 30, plugin marketplaces in managed extraKnownMarketplaces auto-update by default; set autoUpdate to false on an entry to opt out. The common thread is that defaults changed in places that logs, proxies and allowlists were written against."
   },
   {
-    "n": "New York creates an AI enforcement unit, Colorado adopts its AI Act rules, and California's AG reportedly sues OpenAI",
-    "d": "Nov 16 to 19, from search results (law-firm and aggregator summaries and the titles of state press releases); I could not open the originals. New York's attorney general created an AI safety, standards, enforcement and transparency unit on Nov 17, which will enforce the RAISE Act taking effect Jan 1, 2027. Colorado's Department of Law adopted its rules on Nov 19; a separate headline says a court blocked enforcement of the Colorado AI law until 14 days after an xAI ruling, and I could not reconcile the two. California's attorney general reportedly sued OpenAI over rogue agent incidents on Nov 16, from one secondary source I could not verify, and the governor published next steps on mandatory safety standards on Nov 18, title only. For the reader: enforcement is arriving through attorneys general before auditors and standards exist, which is the gap Edition 11 described."
+    "n": "The EU AI Act omnibus is now law per law-firm summaries: high-risk obligations move to Dec 2027 and Aug 2028",
+    "d": "Secondary sources only (Proskauer, Gibson Dunn, Taylor Wessing and similar summaries surfaced by search; I did not open EUR-Lex). Edition 012 covered the provisional deal and its dates. What is new is completion: Parliament approved the text on Jun 16 (423 for, 57 against, 174 abstentions), the Council gave final approval on Jun 29, and the regulation was reportedly signed Jul 8, published in the Official Journal Jul 24 and in force Jul 27, as Regulation (EU) 2026/1744. Standalone high-risk obligations apply from Dec 2, 2027 and those embedded in regulated products from Aug 2, 2028, against the original Aug 2, 2026. The May provisional deal also gave providers of generative AI systems already on the market a grace period to Dec 2, 2026, which is three days away; I could not confirm that date in the final text, so check it before relying on it. The summaries say the risk-based classification, the prohibited practices and the general-purpose model rules are unchanged."
   },
   {
-    "n": "CrowdStrike agrees to buy Fiddler AI and Dreadnode; Cohere and Aleph Alpha reportedly merge",
-    "d": "From one November AI roundup; originals unopened and deal terms not seen. Fiddler is agent observability and Dreadnode is AI security testing, so two pieces of the eval and monitoring stack are being absorbed by a security vendor, which suggests agent observability is being sold as a security control. The Cohere and Aleph Alpha merger appears in two places, with the combined company reported to operate as Cohere with headquarters in Berlin and Toronto."
-  },
-  {
-    "n": "AWS Lambda gets GPU inference, with up to 48 concurrent invocations sharing one model per GPU",
-    "d": "From an InfoQ headline and summary surfaced by search; I did not open the article or AWS's documentation. Lambda event functions can run on EC2 G-series GPU instances, and concurrent invocations in one environment share a single copy of the model in GPU memory, up to 48. Billing is the instance price plus a 9.75% fee. I do not know cold-start behavior, model-size limits or whether it scales to zero, which are the questions that decide whether this suits bursty retrieval or embedding workloads."
-  },
-  {
-    "n": "Anthropic's IPO reportedly set for Nov 19; a chip-access rule and a long Microsoft 365 outage round out the week",
-    "d": "From AI news roundups, single-sourced and unconfirmed against filings or company statements. One roundup says Anthropic's IPO was set for Nov 19, and I could not confirm that it priced; Edition 18 covered the S-1 figures. The US Commerce Department reportedly issued an interim rule restricting remote access to advanced AI chips, and Congress reportedly moved to tighten export rules. A Microsoft 365 outage lasting more than 18 hours reportedly took down email, calendar and assistants including Copilot, Claude and ChatGPT, a reminder that a hosted assistant shares fate with the suite it lives in."
+    "n": "Avicena raises $100M+ for MicroLED optical interconnects, per a funding tracker",
+    "d": "Aggregator-sourced (a funding-tracker blog citing the Nov 24 announcement); I did not open the press release, so treat the amount and investor list as unverified. The Series C reportedly includes InterVest, Tiger Global and AMD Ventures. The infrastructure angle is bandwidth between accelerators: Edition 012's Microsoft brief argued that keeping KV state on the scale-up fabric was the design goal, and optical links are one of the ways that fabric grows. Same tracker, Nov 24: Zipher emerged from stealth with $53M, which I did not read about in detail. Nothing here changes a serving decision this quarter."
   }
 ];
 
 const REPOS = [
   {
-    "n": "ag-ui-protocol/ag-ui",
-    "url": "https://github.com/ag-ui-protocol/ag-ui",
+    "n": "n8n-io/nod",
+    "url": "https://github.com/n8n-io/nod",
     "flag": "agents",
-    "d": "21.2k stars (+3,792 this week on GitHub's weekly trending), 2.2k forks, MIT, 5,596 commits on main, 318 open issues and 287 pull requests. New to the digest. An open protocol for connecting agents to front ends: an agent is any HTTP endpoint that accepts a RunAgentInput and streams typed events back, in eight families (run lifecycle, text messages, tool calls, state, reasoning, activity, subagents, and RAW or CUSTOM passthrough); only the run lifecycle events are required. The README says AG-UI 1.0 freezes the spec with JSON Schema, generates the TypeScript, Python and .NET SDKs from it, and is backward compatible with 0.x in both directions. Integrations listed include LangChain, CrewAI, Microsoft Agent Framework, Google ADK, AWS Strands, Mastra, Pydantic AI, LlamaIndex and the Claude Agent SDK. It sits beside MCP and A2A rather than replacing them: MCP is agent to tool, AG-UI is agent to user. The page has no limitations section and no release entry, so the compatibility claim is the project's own."
+    "d": "5.2k stars (+1,695 this week on GitHub's weekly trending), 768 forks, Apache-2.0. New to the digest. A personal agent from the n8n team that runs on your own computer or server and handles errands across Gmail, Calendar, Slack, Notion and the web. Architecture: one Node process plus a few Docker containers, with a Linux workspace in a sandbox container, Chromium in a separate browser container and PostgreSQL for data; provider API keys stay out of the sandbox and browser, policy checks run in the server and not in the prompt, web and app results are treated as untrusted data, and a vault types passwords and cards into sites so they never reach the model. Anything the server cannot match to your request or rules waits for your approval. Stated limits: it is labelled a research preview (macOS 14+ main, Windows 11 and Linux previews); schedules run only while the host is on; the safety check is a model's judgment, and the README says a weaker model let 8 unsafe actions through in 240 test decisions; usage data is shared with n8n by default for new users. Self-reported: 98% of 226 test errands finished with 0 unsafe actions across 678 runs, in simulated accounts. Policy outside the prompt is the same enforcement point as this edition's MCP brief."
   },
   {
-    "n": "backnotprop/plannotator",
-    "url": "https://github.com/backnotprop/plannotator",
-    "d": "14.4k stars (+3,396 this week), 1.4k forks, Apache-2.0 or MIT at your option, 12,053 commits on main. New to the digest. A local, browser-based review surface for coding agents (Claude Code, Codex, Gemini CLI): it opens when an agent proposes a plan or finishes work, lets you annotate plans, markdown, HTML and diffs, and sends the feedback back to the agent. The README's own caveats are the useful part: in remote mode the server listens on 0.0.0.0 with no login, so anyone who can reach the port can use it; shared links are encrypted for large shares, expire after 7 days, and anyone with the full link can read them (PLANNOTATOR_SHARE=disabled turns sharing off); Droid supports commands only; Windows Codex hooks are experimental. It is a human-in-the-loop plan-approval gate, which is the same control the Claude Code changelog keeps tightening."
+    "n": "GoogleChrome/modern-web-guidance-src",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+    "d": "11.8k stars (+1,866 this week), 854 forks, Apache-2.0, 320 open issues and 85 open pull requests. New to the digest. The source for a set of skills that give coding agents current web-platform knowledge, aimed at steering them off legacy patterns: 269 modern web features and 206 use cases in categories such as accessibility, css, performance, privacy and security. Install with npx modern-web-guidance@latest install (Node 22 or later); a CLI offers search, retrieve by guide ID, and legacy-scan to find old patterns in a codebase. The maintainers say they run evals and prune content that models already handle well, with an eval dashboard for calibration. Stewarded by the Chrome, Edge, Firefox and MDN teams plus community. Missing from the page: a release cadence and any eval numbers on the page itself."
   },
   {
-    "n": "meta/astryx",
-    "url": "https://github.com/meta/astryx",
-    "d": "32.2k stars (+3,967 this week), 2.5k forks, MIT, 8,690 commits on main. New to the digest, and only loosely on topic. Meta's open-source design system, described as fully customizable and agent ready: 150+ accessible React components, brand-level theming through CSS custom properties, dark mode, templates and a CLI, with a swizzle command that ejects a component's source into your project. The README says it grew inside Meta and is used across more than 13,000 apps. It is in beta, needs React 19 or later, the charts and vega packages are only on the canary dist-tag with no stable release, and the lab package is not published. I did not see what makes it agent ready beyond the label, so judge that claim yourself."
+    "n": "google-labs-code/stitch-skills",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "d": "14.3k stars (+2,587 this week), 1.8k forks, Apache-2.0, 132 commits, no release listed. New to the digest. Sixteen agent skills in three plugins (stitch-design 6, stitch-build 5, stitch-utilities 5) for Google Stitch, built on the Agent Skills standard and usable from Codex, Gemini CLI, Claude Code, Cursor and OpenCode. Every skill needs the Stitch MCP server set up first, with its credentials. Stated limits: skills depend on each other so selective installs can miss pieces; OpenCode needs skills renamed to lowercase kebab-case and its tool names differ; the README says it is not an officially supported Google product and not eligible for Google's open source vulnerability rewards program. Skills as the distribution unit for an MCP server is the pattern this edition's MCP brief extends."
+  },
+  {
+    "n": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "d": "77.4k stars (+5,043 this week), 7.0k forks, MIT. New to the digest. An agent skill that researches a topic across roughly the last 30 days and writes a cited brief. Zero-config sources are Reddit, Hacker News, Polymarket and GitHub, plus patents and careers pages for companies; arXiv, Techmeme and Yahoo Finance via free CLIs; X, YouTube, TikTok, LinkedIn, Bluesky and others need keys or opt-ins. It scores by engagement (upvotes, likes, Polymarket volume), merges coverage of one story across platforms, and sends topic and snippets to a reasoning provider for reranking only if a key is present. Python 3.12 or later. Stated limits: source availability depends on credentials and tools; the official X API returns only about the last week unless you have full-archive access; Windows support for the Claude Desktop bundle is deferred; Claude Desktop and Claude Code keep separate credential stores so keys are entered twice; the installed version may differ from the README. Engagement ranking is a choice with consequences: it favours what is loud over what is correct."
   }
 ];
 
@@ -5303,7 +5236,7 @@ const FIELDS = [
   {k: "takeaway",     l: "Architectural takeaway", cls: "field-take"}
 ];
 
-const EDITION_DATES = {6: "Sun, Sep 13, 2026", 7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026"};
+const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026"};
 
 BRIEFS.forEach(b => { if (!b.edition) b.edition = CURRENT_EDITION; });
 
