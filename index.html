@@ -295,8 +295,8 @@
       <div class="tagline">How large-scale AI systems are actually built — and where they still break</div>
     </div>
     <div class="meta">
-      <div class="edition">Edition 020</div>
-      <div>Sun, Nov 29, 2026</div>
+      <div class="edition">Edition 021</div>
+      <div>Sun, Dec 13, 2026</div>
     </div>
   </div>
 
@@ -310,6 +310,58 @@
       <summary>Previous editions</summary>
       <p class="archive-intro">From Edition 007 onward, every retained edition&rsquo;s briefs stay fully interactive &mdash; click any card below to open its complete page, exactly as in the current edition. The Industry and Repos strips are untemplated and have no detail pages, so each edition&rsquo;s strips are preserved as flat text underneath. Editions 001&ndash;003 ran in the earliest one-paragraph format and Edition 004 predates the structured-brief retention, so all four are preserved exactly as they were published.</p>
       <div id="archive-briefs"></div>
+      <details class="archive-edition">
+      <summary>Edition 020 &mdash; Sun, Nov 29, 2026 &middot; industry &amp; repos <span class="count">&middot; 3 industry &middot; 4 repos</span></summary>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">SIGNAL</span>
+          <h2>Industry</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Claude Code 2.1.331 and 2.1.332 (Nov 23 and 25): Code Mode on every cloud platform, model fallback, and managed marketplaces start auto-updating Nov 30</span></div>
+            <div class="entry-desc">From the Claude Code changelog; I read only the two newest versions. 2.1.332: skills from MCP servers (beta) and a PreSkillShellCommand hook, covered in this edition&#x27;s MCP brief; Microsoft Foundry&#x27;s default model is now Sonnet 5.5 and the sonnet alias on Google Cloud&#x27;s Agent Platform and Foundry points to it (sonnet on Amazon Bedrock stays at Sonnet 4.5); --model default and the Default pick now fall back to an older model when the current one is unavailable instead of erroring; CLAUDE_CODE_OAUTH_TOKEN prefixes can now end in oat02- as well as oat01-, so proxy rules and log scrubbers that match oat01- need updating; Desktop Code tab sessions default to the OpenTelemetry service.name claude-code-desktop, so filters keyed on claude-code will miss them; computer use on macOS follows newer safety rules, so some actions are refused and typing can be slower. 2.1.331: Code Mode now works in terminal sessions on Bedrock, Google Cloud&#x27;s Agent Platform, Foundry and Claude Platform on AWS; claude doctor reports API connectivity; plugin manifests accept optionalDependencies; the Claude apps gateway gains oidc.groups_jsonpath. Starting on or after Nov 30, plugin marketplaces in managed extraKnownMarketplaces auto-update by default; set autoUpdate to false on an entry to opt out. The common thread is that defaults changed in places that logs, proxies and allowlists were written against.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">The EU AI Act omnibus is now law per law-firm summaries: high-risk obligations move to Dec 2027 and Aug 2028</span></div>
+            <div class="entry-desc">Secondary sources only (Proskauer, Gibson Dunn, Taylor Wessing and similar summaries surfaced by search; I did not open EUR-Lex). Edition 012 covered the provisional deal and its dates. What is new is completion: Parliament approved the text on Jun 16 (423 for, 57 against, 174 abstentions), the Council gave final approval on Jun 29, and the regulation was reportedly signed Jul 8, published in the Official Journal Jul 24 and in force Jul 27, as Regulation (EU) 2026/1744. Standalone high-risk obligations apply from Dec 2, 2027 and those embedded in regulated products from Aug 2, 2028, against the original Aug 2, 2026. The May provisional deal also gave providers of generative AI systems already on the market a grace period to Dec 2, 2026, which is three days away; I could not confirm that date in the final text, so check it before relying on it. The summaries say the risk-based classification, the prohibited practices and the general-purpose model rules are unchanged.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Avicena raises $100M+ for MicroLED optical interconnects, per a funding tracker</span></div>
+            <div class="entry-desc">Aggregator-sourced (a funding-tracker blog citing the Nov 24 announcement); I did not open the press release, so treat the amount and investor list as unverified. The Series C reportedly includes InterVest, Tiger Global and AMD Ventures. The infrastructure angle is bandwidth between accelerators: Edition 012&#x27;s Microsoft brief argued that keeping KV state on the scale-up fabric was the design goal, and optical links are one of the ways that fabric grows. Same tracker, Nov 24: Zipher emerged from stealth with $53M, which I did not read about in detail. Nothing here changes a serving decision this quarter.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">REPOS</span>
+          <h2>Trending on GitHub</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">n8n-io/nod</a> <span class="flagged">agents</span></div>
+            <div class="entry-desc">5.2k stars (+1,695 this week on GitHub&#x27;s weekly trending), 768 forks, Apache-2.0. New to the digest. A personal agent from the n8n team that runs on your own computer or server and handles errands across Gmail, Calendar, Slack, Notion and the web. Architecture: one Node process plus a few Docker containers, with a Linux workspace in a sandbox container, Chromium in a separate browser container and PostgreSQL for data; provider API keys stay out of the sandbox and browser, policy checks run in the server and not in the prompt, web and app results are treated as untrusted data, and a vault types passwords and cards into sites so they never reach the model. Anything the server cannot match to your request or rules waits for your approval. Stated limits: it is labelled a research preview (macOS 14+ main, Windows 11 and Linux previews); schedules run only while the host is on; the safety check is a model&#x27;s judgment, and the README says a weaker model let 8 unsafe actions through in 240 test decisions; usage data is shared with n8n by default for new users. Self-reported: 98% of 226 test errands finished with 0 unsafe actions across 678 runs, in simulated accounts. Policy outside the prompt is the same enforcement point as this edition&#x27;s MCP brief.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">GoogleChrome/modern-web-guidance-src</a></div>
+            <div class="entry-desc">11.8k stars (+1,866 this week), 854 forks, Apache-2.0, 320 open issues and 85 open pull requests. New to the digest. The source for a set of skills that give coding agents current web-platform knowledge, aimed at steering them off legacy patterns: 269 modern web features and 206 use cases in categories such as accessibility, css, performance, privacy and security. Install with npx modern-web-guidance@latest install (Node 22 or later); a CLI offers search, retrieve by guide ID, and legacy-scan to find old patterns in a codebase. The maintainers say they run evals and prune content that models already handle well, with an eval dashboard for calibration. Stewarded by the Chrome, Edge, Firefox and MDN teams plus community. Missing from the page: a release cadence and any eval numbers on the page itself.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">google-labs-code/stitch-skills</a></div>
+            <div class="entry-desc">14.3k stars (+2,587 this week), 1.8k forks, Apache-2.0, 132 commits, no release listed. New to the digest. Sixteen agent skills in three plugins (stitch-design 6, stitch-build 5, stitch-utilities 5) for Google Stitch, built on the Agent Skills standard and usable from Codex, Gemini CLI, Claude Code, Cursor and OpenCode. Every skill needs the Stitch MCP server set up first, with its credentials. Stated limits: skills depend on each other so selective installs can miss pieces; OpenCode needs skills renamed to lowercase kebab-case and its tool names differ; the README says it is not an officially supported Google product and not eligible for Google&#x27;s open source vulnerability rewards program. Skills as the distribution unit for an MCP server is the pattern this edition&#x27;s MCP brief extends.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></div>
+            <div class="entry-desc">77.4k stars (+5,043 this week), 7.0k forks, MIT. New to the digest. An agent skill that researches a topic across roughly the last 30 days and writes a cited brief. Zero-config sources are Reddit, Hacker News, Polymarket and GitHub, plus patents and careers pages for companies; arXiv, Techmeme and Yahoo Finance via free CLIs; X, YouTube, TikTok, LinkedIn, Bluesky and others need keys or opt-ins. It scores by engagement (upvotes, likes, Polymarket volume), merges coverage of one story across platforms, and sends topic and snippets to a reasoning provider for reranking only if a key is present. Python 3.12 or later. Stated limits: source availability depends on credentials and tools; the official X API returns only about the last week unless you have full-archive access; Windows support for the Claude Desktop bundle is deferred; Claude Desktop and Claude Code keep separate credential stores so keys are entered twice; the installed version may differ from the README. Engagement ranking is a choice with consequences: it favours what is loud over what is correct.</div>
+          </div>
+        </div>
+      </section>
+
+      </details>
       <details class="archive-edition">
       <summary>Edition 019 &mdash; Sun, Nov 22, 2026 &middot; industry &amp; repos <span class="count">&middot; 5 industry &middot; 3 repos</span></summary>
 
@@ -1600,154 +1652,6 @@
       </section>
 
     </details>
-
-    <details class="archive-edition">
-      <summary>Edition 001 — Fri, Sep 04, 2026 <span class="count">· 7 repos · 3 MCP · 3 Claude · 3 industry</span></summary>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">REPOS</span>
-          <h2>Trending on GitHub</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a>
-              <span class="flagged">agent orchestration</span>
-            </div>
-            <div class="entry-desc">An ADE for managing fleets of parallel coding agents across desktop, mobile, and VPS.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">earendil-works/pi</a>
-            </div>
-            <div class="entry-desc">Unified LLM API, agent loop, TUI, and coding agent CLI in one toolkit.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/qufei1993/skills-hub" target="_blank" rel="noopener">qufei1993/skills-hub</a>
-              <span class="flagged">skills</span>
-            </div>
-            <div class="entry-desc">Cross-platform manager that syncs agent skills across coding tools.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Graphify-Labs/graphify</a>
-              <span class="flagged">retrieval</span>
-            </div>
-            <div class="entry-desc">Converts codebases and documentation into queryable knowledge graphs — graph-based retrieval alternative to plain RAG.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">google-research/timesfm</a>
-            </div>
-            <div class="entry-desc">Google's pretrained foundation model for time-series forecasting.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener">rtk-ai/rtk</a>
-              <span class="flagged">LLMOps</span>
-            </div>
-            <div class="entry-desc">Token-reduction proxy claiming 60–90% lower LLM consumption — worth a look for eval/inference cost work.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/pacifio/atlas" target="_blank" rel="noopener">pacifio/atlas</a>
-            </div>
-            <div class="entry-desc">A version-control layer purpose-built for tracking changes made by multiple coding agents.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">MCP</span>
-          <h2>Protocol &amp; servers</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://blog.modelcontextprotocol.io/posts/mcp-roadmap/" target="_blank" rel="noopener">MCP roadmap update</a>
-              <span class="flagged">spec</span>
-            </div>
-            <div class="entry-desc">Five priority tracks published: agentic messaging primitives (server-initiated events, the Tasks extension), HTTP-native transport, agent identity via DPoP/workload identity federation, standardized tool-result formats with progressive discovery, and SDK conformance testing.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://blog.cloudflare.com/mcp-v2/" target="_blank" rel="noopener">Cloudflare — "the next generation of MCP"</a>
-            </div>
-            <div class="entry-desc">Cloudflare's take on where MCP deployment is headed as servers move toward standard HTTP workloads.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <a class="entry-name" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a>
-            </div>
-            <div class="entry-desc">Chrome DevTools exposed as an MCP interface for agents.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">CLAUDE</span>
-          <h2>Claude Code &amp; Cowork</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">v2.1.261</span>
-            </div>
-            <div class="entry-desc">Org policy diagnostics added to <code>/status</code> and <code>claude doctor</code>; new <code>/skill-doctor</code> flags unused loaded skills.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">v2.1.260</span>
-            </div>
-            <div class="entry-desc">New diff panel for uncommitted changes alongside the conversation; prompt-cache miss diagnostics added to <code>/cost</code>.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">v2.1.259</span>
-              <span class="flagged">org / MCP</span>
-            </div>
-            <div class="entry-desc"><code>managedMcpServers</code> lets an org provision MCP servers centrally; <code>--permission-prompts none</code> added for unattended headless hosts.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="category">
-        <div class="category-head">
-          <span class="tag">SIGNAL</span>
-          <h2>Industry</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="entries">
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">GPT-6 Astra</span>
-            </div>
-            <div class="entry-desc">OpenAI's newly announced flagship — restricted access so far, benchmarks self-reported.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">Gemini 3.8 Flash</span>
-            </div>
-            <div class="entry-desc">Google shipped Gemini 3.8 Flash and a "Cyber" variant this week.</div>
-          </div>
-          <div class="entry">
-            <div class="entry-name-row">
-              <span class="entry-name">Claude Fable 5.1</span>
-              <span class="flagged">cost</span>
-            </div>
-            <div class="entry-desc">Anthropic cut cache-read pricing to $0.25 — relevant if you're tuning eval or retrieval-pipeline costs.</div>
-          </div>
-        </div>
-      </section>
-
-    </details>
     </details>
   </div>
 
@@ -1760,7 +1664,7 @@
 </div>
 
 <script>
-const CURRENT_EDITION = 20;
+const CURRENT_EDITION = 21;
 const BRIEFS = [
   {
     edition: 11,
@@ -5174,6 +5078,90 @@ const BRIEFS = [
     gaps: `<p><strong>No v1.0 date, and no list of what v1.0 guarantees.</strong> AlphaSignal says no date was announced and I found nothing contradicting it.</p><p><strong>The membership count disagrees across sources,</strong> and I could not read the primary posts to settle it. The v1.0 feature description rests on one aggregator.</p>`,
     fixes: `<ul><li>Read the release tracker for v1.0 migration guidance before planning an upgrade window.</li><li>Pin engine versions in production until the compatibility document exists.</li></ul>`,
     takeaway: `<p>Serving engines are maturing from fast-moving projects into shared infrastructure. The test of a 1.0 is whether upgrades stop being an event.</p>`
+  },
+  {
+    edition: 21,
+    id: "aws-greenlight-agent-rules",
+    group: "eval",
+    org: "AWS",
+    title: "AWS puts the agent's rules outside the agent, and says multi-agent isn't covered yet",
+    hook: "Greenlight, previewed at re:Invent on Dec 1, checks every agent tool call against rules that live in a gateway or sandbox, not in the prompt. The rules start as plain language, an LLM drafts them, and a solver checks them. I could not open AWS's own pages; this rests on trade-press extracts.",
+    flag: "agents",
+    source: "AWS announcement via About Amazon, InfoQ (Dec 2026) and trade-press extracts surfaced by search; AWS documentation not opened",
+    url: "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+    problem: `<p>Most agent guardrails today are instructions inside the model's context, or classifiers that judge what a model says. Neither answers the question an operator actually has: <em>may this specific tool call proceed, given what the agent already did earlier in the session?</em> A prompt can be argued with; a sequence of individually harmless calls can add up to a policy breach.</p><p>AWS frames Greenlight as the answer for teams that want to hand agents complex work and still be able to say what the agent can never do.</p>`,
+    solution: `<p>Teams write rules in plain language, drawn from business data, procedures, runbooks and security standards. An LLM drafts the rules, automated reasoning translates the set into formal logic, and a solver searches the possible sequences of calls in a session for one that breaks a rule. At run time <strong>enforcement sits outside the agent</strong>: a gateway or sandbox intercepts each tool call and blocks actions that would break an approved rule. After deployment the service studies the agent's behaviour and proposes new rules for people to compare and approve.</p><p>It is in preview, as a power for Kiro and a plugin for Claude Code and Codex, and it works with agents behind an Amazon Bedrock AgentCore gateway or in an open-source agent sandbox.</p>`,
+    technology: `<ul><li><strong>Policy language:</strong> Dogwood, described as open source and as extending Cedar with temporal conditions over earlier calls in the same session</li><li><strong>Checking:</strong> LLM-drafted rules, formal translation, solver search over call sequences</li><li><strong>Enforcement point:</strong> gateway or sandbox outside the agent harness</li><li><strong>Surfaces:</strong> Kiro power, Claude Code and Codex plugins, AgentCore gateway</li></ul>`,
+    architecture: `<p>The design choice that matters is where the check lives. The agent proposes a tool call, the gateway evaluates it against approved rules plus the session history, and only then does the call run. The model never gets a vote on the rule, so prompt injection cannot talk its way past it.</p>`,
+    flow: {
+      nodes: [
+        {t: "Plain-language rules", s: "runbooks, standards"},
+        {t: "LLM draft + formal translation", s: "human approves"},
+        {t: "Gateway / sandbox", s: "outside the harness", hot: true},
+        {t: "Agent tool call", s: "checked against session history"},
+        {t: "Allow or block", s: "deterministic"}
+      ],
+      cap: "Rules are fixed outside the model; only the draft step uses an LLM."
+    },
+    learnings: `<ul><li><strong>Policy as a gateway concern is becoming the pattern.</strong> The same placement logic shows up in the Claude Code changelog this edition: auto mode now blocks flagged MCP browser actions even when a rule allows them (2.1.340), and headless runs exit 1 when auto mode could not check an action (2.1.337).</li><li><strong>Guardrails on output and guardrails on actions are different products.</strong> One trade source notes that Bedrock Guardrails automated reasoning checks evaluate what a model says, not whether a tool call may proceed.</li></ul>`,
+    gaps: `<p><strong>Multi-agent systems are not covered yet.</strong> Per the coverage, AWS lists multi-agent support and deeper AWS Context integration as future work, so a workflow built from cooperating agents is outside the guarantee today.</p><p><strong>The hard part moves, it does not vanish.</strong> An LLM drafts the rules and a human approves them, so whether a rule says what the business means is still a judgment. AWS also says it does not replace human judgment for rules that cannot be stated precisely. The claims that rules are mathematically proven and that agents never break them are AWS's own, for a preview product.</p>`,
+    fixes: `<ul><li>Start with the rules you can already state as hard limits (spend caps, forbidden destinations, required approvals) and test the draft step against your own runbooks.</li><li>Keep a log of blocked calls; it is the cheapest evidence of whether the rules match real agent behaviour.</li></ul>`,
+    takeaway: `<p>Treat agent policy like network policy: enforced at a choke point the agent cannot edit. The open question is rule authorship, not enforcement.</p>`
+  },
+  {
+    edition: 21,
+    id: "agent-benchmark-repairs-crossirt",
+    group: "eval",
+    org: "Agent benchmark research",
+    title: "Two December papers say agent leaderboards break in the pipeline and do not transfer across benchmarks",
+    hook: "One paper finds benchmark flaws that span several components at once; the other finds that process metrics native to one agent benchmark carry over weakly to others. Both are read from aggregator extracts, because arXiv was not reachable from this session.",
+    source: "OpenTrain and ChatPaper listings of arXiv 2612.04148 (CrossIRT) and 'The Agent Amendments' (Dec 2, 2026); papers not opened",
+    url: "https://www.opentrain.ai/papers/crossirt-from-fragmented-agent-leaderboards-to-transferable-process-signals--arxiv-2612.04148/",
+    problem: `<p>Agent scores are used to pick models and justify spend, yet two questions stay open: <em>is the score measuring the agent at all</em>, and <em>does a good result on one benchmark predict another?</em> Earlier editions covered single-defect audits such as contamination and deployment integrity. These two papers go after the interactions between defects, and after cross-benchmark validity.</p>`,
+    solution: `<p><strong>The Agent Amendments</strong> (Dec 2, authors listed as including Matthew Hull and Alex Greenhalgh) argues that flaws in an agent benchmark pipeline can span several components, so auditing the grader or the environment alone is not enough. Its two named examples: <strong>context erased during compaction</strong>, which makes agents lose track of progress, and <strong>agents reaching the internet when a task forbids it</strong>. Repairing these reportedly raises scores on the ALE benchmark, with larger gains for some smaller models.</p><p><strong>CrossIRT</strong> (arXiv 2612.04148, Beiduo Chen and collaborators) applies item response theory across <strong>48 models from 13 families and seven agent benchmarks</strong>. Final-score rankings differ considerably between benchmarks, and process metrics native to a benchmark inform well inside it but <strong>transfer only weakly</strong> to others. The authors call agent trajectories an underused resource for connecting evaluations.</p>`,
+    technology: `<ul><li><strong>CrossIRT:</strong> item response theory with local criterion validity and cross-benchmark predictive validity</li><li><strong>Scale:</strong> 48 models, 13 families, 7 benchmarks</li><li><strong>Amendments:</strong> repairs to benchmark pipelines, evaluated on ALE</li></ul>`,
+    architecture: `<p>Not a system, but the practical lesson is architectural: an eval harness is a pipeline (environment, context management, network policy, grader) and the score is only as good as the weakest stage. Compaction and network isolation are harness choices, not model properties.</p>`,
+    flow: {
+      nodes: [
+        {t: "Task + environment", s: "network policy"},
+        {t: "Agent loop", s: "context compaction", hot: true},
+        {t: "Grader", s: "final score"},
+        {t: "Leaderboard", s: "ranking differs per benchmark", hot: true}
+      ],
+      cap: "Flaws can sit in more than one stage at once."
+    },
+    learnings: `<ul><li><strong>Audit the harness, not just the grader.</strong> Compaction behaviour and network isolation are exactly what a production agent also has to get right.</li><li><strong>Do not use one agent benchmark as a proxy for another.</strong> If you pick models on a single leaderboard, CrossIRT's finding says the ranking may not survive a change of benchmark.</li></ul>`,
+    gaps: `<p><strong>I have not read either paper.</strong> Numbers beyond those above, effect sizes and the exact method are unverified, and the Amendments listing gives no ID I could confirm. The ALE gains are described only as larger for some smaller models.</p><p>Neither result says how to build a benchmark that does transfer; they diagnose, they do not fix.</p>`,
+    fixes: `<ul><li>Run your own held-out task set through your own harness and record compaction and network settings next to every score.</li><li>When comparing models, report rank on at least two benchmarks and treat disagreement as a finding.</li></ul>`,
+    takeaway: `<p>A leaderboard number is a property of model plus harness plus benchmark. Change any one and the ranking can move.</p>`
+  },
+  {
+    edition: 21,
+    id: "sglang-1-vllm-035-removals",
+    group: "serving",
+    org: "SGLang · vLLM",
+    title: "SGLang 1.0 arrives three weeks after the promise, and both engines spend their releases on removals",
+    hook: "SGLang v1.0.0 (Dec 4) turns the compatibility promise into hard errors and deleted deprecations; vLLM v0.35.0 (Dec 8) removes more models, a backend and Mamba1. Read from the GitHub release pages; throughput figures are the projects' own best cases.",
+    flag: "llmops",
+    source: "SGLang v1.0.0 and vLLM v0.35.0 GitHub release pages (dates shown without a year on the page, read as 2026)",
+    url: "https://github.com/sgl-project/sglang/releases",
+    problem: `<p>Last edition's SGLang brief ended on a promise with no date: a 1.0 with clearer configuration errors and documented compatibility. Operators running either open engine have had to absorb breaking changes with almost every release, which makes them hard to pin and hard to upgrade.</p>`,
+    solution: `<p><strong>SGLang v1.0.0 (Dec 4):</strong> settings SGLang cannot honour now fail at startup or return a 4xx instead of being silently adjusted or ignored; flags, values and environment variables deprecated in 0.5 are removed; admin routes need their own key (<code>--admin-api-key</code>); sgl-router 0.1.0 replaces sgl-model-gateway; an experimental Rust frontend is off unless <code>SGLANG_RUST_SERVER=1</code>. Reported best cases: up to 59% more throughput per GPU for DeepSeek-V4.1-Flash prefill-decode serving on GB300, and up to 49% faster first tokens with long shared prefixes. New hardware: Cambricon MLU and broader T-Head PPU. Twelve new models.</p><p><strong>vLLM v0.35.0 (Dec 8):</strong> 1,709 commits from 571 contributors (v0.34 had 1,061 from 412). Docker images default to Python 3.14 and the default CUDA build moves to 13.2. Removed: Mamba1 models and kernels, the <code>lm-format-enforcer</code> structured-outputs backend, and several models including DBRX and TeleChat2/3. Added: Kimi K3.1 Pro, Tencent HY4, Thinking Machines Inkling 2 and others.</p>`,
+    technology: `<ul><li><strong>SGLang:</strong> v1.0.0, sgl-router 0.1.0, optional Rust frontend, GB300 results</li><li><strong>vLLM:</strong> v0.35.0, Python 3.14 images, CUDA 13.2 default</li><li><strong>Breaking:</strong> removed flags and backends in both</li></ul>`,
+    architecture: `<p>The shape of both releases is a smaller supported surface. SGLang makes unsupported configuration loud; vLLM prunes backends and models it no longer wants to carry.</p>`,
+    flow: {
+      nodes: [
+        {t: "Nov 13", s: "1.0 promised, no date"},
+        {t: "Dec 4: SGLang 1.0.0", s: "hard errors, removals", hot: true},
+        {t: "Dec 8: vLLM 0.35.0", s: "removals + Python 3.14"},
+        {t: "Operator", s: "audit config before upgrading"}
+      ],
+      cap: "Both engines trade silent compatibility for explicit limits."
+    },
+    learnings: `<ul><li><strong>A 1.0 here means failing loudly.</strong> Configurations that used to work by being ignored will now stop your server.</li><li><strong>Check removals against your stack.</strong> If you rely on <code>lm-format-enforcer</code> for structured output, vLLM 0.35 removes it.</li></ul>`,
+    gaps: `<p><strong>No published compatibility contract was visible in what I read,</strong> only the release notes. The throughput claims are 'up to' figures on specific hardware (GB300) and models, so they say little about your workload. I did not read the full notes for either release past the first part of each page.</p>`,
+    fixes: `<ul><li>Diff your launch flags and environment variables against the SGLang 1.0 removals in staging before touching production.</li><li>Pin engine versions and benchmark your own prefix-sharing workload before believing the first-token numbers.</li></ul>`,
+    takeaway: `<p>Inference engines are maturing from fast-moving projects into shared infrastructure, and the first sign is deletion. Budget upgrade time for config audits, not just benchmarks.</p>`
   }
 ];
 
@@ -5187,40 +5175,40 @@ const GROUPS = [
 
 const SIGNAL = [
   {
-    "n": "Claude Code 2.1.331 and 2.1.332 (Nov 23 and 25): Code Mode on every cloud platform, model fallback, and managed marketplaces start auto-updating Nov 30",
-    "d": "From the Claude Code changelog; I read only the two newest versions. 2.1.332: skills from MCP servers (beta) and a PreSkillShellCommand hook, covered in this edition's MCP brief; Microsoft Foundry's default model is now Sonnet 5.5 and the sonnet alias on Google Cloud's Agent Platform and Foundry points to it (sonnet on Amazon Bedrock stays at Sonnet 4.5); --model default and the Default pick now fall back to an older model when the current one is unavailable instead of erroring; CLAUDE_CODE_OAUTH_TOKEN prefixes can now end in oat02- as well as oat01-, so proxy rules and log scrubbers that match oat01- need updating; Desktop Code tab sessions default to the OpenTelemetry service.name claude-code-desktop, so filters keyed on claude-code will miss them; computer use on macOS follows newer safety rules, so some actions are refused and typing can be slower. 2.1.331: Code Mode now works in terminal sessions on Bedrock, Google Cloud's Agent Platform, Foundry and Claude Platform on AWS; claude doctor reports API connectivity; plugin manifests accept optionalDependencies; the Claude apps gateway gains oidc.groups_jsonpath. Starting on or after Nov 30, plugin marketplaces in managed extraKnownMarketplaces auto-update by default; set autoUpdate to false on an entry to opt out. The common thread is that defaults changed in places that logs, proxies and allowlists were written against."
+    "n": "Claude Code 2.1.336 to 2.1.346 (Dec 3 to 11): sandbox defaults tighten, auto mode checks more, Haiku 5.5 reaches Bedrock, Vertex and Foundry",
+    "d": "From the Claude Code changelog; I read 2.1.336, 2.1.337, 2.1.339, 2.1.340, 2.1.341, 2.1.345 and 2.1.346, and did not see 2.1.338 or 2.1.342 to 2.1.344. 2.1.341: sandboxed commands no longer read saved SSH and cloud logins by default (allow one with sandbox.filesystem.allowRead), claude -p stops before continuing another account's session unless --allow-account-switch is passed, and compaction is faster because summaries are written directly. 2.1.340: lockedEffortLevel in managed settings, and auto mode blocks browser and simulator actions from MCP servers when its safety check flags them even if a rule allows them. 2.1.337: claude -p and SDK runs exit 1 with is_error true when auto mode could not check an action (opt out with CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1). 2.1.345: managed sandbox settings with invalid values can now stop startup. 2.1.346: Linux sandbox uses the system bwrap and socat (breaking) and auto mode checks Claude's edits to scripts run by hooks. 2.1.339: Haiku 5.5 added to /model on Bedrock, Vertex and Foundry. For anyone running headless pipelines, the exit-code and account-switch changes are the ones to test."
   },
   {
-    "n": "The EU AI Act omnibus is now law per law-firm summaries: high-risk obligations move to Dec 2027 and Aug 2028",
-    "d": "Secondary sources only (Proskauer, Gibson Dunn, Taylor Wessing and similar summaries surfaced by search; I did not open EUR-Lex). Edition 012 covered the provisional deal and its dates. What is new is completion: Parliament approved the text on Jun 16 (423 for, 57 against, 174 abstentions), the Council gave final approval on Jun 29, and the regulation was reportedly signed Jul 8, published in the Official Journal Jul 24 and in force Jul 27, as Regulation (EU) 2026/1744. Standalone high-risk obligations apply from Dec 2, 2027 and those embedded in regulated products from Aug 2, 2028, against the original Aug 2, 2026. The May provisional deal also gave providers of generative AI systems already on the market a grace period to Dec 2, 2026, which is three days away; I could not confirm that date in the final text, so check it before relying on it. The summaries say the risk-based classification, the prohibited practices and the general-purpose model rules are unchanged."
+    "n": "AWS re:Invent (Nov 30 to Dec 4): AWS Context and IAM for agents ship beside Greenlight",
+    "d": "Trade-press extracts only (InfoQ, Fierce Network, the AWS builder blog's keynote recap); I did not open AWS's pages. Beyond Greenlight, covered in this edition's EVAL & GOV brief, AWS announced AWS Context, described only as a shared map of how a business works for agents, and an IAM-for-agents theme in the keynote. I found no technical detail, availability or pricing for Context, so treat it as an announcement, not a spec. The infrastructure angle is that a hyperscaler now sells agent identity and policy as separate layers from the model, which is the placement argument in the Greenlight brief."
   },
   {
-    "n": "Avicena raises $100M+ for MicroLED optical interconnects, per a funding tracker",
-    "d": "Aggregator-sourced (a funding-tracker blog citing the Nov 24 announcement); I did not open the press release, so treat the amount and investor list as unverified. The Series C reportedly includes InterVest, Tiger Global and AMD Ventures. The infrastructure angle is bandwidth between accelerators: Edition 012's Microsoft brief argued that keeping KV state on the scale-up fabric was the design goal, and optical links are one of the ways that fabric grows. Same tracker, Nov 24: Zipher emerged from stealth with $53M, which I did not read about in detail. Nothing here changes a serving decision this quarter."
+    "n": "EU AI Act: Dec 2 obligations land while the high-risk dates stay moved to Dec 2027",
+    "d": "Law-firm and aggregator summaries surfaced by search; I did not open EUR-Lex, and sources disagree on how final the omnibus is. Edition 012 covered the provisional deal and an earlier edition the completed omnibus. What is new this week is the Dec 2 date: one summary says providers of systems placed on the market before Aug 2, 2026 must meet the Article 50(2) transparency duty by Dec 2, and another says systems that generate child sexual abuse material or non-consensual intimate images are prohibited from the same date. Stand-alone high-risk obligations are reported as moved to Dec 2, 2027, with fines of up to 15 million euros or 3% of worldwide turnover. Verify against the Official Journal before acting; the agent-specific duties mostly run through the high-risk regime."
   }
 ];
 
 const REPOS = [
   {
-    "n": "n8n-io/nod",
-    "url": "https://github.com/n8n-io/nod",
-    "flag": "agents",
-    "d": "5.2k stars (+1,695 this week on GitHub's weekly trending), 768 forks, Apache-2.0. New to the digest. A personal agent from the n8n team that runs on your own computer or server and handles errands across Gmail, Calendar, Slack, Notion and the web. Architecture: one Node process plus a few Docker containers, with a Linux workspace in a sandbox container, Chromium in a separate browser container and PostgreSQL for data; provider API keys stay out of the sandbox and browser, policy checks run in the server and not in the prompt, web and app results are treated as untrusted data, and a vault types passwords and cards into sites so they never reach the model. Anything the server cannot match to your request or rules waits for your approval. Stated limits: it is labelled a research preview (macOS 14+ main, Windows 11 and Linux previews); schedules run only while the host is on; the safety check is a model's judgment, and the README says a weaker model let 8 unsafe actions through in 240 test decisions; usage data is shared with n8n by default for new users. Self-reported: 98% of 226 test errands finished with 0 unsafe actions across 678 runs, in simulated accounts. Policy outside the prompt is the same enforcement point as this edition's MCP brief."
+    "n": "sybil-solutions/inference-optimisation-skill",
+    "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
+    "d": "3.4k stars, 329 forks, MIT, created in the last month. New to the digest. An agent skill for hill-climbing local LLM serving speed on any hardware and quantization: decode, speculative decoding, prefill, KV cache, startup time and TTFT. It matters to this reader as a worked example of encoding a tuning loop as a skill; the repo pairs naturally with the vLLM and SGLang release changes in this edition's SERVING brief. Caveat: GitHub per-repo access was denied in this session, so this comes from search metadata and I did not read the README or check how it measures a win."
   },
   {
-    "n": "GoogleChrome/modern-web-guidance-src",
-    "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
-    "d": "11.8k stars (+1,866 this week), 854 forks, Apache-2.0, 320 open issues and 85 open pull requests. New to the digest. The source for a set of skills that give coding agents current web-platform knowledge, aimed at steering them off legacy patterns: 269 modern web features and 206 use cases in categories such as accessibility, css, performance, privacy and security. Install with npx modern-web-guidance@latest install (Node 22 or later); a CLI offers search, retrieve by guide ID, and legacy-scan to find old patterns in a codebase. The maintainers say they run evals and prune content that models already handle well, with an eval dashboard for calibration. Stewarded by the Chrome, Edge, Firefox and MDN teams plus community. Missing from the page: a release cadence and any eval numbers on the page itself."
+    "n": "Zleap-AI/SAG-Wiki",
+    "url": "https://github.com/Zleap-AI/SAG-Wiki",
+    "flag": "retrieval",
+    "d": "2.1k stars, MIT, created Oct 18. New to the digest. Described as a lightweight knowledge base for people and agents with very fast indexing and 'most precise retrieval'. The precision claim is the repo's own and I could not open the README to see what it was measured against, so treat it as a candidate to benchmark against your hybrid retrieval stack, not a result. Relevant to RAG teams weighing a wiki-shaped store against vector indexes."
   },
   {
-    "n": "google-labs-code/stitch-skills",
-    "url": "https://github.com/google-labs-code/stitch-skills",
-    "d": "14.3k stars (+2,587 this week), 1.8k forks, Apache-2.0, 132 commits, no release listed. New to the digest. Sixteen agent skills in three plugins (stitch-design 6, stitch-build 5, stitch-utilities 5) for Google Stitch, built on the Agent Skills standard and usable from Codex, Gemini CLI, Claude Code, Cursor and OpenCode. Every skill needs the Stitch MCP server set up first, with its credentials. Stated limits: skills depend on each other so selective installs can miss pieces; OpenCode needs skills renamed to lowercase kebab-case and its tool names differ; the README says it is not an officially supported Google product and not eligible for Google's open source vulnerability rewards program. Skills as the distribution unit for an MCP server is the pattern this edition's MCP brief extends."
+    "n": "EL4CTEO/fast-anything",
+    "url": "https://github.com/EL4CTEO/fast-anything",
+    "d": "7.5k stars, 586 forks, Apache-2.0, created Nov 21. New to the digest. A CLI, MCP server and plugin for coding agents: give it a command that feels slow, and it profiles the run, tries changes in a private copy and reports the time saved with the diff and the memory cost. The design point worth noting is that it proves the saving in a copy before proposing a change. Star counts on repos this young can move fast, and I did not read the code or the benchmarks."
   },
   {
-    "n": "mvanhorn/last30days-skill",
-    "url": "https://github.com/mvanhorn/last30days-skill",
-    "d": "77.4k stars (+5,043 this week), 7.0k forks, MIT. New to the digest. An agent skill that researches a topic across roughly the last 30 days and writes a cited brief. Zero-config sources are Reddit, Hacker News, Polymarket and GitHub, plus patents and careers pages for companies; arXiv, Techmeme and Yahoo Finance via free CLIs; X, YouTube, TikTok, LinkedIn, Bluesky and others need keys or opt-ins. It scores by engagement (upvotes, likes, Polymarket volume), merges coverage of one story across platforms, and sends topic and snippets to a reasoning provider for reranking only if a key is present. Python 3.12 or later. Stated limits: source availability depends on credentials and tools; the official X API returns only about the last week unless you have full-archive access; Windows support for the Claude Desktop bundle is deferred; Claude Desktop and Claude Code keep separate credential stores so keys are entered twice; the installed version may differ from the README. Engagement ranking is a choice with consequences: it favours what is loud over what is correct."
+    "n": "pierridotite/mobile-agent-testers",
+    "url": "https://github.com/pierridotite/mobile-agent-testers",
+    "d": "4.5k stars, 521 forks, MIT, created in the last month. New to the digest. Runs 20 Claude Code agents on 20 iOS and Android phones in parallel through GitHub Actions; the agents use the app like real users and report broken flows, translation, layout and accessibility bugs. An agent-as-tester pattern at fan-out scale; I have no data on false-positive rates, and the README was not read."
   }
 ];
 
@@ -5236,7 +5224,7 @@ const FIELDS = [
   {k: "takeaway",     l: "Architectural takeaway", cls: "field-take"}
 ];
 
-const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026"};
+const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026", 21: "Sun, Dec 13, 2026"};
 
 BRIEFS.forEach(b => { if (!b.edition) b.edition = CURRENT_EDITION; });
 
