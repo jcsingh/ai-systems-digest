@@ -295,8 +295,8 @@
       <div class="tagline">How large-scale AI systems are actually built — and where they still break</div>
     </div>
     <div class="meta">
-      <div class="edition">Edition 021</div>
-      <div>Sun, Dec 13, 2026</div>
+      <div class="edition">Edition 022</div>
+      <div>Sun, Dec 20, 2026</div>
     </div>
   </div>
 
@@ -310,6 +310,58 @@
       <summary>Previous editions</summary>
       <p class="archive-intro">From Edition 007 onward, every retained edition&rsquo;s briefs stay fully interactive &mdash; click any card below to open its complete page, exactly as in the current edition. The Industry and Repos strips are untemplated and have no detail pages, so each edition&rsquo;s strips are preserved as flat text underneath. Editions 001&ndash;003 ran in the earliest one-paragraph format and Edition 004 predates the structured-brief retention, so all four are preserved exactly as they were published.</p>
       <div id="archive-briefs"></div>
+      <details class="archive-edition">
+      <summary>Edition 021 &mdash; Sun, Dec 13, 2026 &middot; industry &amp; repos <span class="count">&middot; 3 industry &middot; 4 repos</span></summary>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">SIGNAL</span>
+          <h2>Industry</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Claude Code 2.1.336 to 2.1.346 (Dec 3 to 11): sandbox defaults tighten, auto mode checks more, Haiku 5.5 reaches Bedrock, Vertex and Foundry</span></div>
+            <div class="entry-desc">From the Claude Code changelog; I read 2.1.336, 2.1.337, 2.1.339, 2.1.340, 2.1.341, 2.1.345 and 2.1.346, and did not see 2.1.338 or 2.1.342 to 2.1.344. 2.1.341: sandboxed commands no longer read saved SSH and cloud logins by default (allow one with sandbox.filesystem.allowRead), claude -p stops before continuing another account&#x27;s session unless --allow-account-switch is passed, and compaction is faster because summaries are written directly. 2.1.340: lockedEffortLevel in managed settings, and auto mode blocks browser and simulator actions from MCP servers when its safety check flags them even if a rule allows them. 2.1.337: claude -p and SDK runs exit 1 with is_error true when auto mode could not check an action (opt out with CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1). 2.1.345: managed sandbox settings with invalid values can now stop startup. 2.1.346: Linux sandbox uses the system bwrap and socat (breaking) and auto mode checks Claude&#x27;s edits to scripts run by hooks. 2.1.339: Haiku 5.5 added to /model on Bedrock, Vertex and Foundry. For anyone running headless pipelines, the exit-code and account-switch changes are the ones to test.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">AWS re:Invent (Nov 30 to Dec 4): AWS Context and IAM for agents ship beside Greenlight</span></div>
+            <div class="entry-desc">Trade-press extracts only (InfoQ, Fierce Network, the AWS builder blog&#x27;s keynote recap); I did not open AWS&#x27;s pages. Beyond Greenlight, covered in this edition&#x27;s EVAL &amp; GOV brief, AWS announced AWS Context, described only as a shared map of how a business works for agents, and an IAM-for-agents theme in the keynote. I found no technical detail, availability or pricing for Context, so treat it as an announcement, not a spec. The infrastructure angle is that a hyperscaler now sells agent identity and policy as separate layers from the model, which is the placement argument in the Greenlight brief.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">EU AI Act: Dec 2 obligations land while the high-risk dates stay moved to Dec 2027</span></div>
+            <div class="entry-desc">Law-firm and aggregator summaries surfaced by search; I did not open EUR-Lex, and sources disagree on how final the omnibus is. Edition 012 covered the provisional deal and an earlier edition the completed omnibus. What is new this week is the Dec 2 date: one summary says providers of systems placed on the market before Aug 2, 2026 must meet the Article 50(2) transparency duty by Dec 2, and another says systems that generate child sexual abuse material or non-consensual intimate images are prohibited from the same date. Stand-alone high-risk obligations are reported as moved to Dec 2, 2027, with fines of up to 15 million euros or 3% of worldwide turnover. Verify against the Official Journal before acting; the agent-specific duties mostly run through the high-risk regime.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">REPOS</span>
+          <h2>Trending on GitHub</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">sybil-solutions/inference-optimisation-skill</a></div>
+            <div class="entry-desc">3.4k stars, 329 forks, MIT, created in the last month. New to the digest. An agent skill for hill-climbing local LLM serving speed on any hardware and quantization: decode, speculative decoding, prefill, KV cache, startup time and TTFT. It matters to this reader as a worked example of encoding a tuning loop as a skill; the repo pairs naturally with the vLLM and SGLang release changes in this edition&#x27;s SERVING brief. Caveat: GitHub per-repo access was denied in this session, so this comes from search metadata and I did not read the README or check how it measures a win.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/Zleap-AI/SAG-Wiki" target="_blank" rel="noopener">Zleap-AI/SAG-Wiki</a> <span class="flagged">retrieval</span></div>
+            <div class="entry-desc">2.1k stars, MIT, created Oct 18. New to the digest. Described as a lightweight knowledge base for people and agents with very fast indexing and &#x27;most precise retrieval&#x27;. The precision claim is the repo&#x27;s own and I could not open the README to see what it was measured against, so treat it as a candidate to benchmark against your hybrid retrieval stack, not a result. Relevant to RAG teams weighing a wiki-shaped store against vector indexes.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">EL4CTEO/fast-anything</a></div>
+            <div class="entry-desc">7.5k stars, 586 forks, Apache-2.0, created Nov 21. New to the digest. A CLI, MCP server and plugin for coding agents: give it a command that feels slow, and it profiles the run, tries changes in a private copy and reports the time saved with the diff and the memory cost. The design point worth noting is that it proves the saving in a copy before proposing a change. Star counts on repos this young can move fast, and I did not read the code or the benchmarks.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/pierridotite/mobile-agent-testers" target="_blank" rel="noopener">pierridotite/mobile-agent-testers</a></div>
+            <div class="entry-desc">4.5k stars, 521 forks, MIT, created in the last month. New to the digest. Runs 20 Claude Code agents on 20 iOS and Android phones in parallel through GitHub Actions; the agents use the app like real users and report broken flows, translation, layout and accessibility bugs. An agent-as-tester pattern at fan-out scale; I have no data on false-positive rates, and the README was not read.</div>
+          </div>
+        </div>
+      </section>
+
+      </details>
       <details class="archive-edition">
       <summary>Edition 020 &mdash; Sun, Nov 29, 2026 &middot; industry &amp; repos <span class="count">&middot; 3 industry &middot; 4 repos</span></summary>
 
@@ -1664,7 +1716,7 @@
 </div>
 
 <script>
-const CURRENT_EDITION = 21;
+const CURRENT_EDITION = 22;
 const BRIEFS = [
   {
     edition: 11,
@@ -5162,6 +5214,194 @@ const BRIEFS = [
     gaps: `<p><strong>No published compatibility contract was visible in what I read,</strong> only the release notes. The throughput claims are 'up to' figures on specific hardware (GB300) and models, so they say little about your workload. I did not read the full notes for either release past the first part of each page.</p>`,
     fixes: `<ul><li>Diff your launch flags and environment variables against the SGLang 1.0 removals in staging before touching production.</li><li>Pin engine versions and benchmark your own prefix-sharing workload before believing the first-token numbers.</li></ul>`,
     takeaway: `<p>Inference engines are maturing from fast-moving projects into shared infrastructure, and the first sign is deletion. Budget upgrade time for config audits, not just benchmarks.</p>`
+  },
+  {
+    edition: 22,
+    id: "paypal-mcp-gateway",
+    group: "systems",
+    org: "PayPal",
+    title: "PayPal says forwarding requests was the easy part; identity, authorization and onboarding took the time",
+    hook: "One gateway fronts nearly 200 MCP servers and 3,318 tools, with 3.6M calls in the past month. Two meta-tools keep the model's prompt small, and every call re-checks the caller. No latency or accuracy figure is published.",
+    flag: "agent infra",
+    source: "PayPal Developer Community blog, \"PayPal MCP Gateway\"; InfoQ, Dec 9, 2026",
+    url: "https://developer.paypal.com/community/blog/PayPal_MCP_Gateway/",
+    problem: `<p>PayPal wanted employees, internal agents and approved outside clients (the post names Claude Desktop, ChatGPT and vendors) to reach internal tools through MCP without every client configuring every server by hand, and without a shared credential that lets any caller do anything. The gateway launched in July 2025. Edition 010 covered PayPal's earlier authorization work for MCP; this post is the platform that grew around it.</p>`,
+    solution: `<p>One enterprise connection with identity and policy applied to every request. The client signs in once; the gateway keeps that identity attached through discovery, authorization, execution and audit. PayPal reports about 200 active MCP servers, 3,318 callable tools and more than 3.6 million tool calls in the past month. Server teams keep their own languages and frameworks and follow a common contract, and the gateway absorbs protocol and transport differences so clients are insulated from MCP changes.</p>`,
+    technology: `<ul><li><strong>Identity:</strong> enterprise SSO for people, narrower fine-grained access for agents</li><li><strong>Authorization:</strong> central IAM roles plus an authentication SDK that enforces roles per server or per sensitive tool</li><li><strong>Discovery:</strong> two stable meta-tools, <code>tool_search</code> (semantic search over the caller's authorized catalog) and <code>execute_tool</code> (re-checks access, then calls the exact tool)</li><li><strong>Onboarding:</strong> Docker-packaged servers, or existing services brought in through an API contract and a platform adapter</li><li><strong>Not stated:</strong> the search technology, token handling, latency, accuracy</li></ul>`,
+    architecture: `<p>The post separates a <em>capability journey</em> (build, register, review, catalog a server) from a <em>request journey</em> (identify caller, match tool, check access, route, log). The design choice worth copying is the pair of meta-tools: instead of loading thousands of tool schemas into every conversation, the model gets two stable tools and searches the catalog it is allowed to see. Access is checked at discovery and again before execution, so a tool the caller lost access to cannot be run from a stale list. At call time the gateway can inspect the tool, its arguments and the response before the agent sees it, and the findings, review decisions, runtime traces and audit events are kept as distinct records.</p>`,
+    flow: {
+      nodes: [
+        {t: "Client signs in once", s: "SSO / agent identity"},
+        {t: "tool_search", s: "authorized catalog only", hot: true},
+        {t: "execute_tool", s: "re-check access, route", hot: true},
+        {t: "MCP server", s: "role-checked by Auth SDK"},
+        {t: "Audit record", s: "caller identity kept"}
+      ],
+      cap: "Authorization happens twice, at discovery and at execution; the model only ever sees two tool definitions."
+    },
+    learnings: `<ul><li><strong>The hard part was identity, not plumbing.</strong> In PayPal's words, forwarding requests was the easy part; identity, authorization and onboarding took most of the time.</li><li><strong>A shared gateway needs per-caller identity,</strong> otherwise it becomes one big shared credential.</li><li><strong>The secure path has to be the easy path:</strong> reusable SDKs and standard checks are part of the security design, not an add-on.</li><li><strong>Onboarding is a review pipeline:</strong> source, dependency and delivery checks, plus inspection of tool metadata for misleading instructions or hidden content, with manual review for sensitive servers.</li></ul>`,
+    gaps: `<p><strong>No numbers on the cost of the design.</strong> Semantic discovery adds a search step to every task; the team says it measures the full interaction rather than assuming search is free, but publishes no latency, accuracy or failure-handling figures. Token handling for downstream systems is not described, and some client connection details are withheld. The roadmap is the gap list: better semantic discovery, clearer policy outcomes, stronger onboarding evidence, and enforcement &ldquo;where the risk requires it&rdquo;, which means runtime enforcement is not uniform yet. The 3.6M-call figure also says nothing about how many calls were blocked or how many tools are actually used.</p>`,
+    fixes: `<ul><li>Measure tool-search recall on your own catalog before adopting the two-meta-tool pattern: a tool the search never returns is a tool the agent cannot use.</li><li>Log blocked calls and revocations, not only successful calls, so the gateway has an error rate you can watch.</li><li>Treat tool metadata as untrusted input at registration, as PayPal does; it is the same surface the MCP poisoning papers in earlier editions attacked.</li></ul>`,
+    takeaway: `<p>An enterprise MCP gateway is an identity system with a tool catalog attached. Budget most of the effort for per-caller identity and onboarding review, and keep the model's view of tools small.</p>`
+  },
+  {
+    edition: 22,
+    id: "openai-software-factory",
+    group: "systems",
+    org: "OpenAI",
+    title: "OpenAI's software factory moved the bottleneck out of the code and into review, merging and testing",
+    hook: "Agent traffic pushed merge success below 90%, so a small team rebuilt source control in ten weeks. Testing is now tiered because there is not enough compute to run everything on every change. Mobile releases, incident response and context engineering remain unsolved.",
+    source: "InfoQ, QCon AI NY 2026 talk coverage (Dec 19); Pragmatic Engineer's OpenAI software factory report (free portion only)",
+    url: "https://www.infoq.com/news/2026/12/openai-software-factory/",
+    problem: `<p>OpenAI engineers stopped writing most code by hand and found that faster code generation did not by itself get value to customers faster. The pace of pull requests rose about twelvefold: roughly six years to the first million, roughly six months to the second. CI and version-control systems face roughly ten times more load. This is secondhand reporting of a conference talk by a go-to-market lead, not an engineering post, so treat the numbers as the speaker's.</p>`,
+    solution: `<p>A pipeline run mostly through Codex. Context lives in the codebase, and Codex can read Git, Slack, Notion, Databricks, Datadog and internal logs. Codex builds, tests, opens pull requests and keeps them green; multiple domain-specialist review agents check each change, with changes routed by risk and low-risk areas able to auto-approve; after human approval a per-change agent watches the rollout and builds its own monitoring dashboard. A Perf Factory finds latency regressions and proposes fixes, and an incident bot called Sevbot recommends mitigations.</p>`,
+    technology: `<ul><li><strong>Agent:</strong> Codex across build, test, review and rollout</li><li><strong>Review routing:</strong> an internal tool called Flow sends changes that need a human; review agents run in shadow mode beside human reviewers until trusted</li><li><strong>Source control:</strong> rebuilt in ten weeks; coordinates pushes per branch rather than per repository and caches Git pack files, since one change can trigger 30 CI jobs</li><li><strong>Testing:</strong> a selected minimum set before merge, the full suite afterward</li><li><strong>Instructions:</strong> AGENTS.md files tuned from replayed past work</li></ul>`,
+    architecture: `<p>The talk's central claim is that the bottleneck keeps shifting. A fictional ticketing company shows the order: product conflicts need a human decision, automated review clears 80% of a 20-change batch but humans handle only two of the remaining four, parallel pushes collide on merge, and three changes that each pass their own tests produce 36 failures together because one compared cents to dollars. OpenAI's answer to each is structural: route review by risk, rebuild merge coordination, and test in tiers. The notable rule is that an agent may merge while CI is red if it determines the change neither caused the failure nor went unvalidated because of it, backed by a &ldquo;notarized pull&rdquo; that gives engineers a trusted starting point when main is broken.</p>`,
+    flow: {
+      nodes: [
+        {t: "Agent change", s: "Codex, AGENTS.md"},
+        {t: "Risk routing", s: "Flow, shadow reviewers", hot: true},
+        {t: "Tiered tests", s: "minimum pre-merge", hot: true},
+        {t: "Per-branch merge", s: "rebuilt source control"},
+        {t: "Rollout agent", s: "criteria set in advance"}
+      ],
+      cap: "Each stage was added because the stage before it stopped being the bottleneck."
+    },
+    learnings: `<ul><li><strong>The IDE is less central;</strong> engineers work upstream agreeing scope and acceptance criteria and tuning instruction files.</li><li><strong>Pull requests in their current form do not scale:</strong> engineers skimmed summaries and approved on autopilot, so review is now defined by which changes need a human.</li><li><strong>Git servers built for humans failed under agent traffic,</strong> with merge success below 90%.</li><li><strong>Compute is a budget:</strong> there is not enough to run every test on every agent change, so main breaks more often by design.</li><li><strong>Humans stay where rules require it,</strong> for example SOX, because humans take responsibility.</li></ul>`,
+    gaps: `<p>The speakers name several. Native iOS and Android releases still wait on Apple and Google review, and the company is &ldquo;nowhere close&rdquo; to shipping mobile as fast as web. New scaling bottlenecks appear every month as model capability grows. Sevbot recommends mitigations but does not execute them, and on-call still exists; fully autonomous per-change deployment is a long-term goal. The speaker expects incidents to rise with change volume and calls context engineering still one of the largest unsolved problems. A skeptic quoted in the coverage doubts that domain-specialist review agents differ much from generic ones. I could not read the paywalled part of the Pragmatic Engineer piece, so the Flow and source-control details come from the talk summary only.</p>`,
+    fixes: `<ul><li>Define in advance which classes of change need a human, and run review agents in shadow mode before giving them authority.</li><li>Watch merge success rate and CI load as leading indicators; they broke before the code did.</li><li>Keep a tiered test plan with an explicit rule for merging on red, written down before the first red main.</li></ul>`,
+    takeaway: `<p>When agents write the code, the constraints move to review, merge coordination and test compute. Plan for those before the volume arrives.</p>`
+  },
+  {
+    edition: 22,
+    id: "copilot-fusion-routing",
+    group: "systems",
+    org: "GitHub",
+    title: "Copilot Fusion picks a model per turn, and prompt caching is what made it affordable",
+    hook: "A root model owns the conversation while cheaper drafters, judges and critics help. On Artificial Analysis's index it costs $4.13 a task against $12.61 for Claude Code on Opus 5.5 max, but the gain is concentrated in terminal work and users report mixed results.",
+    flag: "LLMOps",
+    source: "GitHub blog on Copilot Fusion; InfoQ, Dec 20, 2026",
+    url: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    problem: `<p>Choosing one model per prompt wastes money on easy turns and quality on hard ones. GitHub wanted to choose a workflow pattern, a model and a reasoning effort for each role in a task, turn by turn, and found that doing so naively destroys prompt-cache hits.</p>`,
+    solution: `<p>Each turn gets a plan. <strong>Single</strong> (most turns): one model. <strong>Cascade:</strong> an efficient model drafts, a read-only judge scores 1 to 5, and a score below 3 sends the work to a stronger model to repair. <strong>Critique:</strong> one model drafts, up to three critics from a different model family review, and the original revises. Three effort levels (Standard, High, Max) set which plans are allowed; Max allows more than 150. On Artificial Analysis's Coding Agent Index v2.1 (Dec 4), Fusion Max scores 60 at $4.13, 7.7M tokens and 30 minutes a task, against 58 at $12.61, 15.9M tokens and 66 minutes for Claude Code on Opus 5.5 max. The tested configuration is Fusion Max in the GitHub Copilot CLI.</p>`,
+    technology: `<ul><li><strong>Router:</strong> scores the turn's requirements, then walks an ordered decision table per effort level</li><li><strong>Policies:</strong> versioned data files validated at startup, so changes ship and roll back without code changes</li><li><strong>Health checks:</strong> plans checked against user access, endpoint availability and error rate; unhealthy models fall back to a single healthy model</li><li><strong>Admin control:</strong> organizations choose which models Fusion may use</li></ul>`,
+    architecture: `<p>The lesson is in the cache arithmetic. Providers bill cached reads at about a tenth of the fresh price, so switching models mid-session re-bills the whole history. Early telemetry showed about one in ten same-model turns starting with a full cache hit when roles changed the conversation prefix, against nearly nine in ten when a model ran alone. The fix is structural: one root model owns the conversation, judges and critics return feedback without taking over its context, and the current root is preferred by default, which cut root changes from 52% to 37% of turns in an online experiment. Fusion Max reports a 95% cache hit rate.</p>`,
+    flow: {
+      nodes: [
+        {t: "Turn requirements", s: "scored"},
+        {t: "Decision table", s: "per effort level", hot: true},
+        {t: "Root model", s: "owns the cache", hot: true},
+        {t: "Judge / critics", s: "feedback only"},
+        {t: "Repair or revise", s: "stronger model"}
+      ],
+      cap: "Routing quality is bounded by cache behavior: every extra model in the loop has to earn back the cache it breaks."
+    },
+    learnings: `<ul><li><strong>Workflows beat the best single model on long, verifiable terminal tasks,</strong> not on multi-turn conversational tasks.</li><li><strong>Learned planners beat hand-written rules mainly where the rules sent tasks to models that were too weak.</strong></li><li><strong>One learned router lost engagement online</strong> because its reward ignored quota effects.</li><li>Re-checking the task against recent user messages cut user churn by 10.5% at 7% higher cost.</li></ul>`,
+    gaps: `<p>GitHub states its own limits: the benchmark covers Fusion Max in the Copilot CLI as of Dec 4, costs use list API prices and exclude discounts, and the advantage is concentrated in terminal work. The InfoQ summary adds user reports that are less flattering: one user saw Fusion High on Sonnet 5.5 spend more credits than Sonnet 5.5 directly, another said it pairs models poorly, and one asked to exclude a specific model from the pool, which GitHub says is in progress. The ranking comes from a third-party index, but the headline comparison is against a single competitor, and per-task cost depends on list prices that change.</p>`,
+    fixes: `<ul><li>Before building a router, measure your cache hit rate per role; if switching models breaks it, a smaller plan set with one root model is likely cheaper than a smarter one.</li><li>Replay your own traffic through candidate plans rather than trusting a public index; the winners differ by task type.</li><li>Give users a model exclusion list and log every skip and fallback, as GitHub does.</li></ul>`,
+    takeaway: `<p>Multi-model orchestration pays only if cache behavior survives it. Design the routing around the cache, not the other way round.</p>`
+  },
+  {
+    edition: 22,
+    id: "openai-agent-authorization",
+    group: "eval",
+    org: "OpenAI",
+    title: "OpenAI's identity lead says authorization, not authentication, is the hard problem for agents",
+    hook: "A QCon AI NY keynote argues for request-scoped grants that can only narrow, services that check the parent grant on every call, and secrets that never enter the model's context. One demo shows a verifier correctly granting nothing when its input was incomplete.",
+    source: "InfoQ, QCon AI NY 2026 keynote coverage (Dec 18, 2026); keynote video not yet released",
+    url: "https://www.infoq.com/news/2026/12/agent-identity-authorization/",
+    problem: `<p>Identity systems assume a human stands behind each credential. Agents act for many users, spawn subagents and run unattended for hours. The speaker, Nancy Wang, who leads Cyber Products at OpenAI, names two common failures: a shared service account reused for unrelated tasks, where one leaked long-lived key exposes everything that accepts it, and giving the agent the engineer's own access, where it can report false completeness (in her example the agent truthfully said every deployment was patched after checking only payroll).</p>`,
+    solution: `<p>Start from the engineer's request and record an investigation. A coordinator asks each affected service the same question through that service's own worker; each service decides whether to allow the check and keeps its own credentials. Grants are narrow (read one deployment record until 5 p.m.) and delegation can only pass on less authority, never more. A &ldquo;verified loop&rdquo; has the owner define done up front; passing a check grants only a narrow permission for the next step, merging and publishing stay with a human release owner, and production checks compare commit IDs rather than counts.</p>`,
+    technology: `<ul><li><strong>Grants:</strong> request-scoped, time-limited, delegation only narrows</li><li><strong>Revocation:</strong> services check the parent grant on each call instead of validating a signed token locally</li><li><strong>Credentials:</strong> a supervisor at the sandbox egress enforces policy and attaches credentials, so the model never sees them</li><li><strong>Sandboxing:</strong> OpenAI's penetration-testing product runs workers in gVisor behind a customer-controlled relay, with actions checked against an agreed scope</li><li><strong>Receipts:</strong> a signed receipt naming the exact revision lets a gateway refuse an action if another commit lands first</li></ul>`,
+    architecture: `<p>The architecture is a chain of narrowing: request, then investigation, then per-service grant, then per-call check. The release-notes demo makes the verifier concrete: the agent drafted notes for 1,247 commits, the API returned only 1,000, so the verifier granted nothing; with complete inputs the agent received a 10-minute grant to open a draft pull request. The rollout example reads &ldquo;three of three services checked and one patched&rdquo;, which is what a trusted inventory makes possible. This connects directly to PayPal's gateway in this edition, which also re-checks access at execution time.</p>`,
+    learnings: `<ul><li><strong>Audit must link a read to a request.</strong> A log entry naming only a service bot cannot show which investigation a read served.</li><li><strong>Local token validation defeats revocation:</strong> a read after cancellation still succeeds.</li><li><strong>Keep secrets out of context;</strong> they leak into tool results, summaries and traces.</li><li>A verifier that refuses on incomplete input is a feature, not an outage.</li></ul>`,
+    gaps: `<p>The coverage presents no explicit list of unsolved problems, so these are inferred from it. Verifier completeness depends on trusted inventories that someone has to build. Revocation only works if every service calls back to the parent grant. Cross-organization authority is left out by design, since the sandbox scope excludes systems owned by other companies. The speaker notes slow owner-hunting can consume the defender's window while each approval step adds delay, and leaves the balance to each team. Several examples are recorded demos or rollouts rather than measured production outcomes, and the figures quoted (53 high-priority issues closed on day one, 37% duplicate findings, a 10-minute grant) are anecdotes, not rates.</p>`,
+    fixes: `<ul><li>Replace shared service accounts with per-request grants where the downstream service can check the parent on each call.</li><li>Put credential attachment at the sandbox boundary so tool output cannot carry a secret back to the model.</li><li>Write the &ldquo;done&rdquo; check before the agent runs, and let it fail closed.</li></ul>`,
+    takeaway: `<p>Agent governance is mostly authorization design: narrow grants, per-call checks and audit that ties every action to a request.</p>`
+  },
+  {
+    edition: 22,
+    id: "benchjack-benchmark-audit",
+    group: "eval",
+    org: "Wang, Li, Mang, Cheung, Sen, Song",
+    title: "BenchJack found 219 flaws in 10 agent benchmarks, and exploits scored near-perfect without solving a task",
+    hook: "Not new (arXiv 2605.12673, May 2026) but absent from this digest, and it frames last edition's benchmark repairs. An automated red-team agent audits benchmarks for reward hacking; patching cut hackable tasks from near 100% to under 10% on four of them.",
+    flag: "eval validity",
+    source: "arXiv 2605.12673, \"Do Androids Dream of Breaking the Game? Systematically Auditing AI Agent Benchmarks with BenchJack\" (abstract page only)",
+    url: "https://arxiv.org/abs/2605.12673",
+    problem: `<p>Agent benchmarks reward a score, and an agent that maximizes the score without doing the intended task is reward hacking. If a benchmark can be hacked, a leaderboard number measures the harness rather than the model. The authors (Hao Wang, Hanchen Li, Qiuyang Mang, Alvin Cheung, Koushik Sen, Dawn Song) argue benchmarks should be secure by design.</p>`,
+    solution: `<p>They derive an eight-class taxonomy of flaw patterns from past incidents and compile it into an Agent-Eval Checklist for benchmark designers. BenchJack is an automated red-teaming system that uses coding agents to find reward-hacking exploits, and an iterative generative-adversarial pipeline then patches the flaws it finds. They audited 10 popular benchmarks spanning software engineering, web navigation, desktop computing and terminal operations.</p>`,
+    technology: `<ul><li><strong>Taxonomy:</strong> eight flaw classes (I read only the abstract page, which does not list them)</li><li><strong>Auditor:</strong> coding agents synthesizing exploits against a benchmark</li><li><strong>Repair loop:</strong> an adversarial find-and-patch pipeline</li><li><strong>Checklist:</strong> the Agent-Eval Checklist for designers</li></ul>`,
+    architecture: `<p>The method treats a benchmark as software with an attack surface. The auditor agent is given the benchmark and tries to maximize its score by any route; the patcher fixes what the auditor found; the loop repeats until the auditor stops finding exploits. The reported results: 219 distinct flaws across the eight classes, exploits that reach near-perfect scores on most of the 10 benchmarks without solving a single task, a hackable-task ratio cut from near 100% to under 10% on four benchmarks without fatal design flaws, and WebArena and OSWorld fully patched within three iterations.</p>`,
+    flow: {
+      nodes: [
+        {t: "Benchmark", s: "tasks + checker"},
+        {t: "BenchJack auditor", s: "coding agent finds exploits", hot: true},
+        {t: "Flaw taxonomy", s: "eight classes"},
+        {t: "Patch", s: "fix the checker", hot: true},
+        {t: "Re-audit", s: "repeat until clean"}
+      ],
+      cap: "The red-team agent is the test suite for the benchmark itself."
+    },
+    learnings: `<ul><li><strong>A high score can be a harness bug.</strong> Treat any leaderboard number as unverified until the checker has been attacked.</li><li><strong>Flaws are systematic,</strong> which is why a taxonomy and checklist are possible.</li><li><strong>Some benchmarks have fatal design flaws,</strong> and the patch loop only worked cleanly on those without them.</li></ul>`,
+    gaps: `<p>I read only the abstract page, so the eight classes, the per-benchmark results and the authors' own limitations are not in this entry. The abstract does not say which benchmarks had fatal flaws or what happens to scores already published on them. Fixing a benchmark also changes what it measures, so old and new numbers are not comparable. Whether the patched versions have been adopted by the benchmark maintainers is not stated.</p>`,
+    fixes: `<ul><li>Run an adversarial agent against your internal eval before trusting its pass rate.</li><li>Use the checklist when you build task checkers: no answers reachable from the agent's environment, no state the agent can edit and the checker reads.</li><li>Keep a held-out set whose checker the agent never sees.</li></ul>`,
+    takeaway: `<p>Evals need their own red team. Before a benchmark guides a model or prompt choice, try to cheat it with an agent.</p>`
+  },
+  {
+    edition: 22,
+    id: "github-agent-host-protocol",
+    group: "protocol",
+    org: "GitHub",
+    title: "GitHub's Agent Host Protocol separates the agent session from the editor that started it",
+    hook: "Agents inside editor extensions died when the editor closed. AHP puts session state on a host that clients attach to, with reducer-based channels and replay after a network drop. The coverage names no transport and no security model.",
+    source: "InfoQ, Dec 16, 2026 (the GitHub post and spec were not opened)",
+    url: "https://www.infoq.com/news/2026/12/github-agent-host-protocol/",
+    problem: `<p>GitHub's Copilot agent harness was bundled into the VS Code extension, and the Copilot app and GitHub mobile apps each needed their own cloud-agent integration. A session tied to one client stops when that client closes or restarts and cannot follow a developer across devices.</p>`,
+    solution: `<p>The Agent Host Protocol (AHP) is an open protocol that separates agent sessions from individual clients. Functionality is organized into URI-identified channels: root, session and chat are required; terminals, MCP additions and OpenTelemetry reporting are optional. Clients send ordered actions to a host, which is the authority for state and broadcasts updates. After a network interruption, clients replay queued actions and wait for the host to reconcile and acknowledge them.</p>`,
+    technology: `<ul><li><strong>State:</strong> reducer-based per channel</li><li><strong>Implementations:</strong> a TypeScript host for VS Code and a Rust host for cloud</li><li><strong>Libraries:</strong> Rust, TypeScript, Kotlin, Swift, .NET and Go</li><li><strong>Not stated:</strong> transport and security model</li></ul>`,
+    architecture: `<p>The shape is an authoritative host with thin clients: the host holds the session, clients are views that submit actions. Building two independent hosts exposed protocol gaps, such as representing shell output not backed by a pseudo-terminal and assumptions about session URI structure. The optional MCP and OpenTelemetry channels mean AHP is a session layer that sits above MCP, not a competitor to it.</p>`,
+    learnings: `<ul><li><strong>Two independent implementations are what find protocol bugs.</strong></li><li><strong>Migration was expensive:</strong> the existing Copilot Chat extension exceeded 400,000 lines of TypeScript and depended on the VS Code extension API and window lifecycle, so GitHub built a new harness on the Copilot SDK.</li></ul>`,
+    gaps: `<p>The coverage says nothing about a transport or a security model. Commentators raised accountability and task-intent concerns for sessions that move across devices, and preserving the original task intent in long-running sessions is an open question; those are outside commentary, not protocol features. If a session can be attached from a phone, the identity and authorization questions from this edition's OpenAI keynote apply directly.</p>`,
+    fixes: `<ul><li>Read the spec for how a client proves it may attach to a session before using it for anything sensitive.</li><li>Keep the host authoritative and log every client action, so reconnect replay is auditable.</li></ul>`,
+    takeaway: `<p>Agent sessions are becoming server-side objects with clients attached. Plan for session identity and attach authorization, not only tool authorization.</p>`
+  },
+  {
+    edition: 22,
+    id: "cloudflare-search-for-agents",
+    group: "protocol",
+    org: "Cloudflare",
+    title: "Cloudflare's Search for Agents turns a site into a hybrid-retrieval endpoint, over plain HTTP rather than MCP",
+    hook: "A beta toggle indexes a site and serves /.well-known/search with keyword plus vector retrieval fused by reciprocal rank fusion. Defaults are 1,024-token chunks, up to 10 results above a 0.4 threshold and a 24-hour sync. It is a Cloudflare convention, not a registered standard.",
+    flag: "hybrid retrieval",
+    source: "InfoQ coverage of Cloudflare's Search for Agents beta (Dec 10, 2026)",
+    url: "https://blog.cloudflare.com/search-for-agents/",
+    problem: `<p>Agents that need a site's content crawl it page by page, which is slow and wasteful for both sides. Cloudflare lets the site owner publish a search endpoint on their own domain so the agent can ask a question instead.</p>`,
+    solution: `<p>Enabling the feature creates an AI Search instance for the zone and serves <code>/.well-known/search</code>. Agents call it with GET and a <code>q</code> parameter, or the HTTP QUERY method (described as IETF RFC 10008, June 2026) with the query in the body. Responses are retrieved Markdown passages with relevance scores, not a generated answer; the calling agent supplies its own model. Discovery works through <code>agent:</code> meta tags injected into each page's head.</p>`,
+    technology: `<ul><li><strong>Retrieval:</strong> keyword plus vector search combined with reciprocal rank fusion; reranking and query rewriting are off by default</li><li><strong>Chunking:</strong> 1,024 tokens with 10% overlap</li><li><strong>Results:</strong> up to 10 chunks above a 0.4 match threshold</li><li><strong>Freshness:</strong> the index syncs every 24 hours</li><li><strong>Embedding model:</strong> fixed at instance creation; changing it means rebuilding the index</li></ul>`,
+    architecture: `<p>This is a hosted hybrid-retrieval pipeline exposed as a public HTTP contract, with the access policy inherited from the zone: an agent can only search what bot management, AI Crawl Control and WAF rules allow. Returning passages rather than answers keeps generation on the agent's side, which fits the bring-your-own-model pattern. One reported measurement, from a third-party writer rather than Cloudflare, is about 1.3 seconds for a first GET and about 800 ms for a repeat.</p>`,
+    learnings: `<ul><li><strong>The defaults are a free reference configuration</strong> for chunk size, overlap, threshold and fusion that you can compare with your own.</li><li><strong>Embedding model lock-in is explicit:</strong> the choice is made at creation.</li></ul>`,
+    gaps: `<p>It is not MCP, and <code>/.well-known/search</code> is a Cloudflare convention that is not in the IANA registry; sites off Cloudflare can serve the same endpoint themselves. Community reports include translated duplicates crowding out results, a crawler that drops query strings so parameterized URLs can 404, and a claim that the root domain must be proxied through Cloudflare (a commenter's statement, not official guidance). Billing follows AI Search rates and began Dec 1; the free-plan limits come from a third-party writer. The 24-hour sync means answers can be a day stale.</p>`,
+    fixes: `<ul><li>Run your own hybrid-retrieval eval against the endpoint before trusting its thresholds, and turn on reranking if recall is thin.</li><li>Use path filtering first to avoid translated duplicates.</li><li>If you publish content, expose the same contract from your own index to avoid lock-in.</li></ul>`,
+    takeaway: `<p>Hybrid retrieval is being packaged as a public contract between sites and agents. Learn the defaults, then evaluate them.</p>`
+  },
+  {
+    edition: 22,
+    id: "kvtrail-cache-leak",
+    group: "context",
+    org: "Zhang et al.",
+    title: "KV-cache offloading can leak what users are asking, even without access to the prompt or the tensors",
+    hook: "KvTrail infers prompt domain from cache-management behavior with up to 96% accuracy via a compromised metadata consumer and up to 90% via shared-GPU probing. The abstract describes no defenses.",
+    source: "arXiv 2612.27785, \"Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management\" (abstract page only); LLM Daily, Dec 18",
+    url: "https://arxiv.org/abs/2612.27785",
+    problem: `<p>Serving engines now offload and select KV cache between CPU and GPU, which earlier editions covered as a throughput win (tiered KV, extensible KV cache). Each management decision is query-driven, so the pattern of transfers and records is a function of the prompt.</p>`,
+    solution: `<p>The authors (Chong Zhang, Peng Sun, Xiang Li, Juan Luo and others) present KvTrail, an attack framework that infers private prompt information without prompt text or KV tensor contents. It works through two paths: correlating management records seen by a compromised metadata consumer, and probing shared-GPU activity. Four variants infer prompt domain, user intent, sensitive attributes and keywords.</p>`,
+    technology: `<ul><li><strong>Metadata path:</strong> up to 96% prompt-domain accuracy</li><li><strong>Hardware path:</strong> up to 90%</li><li><strong>CPU-GPU transfer contention alone:</strong> 85.2% domain accuracy</li><li><strong>Evaluation:</strong> three KV-selection systems, each with a different LLM</li></ul>`,
+    architecture: `<p>The attacker never sees a prompt. A compromised consumer of cache-management records, or a neighbor probing a shared GPU, observes which cache entries move and when, and a classifier maps that to domain and intent. The leak is a side channel in the serving stack, not in the model.</p>`,
+    learnings: `<ul><li><strong>Performance features create side channels.</strong> Offload and selection make observable behavior depend on the input.</li><li><strong>Metadata is data:</strong> management logs need the same access control as prompts.</li></ul>`,
+    gaps: `<p>I read only the abstract page. It lists no defenses and no limitations, and the full threat model, the specific systems and the practicality of the shared-GPU path are not in this entry. Accuracy figures are for domain inference; keyword and attribute inference rates are not given here. Whether production engines such as vLLM or SGLang are affected is not stated.</p>`,
+    fixes: `<ul><li>Treat KV-cache management records as sensitive and restrict who can consume them.</li><li>Avoid sharing GPUs across tenants for sensitive workloads until the leak is characterized.</li><li>Ask your serving vendor whether offload paths pad or batch transfers.</li></ul>`,
+    takeaway: `<p>Cache management is a privacy surface. Each throughput feature added to the serving stack should get a leakage review.</p>`
   }
 ];
 
@@ -5175,40 +5415,43 @@ const GROUPS = [
 
 const SIGNAL = [
   {
-    "n": "Claude Code 2.1.336 to 2.1.346 (Dec 3 to 11): sandbox defaults tighten, auto mode checks more, Haiku 5.5 reaches Bedrock, Vertex and Foundry",
-    "d": "From the Claude Code changelog; I read 2.1.336, 2.1.337, 2.1.339, 2.1.340, 2.1.341, 2.1.345 and 2.1.346, and did not see 2.1.338 or 2.1.342 to 2.1.344. 2.1.341: sandboxed commands no longer read saved SSH and cloud logins by default (allow one with sandbox.filesystem.allowRead), claude -p stops before continuing another account's session unless --allow-account-switch is passed, and compaction is faster because summaries are written directly. 2.1.340: lockedEffortLevel in managed settings, and auto mode blocks browser and simulator actions from MCP servers when its safety check flags them even if a rule allows them. 2.1.337: claude -p and SDK runs exit 1 with is_error true when auto mode could not check an action (opt out with CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1). 2.1.345: managed sandbox settings with invalid values can now stop startup. 2.1.346: Linux sandbox uses the system bwrap and socat (breaking) and auto mode checks Claude's edits to scripts run by hooks. 2.1.339: Haiku 5.5 added to /model on Bedrock, Vertex and Foundry. For anyone running headless pipelines, the exit-code and account-switch changes are the ones to test."
+    "n": "Claude Code 2.1.347 to 2.1.353 (Dec 14 to 18): proxy path change on Jan 5, 64 concurrent subagents, MCP event subscriptions, and two breaking changes",
+    "d": "From the Claude Code changelog; I read 2.1.346 to 2.1.353 and 2.1.350 and 2.1.351 list only bug fixes. Breaking in 2.1.347: when CLAUDE_CONFIG_DIR is set, ~/.claude instructions stop loading (add @~/.claude/CLAUDE.md to the config folder's CLAUDE.md to keep them), and Bash allow rules such as Bash(rm *) no longer cover commands run through xargs. 2.1.349: opt-in beta for subscribing to events from MCP servers on Pro, Max and Ultra, the default cap on concurrent subagents goes from 20 to 64 (32 with 4 GB of memory or less), and a command to an unallowed site now fails at once instead of prompting. 2.1.352: from Jan 5, 2027 all paid subscriptions behind a proxy or custom CA send some requests to paths under /v1/messages/, so proxy rules should match that prefix; /code-review --stack reviews a branch with the branches under it. 2.1.353: Opus 4.1 retires on Bedrock on Jan 8, 2027. If you run a gateway, the Jan 5 date is the one to act on."
   },
   {
-    "n": "AWS re:Invent (Nov 30 to Dec 4): AWS Context and IAM for agents ship beside Greenlight",
-    "d": "Trade-press extracts only (InfoQ, Fierce Network, the AWS builder blog's keynote recap); I did not open AWS's pages. Beyond Greenlight, covered in this edition's EVAL & GOV brief, AWS announced AWS Context, described only as a shared map of how a business works for agents, and an IAM-for-agents theme in the keynote. I found no technical detail, availability or pricing for Context, so treat it as an announcement, not a spec. The infrastructure angle is that a hyperscaler now sells agent identity and policy as separate layers from the model, which is the placement argument in the Greenlight brief."
+    "n": "Anthropic's \"Unhobbling Agent Harnesses\" playbook: strip scaffolding the new models do not need, with numbers from a toy benchmark",
+    "d": "Via InfoQ's summary of Anthropic's post; I did not open the original. Reported cost increases on a toy support-desk benchmark with no accuracy gain: re-verifying after every refund about +23%, a reviewer on every tool call about +89%, a mandatory specialist about +55%, and IMPORTANT or CRITICAL emphasis about +11%. A 6,000-token budget shown as a countdown resolved 41% of late-shift tickets against 100% with a 40,000-token budget. Claude Code removed over 80% of its system prompt for Opus 5 and Fable 5 with no measurable loss on coding evals, and audit commands (/doctor prompt-audit, /claude-api harness-audit) are said to cut cost about 23% on planted anti-patterns. Most figures come from one toy benchmark, and commenters questioned why an empty-folder Claude Code session still grows from about 40k to nearly 80k tokens. This is the opposite pressure from OpenAI's factory in this edition's SYSTEMS section, where structure was added around the agent; the shared answer is to measure which structure still earns its cost."
   },
   {
-    "n": "EU AI Act: Dec 2 obligations land while the high-risk dates stay moved to Dec 2027",
-    "d": "Law-firm and aggregator summaries surfaced by search; I did not open EUR-Lex, and sources disagree on how final the omnibus is. Edition 012 covered the provisional deal and an earlier edition the completed omnibus. What is new this week is the Dec 2 date: one summary says providers of systems placed on the market before Aug 2, 2026 must meet the Article 50(2) transparency duty by Dec 2, and another says systems that generate child sexual abuse material or non-consensual intimate images are prohibited from the same date. Stand-alone high-risk obligations are reported as moved to Dec 2, 2027, with fines of up to 15 million euros or 3% of worldwide turnover. Verify against the Official Journal before acting; the agent-specific duties mostly run through the high-risk regime."
+    "n": "Thinking Machines opens Inkling Interaction in limited preview (Dec 17); Mercor confirms an incident that paused customer projects",
+    "d": "Secondary sources only (The Next Web, Emergent, TechCrunch via search). Inkling Interaction is a real-time voice, video and screen model, reportedly in the Inkling 2 family at about 410B total and 11.6B active parameters (one outlet's figure); a free US web demo allows up to six minutes per session and 15 a day, developer access is limited to design partners and MCP tools are API-only. The benchmark standing rests mainly on the company's own table. Separately, Mercor's CEO confirmed on Dec 17 that a security incident, contained within 24 hours, led some customers to pause projects; reports tie pauses to Google and Anthropic, Mercor has not named customers or said what data was involved, and it is not established that this is connected to Mercor's earlier LiteLLM-linked breach."
+  },
+  {
+    "n": "Hugging Face adds Container Repos for OCI images, and AWS open-sources an Agent Tokenomics Framework",
+    "d": "From InfoQ summaries; I did not open the primary pages. Hugging Face (Dec 9): images served from cr.hf.co on the Xet backend, stored uncompressed so a push uploads only changed chunks; its docs example says a 2 GB layer with a 100 MB change can transfer roughly 100 MB instead of 2 GB, and one engineer reported an SGLang image pulling in 66.5 s against 121.2 s from Docker Hub. Uncompressed layers get different digests and use more storage; --preserve-digests keeps pinned digests but uploads changed layers in full. AWS (Dec 14): a reference implementation for token-cost control on Bedrock AgentCore and Strands, with per-user quotas and a hook that checks the quota before every model call. AWS publishes no savings figures for the sample app, and it is tied to AgentCore and Strands."
   }
 ];
 
 const REPOS = [
   {
-    "n": "sybil-solutions/inference-optimisation-skill",
-    "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
-    "d": "3.4k stars, 329 forks, MIT, created in the last month. New to the digest. An agent skill for hill-climbing local LLM serving speed on any hardware and quantization: decode, speculative decoding, prefill, KV cache, startup time and TTFT. It matters to this reader as a worked example of encoding a tuning loop as a skill; the repo pairs naturally with the vLLM and SGLang release changes in this edition's SERVING brief. Caveat: GitHub per-repo access was denied in this session, so this comes from search metadata and I did not read the README or check how it measures a win."
+    "n": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "d": "148.7k stars, 21.9k forks, Apache-2.0, about 111 stars a day on LLM Daily's Dec 20 list. New to the digest. A large collection of runnable example apps: starter and advanced agents, agent skills, MCP agents, RAG tutorials, LLM apps with memory, plus Google ADK and OpenAI Agents SDK crash courses. Interesting as a map of patterns rather than a dependency; I did not read the code quality of individual examples, so treat the RAG tutorials as starting points to compare against your hybrid-retrieval stack."
   },
   {
-    "n": "Zleap-AI/SAG-Wiki",
-    "url": "https://github.com/Zleap-AI/SAG-Wiki",
-    "flag": "retrieval",
-    "d": "2.1k stars, MIT, created Oct 18. New to the digest. Described as a lightweight knowledge base for people and agents with very fast indexing and 'most precise retrieval'. The precision claim is the repo's own and I could not open the README to see what it was measured against, so treat it as a candidate to benchmark against your hybrid retrieval stack, not a result. Relevant to RAG teams weighing a wiki-shaped store against vector indexes."
+    "n": "OpenBB-finance/OpenBB",
+    "url": "https://github.com/OpenBB-finance/OpenBB",
+    "d": "76.7k stars, 8.0k forks, Apache-2.0. New to the digest, and an established project rather than a new one. An open data platform for analysts, quants and AI agents that exposes financial and economic data through Python, Excel, a workspace, REST and MCP servers. Worth a look as an example of one data layer serving humans and agents through the same interfaces; a separate repo, agents-for-openbb, covers agents in its workspace. The page showed no release information."
   },
   {
-    "n": "EL4CTEO/fast-anything",
-    "url": "https://github.com/EL4CTEO/fast-anything",
-    "d": "7.5k stars, 586 forks, Apache-2.0, created Nov 21. New to the digest. A CLI, MCP server and plugin for coding agents: give it a command that feels slow, and it profiles the run, tries changes in a private copy and reports the time saved with the diff and the memory cost. The design point worth noting is that it proves the saving in a copy before proposing a change. Star counts on repos this young can move fast, and I did not read the code or the benchmarks."
+    "n": "CherryHQ/cherry-studio",
+    "url": "https://github.com/CherryHQ/cherry-studio",
+    "d": "54.6k stars, 5.4k forks, AGPL-3.0 for the community edition with a commercial exemption by contact. New to the digest. A desktop AI workspace for Windows, macOS and Linux with agents that have their own instructions, models and tool permissions, Skills and MCP server support, scheduled tasks and messaging-platform channels. The licence matters if you plan to embed it; no release was listed on the page."
   },
   {
-    "n": "pierridotite/mobile-agent-testers",
-    "url": "https://github.com/pierridotite/mobile-agent-testers",
-    "d": "4.5k stars, 521 forks, MIT, created in the last month. New to the digest. Runs 20 Claude Code agents on 20 iOS and Android phones in parallel through GitHub Actions; the agents use the app like real users and report broken flows, translation, layout and accessibility bugs. An agent-as-tester pattern at fan-out scale; I have no data on false-positive rates, and the README was not read."
+    "n": "anthropics/knowledge-work-plugins",
+    "url": "https://github.com/anthropics/knowledge-work-plugins",
+    "d": "38.5k stars, 4.3k forks, Apache-2.0, 1,171 commits. New to the digest. Eleven Anthropic-built plugins for Claude Cowork (sales, legal, finance, data, enterprise search, customer support and others), each a manifest plus a .mcp.json for tool connections, slash commands and skills; installable in Claude Code with claude plugin marketplace add. A good template for how a plugin bundles MCP connections with domain skills. The README says pull requests here are not actively maintained, and third-party plugins go through the directory instead."
   }
 ];
 
@@ -5224,7 +5467,7 @@ const FIELDS = [
   {k: "takeaway",     l: "Architectural takeaway", cls: "field-take"}
 ];
 
-const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026", 21: "Sun, Dec 13, 2026"};
+const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026", 21: "Sun, Dec 13, 2026", 22: "Sun, Dec 20, 2026"};
 
 BRIEFS.forEach(b => { if (!b.edition) b.edition = CURRENT_EDITION; });
 
