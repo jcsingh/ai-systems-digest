@@ -295,8 +295,8 @@
       <div class="tagline">How large-scale AI systems are actually built — and where they still break</div>
     </div>
     <div class="meta">
-      <div class="edition">Edition 022</div>
-      <div>Sun, Dec 20, 2026</div>
+      <div class="edition">Edition 023</div>
+      <div>Sun, Dec 27, 2026</div>
     </div>
   </div>
 
@@ -310,6 +310,62 @@
       <summary>Previous editions</summary>
       <p class="archive-intro">From Edition 007 onward, every retained edition&rsquo;s briefs stay fully interactive &mdash; click any card below to open its complete page, exactly as in the current edition. The Industry and Repos strips are untemplated and have no detail pages, so each edition&rsquo;s strips are preserved as flat text underneath. Editions 001&ndash;003 ran in the earliest one-paragraph format and Edition 004 predates the structured-brief retention, so all four are preserved exactly as they were published.</p>
       <div id="archive-briefs"></div>
+      <details class="archive-edition">
+      <summary>Edition 022 &mdash; Sun, Dec 20, 2026 &middot; industry &amp; repos <span class="count">&middot; 4 industry &middot; 4 repos</span></summary>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">SIGNAL</span>
+          <h2>Industry</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Claude Code 2.1.347 to 2.1.353 (Dec 14 to 18): proxy path change on Jan 5, 64 concurrent subagents, MCP event subscriptions, and two breaking changes</span></div>
+            <div class="entry-desc">From the Claude Code changelog; I read 2.1.346 to 2.1.353 and 2.1.350 and 2.1.351 list only bug fixes. Breaking in 2.1.347: when CLAUDE_CONFIG_DIR is set, ~/.claude instructions stop loading (add @~/.claude/CLAUDE.md to the config folder&#x27;s CLAUDE.md to keep them), and Bash allow rules such as Bash(rm *) no longer cover commands run through xargs. 2.1.349: opt-in beta for subscribing to events from MCP servers on Pro, Max and Ultra, the default cap on concurrent subagents goes from 20 to 64 (32 with 4 GB of memory or less), and a command to an unallowed site now fails at once instead of prompting. 2.1.352: from Jan 5, 2027 all paid subscriptions behind a proxy or custom CA send some requests to paths under /v1/messages/, so proxy rules should match that prefix; /code-review --stack reviews a branch with the branches under it. 2.1.353: Opus 4.1 retires on Bedrock on Jan 8, 2027. If you run a gateway, the Jan 5 date is the one to act on.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Anthropic&#x27;s &quot;Unhobbling Agent Harnesses&quot; playbook: strip scaffolding the new models do not need, with numbers from a toy benchmark</span></div>
+            <div class="entry-desc">Via InfoQ&#x27;s summary of Anthropic&#x27;s post; I did not open the original. Reported cost increases on a toy support-desk benchmark with no accuracy gain: re-verifying after every refund about +23%, a reviewer on every tool call about +89%, a mandatory specialist about +55%, and IMPORTANT or CRITICAL emphasis about +11%. A 6,000-token budget shown as a countdown resolved 41% of late-shift tickets against 100% with a 40,000-token budget. Claude Code removed over 80% of its system prompt for Opus 5 and Fable 5 with no measurable loss on coding evals, and audit commands (/doctor prompt-audit, /claude-api harness-audit) are said to cut cost about 23% on planted anti-patterns. Most figures come from one toy benchmark, and commenters questioned why an empty-folder Claude Code session still grows from about 40k to nearly 80k tokens. This is the opposite pressure from OpenAI&#x27;s factory in this edition&#x27;s SYSTEMS section, where structure was added around the agent; the shared answer is to measure which structure still earns its cost.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Thinking Machines opens Inkling Interaction in limited preview (Dec 17); Mercor confirms an incident that paused customer projects</span></div>
+            <div class="entry-desc">Secondary sources only (The Next Web, Emergent, TechCrunch via search). Inkling Interaction is a real-time voice, video and screen model, reportedly in the Inkling 2 family at about 410B total and 11.6B active parameters (one outlet&#x27;s figure); a free US web demo allows up to six minutes per session and 15 a day, developer access is limited to design partners and MCP tools are API-only. The benchmark standing rests mainly on the company&#x27;s own table. Separately, Mercor&#x27;s CEO confirmed on Dec 17 that a security incident, contained within 24 hours, led some customers to pause projects; reports tie pauses to Google and Anthropic, Mercor has not named customers or said what data was involved, and it is not established that this is connected to Mercor&#x27;s earlier LiteLLM-linked breach.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><span class="entry-name">Hugging Face adds Container Repos for OCI images, and AWS open-sources an Agent Tokenomics Framework</span></div>
+            <div class="entry-desc">From InfoQ summaries; I did not open the primary pages. Hugging Face (Dec 9): images served from cr.hf.co on the Xet backend, stored uncompressed so a push uploads only changed chunks; its docs example says a 2 GB layer with a 100 MB change can transfer roughly 100 MB instead of 2 GB, and one engineer reported an SGLang image pulling in 66.5 s against 121.2 s from Docker Hub. Uncompressed layers get different digests and use more storage; --preserve-digests keeps pinned digests but uploads changed layers in full. AWS (Dec 14): a reference implementation for token-cost control on Bedrock AgentCore and Strands, with per-user quotas and a hook that checks the quota before every model call. AWS publishes no savings figures for the sample app, and it is tied to AgentCore and Strands.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <span class="tag">REPOS</span>
+          <h2>Trending on GitHub</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noopener">Shubhamsaboo/awesome-llm-apps</a></div>
+            <div class="entry-desc">148.7k stars, 21.9k forks, Apache-2.0, about 111 stars a day on LLM Daily&#x27;s Dec 20 list. New to the digest. A large collection of runnable example apps: starter and advanced agents, agent skills, MCP agents, RAG tutorials, LLM apps with memory, plus Google ADK and OpenAI Agents SDK crash courses. Interesting as a map of patterns rather than a dependency; I did not read the code quality of individual examples, so treat the RAG tutorials as starting points to compare against your hybrid-retrieval stack.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/OpenBB-finance/OpenBB" target="_blank" rel="noopener">OpenBB-finance/OpenBB</a></div>
+            <div class="entry-desc">76.7k stars, 8.0k forks, Apache-2.0. New to the digest, and an established project rather than a new one. An open data platform for analysts, quants and AI agents that exposes financial and economic data through Python, Excel, a workspace, REST and MCP servers. Worth a look as an example of one data layer serving humans and agents through the same interfaces; a separate repo, agents-for-openbb, covers agents in its workspace. The page showed no release information.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">CherryHQ/cherry-studio</a></div>
+            <div class="entry-desc">54.6k stars, 5.4k forks, AGPL-3.0 for the community edition with a commercial exemption by contact. New to the digest. A desktop AI workspace for Windows, macOS and Linux with agents that have their own instructions, models and tool permissions, Skills and MCP server support, scheduled tasks and messaging-platform channels. The licence matters if you plan to embed it; no release was listed on the page.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-name-row"><a class="entry-name" href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropics/knowledge-work-plugins</a></div>
+            <div class="entry-desc">38.5k stars, 4.3k forks, Apache-2.0, 1,171 commits. New to the digest. Eleven Anthropic-built plugins for Claude Cowork (sales, legal, finance, data, enterprise search, customer support and others), each a manifest plus a .mcp.json for tool connections, slash commands and skills; installable in Claude Code with claude plugin marketplace add. A good template for how a plugin bundles MCP connections with domain skills. The README says pull requests here are not actively maintained, and third-party plugins go through the directory instead.</div>
+          </div>
+        </div>
+      </section>
+
+      </details>
       <details class="archive-edition">
       <summary>Edition 021 &mdash; Sun, Dec 13, 2026 &middot; industry &amp; repos <span class="count">&middot; 3 industry &middot; 4 repos</span></summary>
 
@@ -1716,7 +1772,7 @@
 </div>
 
 <script>
-const CURRENT_EDITION = 22;
+const CURRENT_EDITION = 23;
 const BRIEFS = [
   {
     edition: 11,
@@ -5402,6 +5458,165 @@ const BRIEFS = [
     gaps: `<p>I read only the abstract page. It lists no defenses and no limitations, and the full threat model, the specific systems and the practicality of the shared-GPU path are not in this entry. Accuracy figures are for domain inference; keyword and attribute inference rates are not given here. Whether production engines such as vLLM or SGLang are affected is not stated.</p>`,
     fixes: `<ul><li>Treat KV-cache management records as sensitive and restrict who can consume them.</li><li>Avoid sharing GPUs across tenants for sensitive workloads until the leak is characterized.</li><li>Ask your serving vendor whether offload paths pad or batch transfers.</li></ul>`,
     takeaway: `<p>Cache management is a privacy surface. Each throughput feature added to the serving stack should get a leakage review.</p>`
+  },
+  {
+    edition: 23,
+    id: "netflix-one-inference-platform",
+    group: "systems",
+    org: "Netflix",
+    title: "Netflix put every model behind one inference platform, and says trillion-parameter models still go to someone else's hardware",
+    hook: "About 1M requests a second across 300+ models, with the model defined as a workflow rather than a set of weights. The migration started from a cascading failure in the routing layer, and the speakers list what they still cannot do.",
+    flag: "LLMOps",
+    source: "InfoQ, QCon AI NY 2026 talk coverage (Dec 26, 2026); Netflix Tech Blog posts on routing and inference (not opened: the fetch was refused)",
+    url: "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/",
+    problem: `<p>Over five years Netflix grew several bespoke inference paths: Java domain services calling a JVM serving cluster over gRPC, with features built and models run in-process through JNI, plus a separate GPU scoring service on Triton and vLLM, all behind a routing service called Switchboard. The failure that made the cost visible was cascading: a five-second wait on one serving node exhausted Switchboard's gRPC executor threads, and callers saw UNAVAILABLE, DEADLINE_EXCEEDED and CANCELLED. Day to day, each new use case needed manual setup by the platform team, a model change could take up to three days, and one bad model on a shared CPU cluster could hurt its whole domain.</p>`,
+    solution: `<p>One platform for homepage ranking, fraud detection and LLMs alike. The speakers, Rajat Shah and Fan Yang of the AI Platform team, define a model as a workflow: it fetches data, computes features, runs inference and post-processes, with the user's code shipped alongside. The platform now serves about 1 million requests per second across more than 300 models, with p95 latencies from roughly 10 ms to 1.5 seconds. Practitioners configure containers, models, experiments and isolation through a self-serve control plane; the platform handles clusters, alerting, autoscaling and rollback.</p>`,
+    technology: `<ul><li><strong>Routing:</strong> a service called Lightbulb supplies routing metadata outside the request path, replacing Switchboard; an Envoy proxy beside each domain service calls serving clusters directly</li><li><strong>Protocols:</strong> Open Inference Protocol (KServe v2) over gRPC, and the OpenAI chat API for LLMs</li><li><strong>Serving:</strong> CPU and GPU clusters deployed as one unit under one control plane; Triton and vLLM behind it</li><li><strong>Publishing:</strong> one training run publishes workflow and inference artifacts under a single model ID and version, contract-checked at publish time, canaried on shadow traffic and rolled back together</li></ul>`,
+    architecture: `<p>The design rule the speakers keep returning to is a thin hot path: routing decisions and metadata lookups stay out of the request. The second rule is that placement is configuration. The same model can run in-process, in a co-located container or on a remote cluster, and CPUs handle data fetching and feature computation while GPUs run the model, so moving a model between them is a config change rather than a rewrite. On one CPU recommendation workload (about 16 MB model, 55,000 candidates per request, 120 requests per second offered) the in-process JNI path sustained 89 RPS with a 7,850 ms p99 and 1.7% errors; the co-located container sustained 119 RPS with a 1,130 ms p99 and no errors. The speakers caution this is one workload and not a general ranking of placements.</p>`,
+    flow: {
+      nodes: [
+        {t: "Domain service", s: "Envoy proxy beside it"},
+        {t: "Lightbulb", s: "routing metadata, off the hot path", hot: true},
+        {t: "Placement", s: "in-process / co-located / remote", hot: true},
+        {t: "CPU features", s: "fetch and compute"},
+        {t: "GPU model", s: "Triton, vLLM"}
+      ],
+      cap: "Routing metadata is resolved outside the request path; where the model runs is a setting."
+    },
+    learnings: `<ul><li><strong>"Consolidate or suffer":</strong> bespoke inference services mean rebuilding the same core infrastructure repeatedly.</li><li><strong>"Keep the hot path thin"</strong> came directly out of the Switchboard thread-exhaustion failure.</li><li><strong>"Add backends, not platforms":</strong> extend through a common contract instead of standing up another stack with its own control plane. Their first fix, a standalone GPU cluster, added exactly that second control plane and a custom API.</li><li><strong>Publishing features and model together</strong> makes rollback one operation rather than two that can drift.</li></ul>`,
+    gaps: `<p><strong>This one has an honest limitations section, and it is long.</strong> Self-hosting stops at one eight-GPU node, roughly 300B parameters; trillion-parameter models go to third-party hosts. Open-source serving stacks assume Kubernetes and are hard to bring onto Netflix's in-house compute platform. Disaggregated prefill and decode and KV-cache-aware routing each needed custom code. Three problems are named as open: tuning engines automatically to latency and cost targets, pooling GPUs across training and serving, and supporting agents as both platform users and model consumers, which needs identity, security, resource limits and end-to-end latency targets for chains of calls. The planned answer is a Kubernetes backend running vLLM, NVIDIA Dynamo, llm-d or SGLang with Netflix building only a customization layer, and a router that sends each model to the existing backend, the new one or an external provider. That is a plan, not a result. I read InfoQ's account, not Netflix's own posts.</p>`,
+    fixes: `<ul><li>Measure what share of request time is routing and metadata lookup; if it is more than a rounding error, move it off the path.</li><li>Make placement a deploy-time setting and benchmark your own workload across placements, since the single published comparison is not general.</li><li>Decide now which models you will never self-host, and keep the client API identical across self-hosted and external backends so that decision stays cheap to change.</li></ul>`,
+    takeaway: `<p>Consolidation worked because the platform standardized the contract (workflow artifact, protocol, publish checks) and left placement free. The unsolved part is the same one other editions keep hitting: agents as first-class callers.</p>`
+  },
+  {
+    edition: 23,
+    id: "databricks-software-factory",
+    group: "systems",
+    org: "Databricks",
+    title: "Databricks runs coding agents as role-based teams under written mandates, and its biggest finding is about cost",
+    hook: "A lead agent delegates to long-lived role agents off a shared ticket board. Routing contained subtasks to cheaper models saved about 30% in an 800-engineer experiment, while median AI spend still grew roughly 10x in five months. All figures are speaker-reported.",
+    flag: "agents",
+    source: "InfoQ, QCon AI NY 2026 talk coverage (Dec 23, 2026); the talk, slides and Omnigent repository were not opened",
+    url: "https://www.infoq.com/news/2026/12/databricks-software-factory/",
+    problem: `<p>Databricks wanted many coding agents to coordinate without constant human supervision, and to keep rapidly growing AI spend under control. By the speakers' account, cloud-sandboxed sessions went from near zero to over 70% of sessions in five months, and median AI spend grew about 10x over the same period, starting from July. Roughly 2,000 engineers use the tooling daily (a speaker estimate; they said they did not know the exact number).</p>`,
+    solution: `<p>An open-source meta-harness for coding agents called Omnigent runs team-level "factories." Each factory starts with a written mandate saying which decisions agents may make alone and which need a human; the example given is that small bug fixes and small test improvements can be merged without asking. A lead agent delegates to long-lived agents with roles such as product manager, engineer and reviewer. A bot built on the same harness, Omnibot, triages Slack messages, reproduces bugs and opens pull requests, and humans approve feature requests and merge the results.</p>`,
+    technology: `<ul><li><strong>Coordination:</strong> a shared ticket board holds dependencies and is the source of truth; a restarted session recovers context from its ticket</li><li><strong>Isolation:</strong> factory agents run in sandboxes with limited MCP access; an agent that needs more asks the lead, which grants reasonable requests</li><li><strong>Identity:</strong> a shared team identity instead of one person's account</li><li><strong>Cost:</strong> "smart routing v2", where the engineer's chosen model leads and delegates contained tasks to cheaper sub-agents</li><li><strong>Messaging:</strong> no special agent-to-agent protocol; agents use built-in tools or the same REST API as the UI, with an attribution field naming the sender</li></ul>`,
+    architecture: `<p>The shape is a lead-and-roles hierarchy with the ticket board as shared memory, which is what makes long-running work restartable. Least privilege is enforced by a request path to the lead rather than by pre-granting broad tool access. On cost, the speakers report an A/B test with about 800 engineers: roughly 30% average savings, up to 50% on the longest sessions, fewer than 2% of sessions opting out, and offline results on SWE-Bench, SWE Atlas, Terminal Bench and an internal benchmark where quality held and sometimes improved.</p>`,
+    flow: {
+      nodes: [
+        {t: "Mandate", s: "what agents may decide alone"},
+        {t: "Lead agent", s: "delegates by role", hot: true},
+        {t: "Ticket board", s: "dependencies, recoverable state", hot: true},
+        {t: "Role agents", s: "PM, engineer, reviewer"},
+        {t: "Sandbox + MCP", s: "least privilege, ask the lead"}
+      ],
+      cap: "The ticket board, not any one session, is the memory of the factory."
+    },
+    learnings: `<ul><li><strong>Write the autonomy boundary down</strong> before agents run; the mandate is what lets low-risk work skip a human.</li><li><strong>Tickets make agents restartable;</strong> losing a session no longer loses the work.</li><li><strong>Cheap sub-agents for contained tasks</strong> cut cost without a measured quality drop, though the evidence is speaker-reported.</li><li><strong>Codebase readiness is the bottleneck:</strong> agents can take a shortcut that then becomes a pattern in the code, so teams respond with lint rules and end-to-end tests.</li></ul>`,
+    gaps: `<p><strong>Unsolved, in the speakers' account:</strong> the lead agent did not consistently delegate unless roles were defined, and the roles may be removed if models improve. Context loss in long-running agents is mitigated by auto-compaction, disk-based memory and ticket recovery, but Databricks leans mainly on future improvements in the underlying harnesses. Review burden is not solved: screenshots and recordings on pull requests help, but the coverage does not say how review scales. And the cost story is mixed: smart routing saved about 30% against a baseline, yet total spend still grew about 10x. Read it as a unit-cost win inside a volume surge. Cross-reference this edition's Netflix brief and last edition's OpenAI one, where the constraint also moved from writing code to review and test capacity.</p>`,
+    fixes: `<ul><li>Write the mandate before the agents: list the change classes that may merge without a human and the ones that may not.</li><li>Keep task state in a ticket system the agents can read, not in a session.</li><li>Report cost per merged change, not total spend, or routing savings will be hidden by volume growth.</li><li>Add lint and end-to-end checks for the shortcuts agents repeat.</li></ul>`,
+    takeaway: `<p>Treat an agent factory as an org design problem: mandates, roles, a shared record and a cost metric tied to output. The model matters less than those four.</p>`
+  },
+  {
+    edition: 23,
+    id: "cloudflare-infire-retired",
+    group: "systems",
+    org: "Cloudflare",
+    title: "Cloudflare open-sourced the Rust inference engine it built for Workers AI, and says it will not use it for new models",
+    hook: "Infire beat SGLang 0.5.18 by up to about 44% on prefill and 14% on decode for Kimi K2.7 Code on 8x H200. Cloudflare still calls it a generation behind, and the useful result is the 3x drop in p90 time per token from disaggregated serving in production.",
+    source: "Cloudflare blog, \"Open-sourcing Infire\"; InfoQ, Dec 26, 2026",
+    url: "https://blog.cloudflare.com/open-sourcing-infire/",
+    problem: `<p>Demand for AI inference on Workers AI was growing faster than Cloudflare's GPU capacity, and GPUs were expensive. The goal was more throughput per GPU so the same workload ran on fewer of them without hurting latency. Building the engine in Rust gave Cloudflare control over batching, memory use and CUDA kernels.</p>`,
+    solution: `<p>Infire, which launched with Llama 3.1 8B and later added Llama 4, Kimi K2.5 and Kimi K2.7 Code. The post's own comparison, on Kimi K2.7 Code with eight H200s at higher concurrency, shows up to about 44% faster prefill and about 14% faster decode than SGLang 0.5.18, and a lower time to first token. After Workers AI moved production traffic to disaggregated serving, p90 time per token fell by roughly 3x. Cloudflare says Infire is now released as an Apache-2.0 reference implementation, not as an engine it plans to keep running.</p>`,
+    technology: `<ul><li><strong>Disaggregation:</strong> a router, a prefill server that builds the KV cache, and a decode server that receives it, on separate machines with different hardware configurations</li><li><strong>KV transfer:</strong> GPU-to-GPU over RDMA using Mooncake's Transfer Engine, skipping CPU copies</li><li><strong>Prefill:</strong> pipeline parallelism interleaving requests across GPU stages</li><li><strong>Sizing example:</strong> a BF16 KV cache for Kimi K2.7 Code is about 4.50 GB at 8k prompt tokens and 144 GB at 256k; theoretical transfer over eight 400 Gb/s InfiniBand links is 11.2 ms and 360 ms, and FP8-only transfer halves both</li><li><strong>Build:</strong> AI agents tuned GPU kernels in a loop of code change and benchmark run</li></ul>`,
+    architecture: `<p>Prefill and decode contend for the same GPU when colocated, so Infire separates them and moves the cache between machines. That makes the network a first-class part of the serving path, which is why the post works the transfer-time arithmetic. The same disaggregation idea is on Netflix's list this edition of work that needed custom code, and the llm-d and Dynamo engines it names are built around it.</p>`,
+    learnings: `<ul><li><strong>Disaggregation is the durable lesson,</strong> not the engine: it carried over to production serving.</li><li><strong>An in-house engine has a maintenance cost</strong> that grows with every new architecture; Cloudflare says keeping Infire current took time from other experiments and that it prefers building on open source, pointing to SGLang and vLLM.</li><li><strong>Coding agents did not change the trade-off.</strong> Humans still prompt, review, test, deploy and monitor.</li></ul>`,
+    gaps: `<p>Cloudflare is candid here. Infire lags newer models and advanced serving features, is "a generation behind", and is explicitly not for new deployments. The disaggregated path supports only FP8, has no application-layer authentication so prefill and decode servers should sit on a private network, and needs CUDA toolkit 13.0 or later. The post does not name which engine now serves Kimi K2.7 Code with disaggregated prefill and decode. The benchmark is Cloudflare's own, against one SGLang version, on one model. This pairs with the KvTrail result from last edition: a cache moving between machines is a surface worth reviewing for leakage.</p>`,
+    fixes: `<ul><li>Before building an engine, price the ongoing cost of tracking new model architectures against what open source already gives you.</li><li>If you adopt disaggregation, put prefill-to-decode traffic on an isolated network and add authentication at the transport layer yourself.</li><li>Compute KV transfer time for your context lengths before committing to the split.</li></ul>`,
+    takeaway: `<p>The part of Infire worth keeping is the architecture (split prefill and decode, move the cache fast), not the codebase. Cloudflare's own conclusion is to run that architecture on a community engine.</p>`
+  },
+  {
+    edition: 23,
+    id: "strands-harness-optimization",
+    group: "eval",
+    org: "AWS · Strands Agents",
+    title: "Strands can now search an agent's harness settings against your own tasks, with a train, validation and test split to limit overfitting",
+    hook: "On Claude Haiku 5.5, τ²-bench telecom went from 59.9% to 99.1% and Terminal-Bench 2.1 cost fell to 0.29x tokens at a 4.9 point gain. Two of the runs used more tokens, not fewer, and the largest test set has 417 tasks while the smallest has 40.",
+    flag: "agent evals",
+    source: "Strands Agents blog, \"Introducing harness optimization in Strands Evals\"; InfoQ, Dec 22, 2026",
+    url: "https://strandsagents.com/blog/introducing-harness-optimization-strands-evals/",
+    problem: `<p>The settings around a model, such as instructions, tool descriptions, skill files, summarization thresholds, reasoning effort and prompt caching, change an agent's pass rate and cost, and teams tune them by hand against whatever tasks they remember. Tuning against a small task set without holding any out is a way to overfit a harness to its own evaluation.</p>`,
+    solution: `<p>A <code>strands_evals.optimization</code> module. You mark tunable arguments of your agent factory with <code>@tunable</code>, set an objective (maximize a score or minimize tokens) with optional constraints such as a token cap or a minimum pass rate, and supply experiment tasks. The tasks are split into training, validation and test sets: the search runs on training tasks, finalists are chosen on validation tasks, and the winner is compared with your current harness on the test tasks. Results arrive as a reviewable diff, and nothing is applied until you apply it.</p>`,
+    technology: `<ul><li><strong>Text components</strong> (instructions, tool descriptions, skill files) are rewritten by a Strands agent that reads transcripts and scores</li><li><strong>Numeric and fixed-choice settings</strong> (reasoning effort, prompt caching, summarization threshold) go to a Bayesian optimizer</li><li><strong>Ranking:</strong> candidates are scored with a Bayesian model rather than raw averages, so lucky runs do not dominate</li><li><strong>Budget:</strong> 48 candidate harnesses per benchmark run</li><li><strong>Entry points:</strong> a coding-agent skill, the Strands CLI, or the Python SDK</li></ul>`,
+    architecture: `<p>It treats the harness as a searchable artifact with an eval loop around it. Reported test results, baseline to selected: τ²-bench telecom (114 tasks) 59.9% to 99.1% at 0.84x tokens; τ³-bench banking (96) 20.1% to 32.3% at 1.29x; AppWorld test_challenge (417), maximizing reward, 70.4% to 87.3% at 1.52x, and with a prompt-only change optimizing reward and cost together 71.6% to 84.0% at 0.70x; Terminal-Bench 2.1 (40), maximizing reward, 63.7% to 76.2% at 0.86x, and minimizing cost with reward kept within 5 points, 61.3% to 66.2% at 0.29x.</p>`,
+    flow: {
+      nodes: [
+        {t: "Your tasks", s: "train / validation / test"},
+        {t: "Search", s: "rewriter agent + Bayesian optimizer", hot: true},
+        {t: "Finalists", s: "picked on validation"},
+        {t: "Test comparison", s: "against current harness", hot: true},
+        {t: "Diff for review", s: "best.diff, nothing auto-applied"}
+      ],
+      cap: "The held-out test comparison is what separates a better harness from a harness fitted to its own tasks."
+    },
+    learnings: `<ul><li><strong>Optimize against a held-out set,</strong> and look at the cost axis as well as the pass rate.</li><li><strong>The trade is not always cheaper:</strong> banking and the reward-maximizing AppWorld run used 1.29x and 1.52x the tokens.</li><li><strong>Constraints change the answer:</strong> the same benchmark gave very different outcomes under a cost objective than under a reward objective.</li></ul>`,
+    gaps: `<p>Limits stated in the post: one model (Claude Haiku 5.5) and four benchmarks, with some small test sets (40 tasks for Terminal-Bench 2.1, 96 for banking), so the gains carry wide uncertainty; the post reports a 90% interval but I did not see its values. The specific edits the optimizer made are not described, only written to files in the run. Safety caveats are practical: the rewriter runs shell commands with your file and network access, so AWS advises a container or limited credentials, and run folders contain full test-task transcripts that should stay out of version control. A 59.9% to 99.1% jump on one benchmark is large enough to ask whether the baseline harness was simply poor, which the post does not address. Last edition's BenchJack result is the other half of this: an optimizer that maximizes a score will also find a benchmark's flaws.</p>`,
+    fixes: `<ul><li>Run it on a held-out set you do not touch, and check that the checker cannot be gamed before letting an optimizer loose on it.</li><li>Report tokens and pass rate together and set a cost ceiling as a constraint.</li><li>Run the rewriter in a sandbox with scoped credentials.</li></ul>`,
+    takeaway: `<p>Harness tuning is now an automated search, which makes the quality of your task set and your checker the limiting factor. Spend effort on those before the optimizer.</p>`
+  },
+  {
+    edition: 23,
+    id: "who-is-watching-approval",
+    group: "eval",
+    org: "Chen, Zhu, Zheng · Stevens Institute of Technology and UMass Boston",
+    title: "When an LLM classifier approves agent actions, developers lose the moment where they steered the work",
+    hook: "Across 88,787 Claude Code tasks, only about 3.5% of file-edit requests were refused, but 64% of typed refusals redirected the approach rather than objecting to danger. The classifier blocked ordinary shell commands 5.7 times less often than people refused them.",
+    source: "arXiv 2612.36092, \"Who Is Watching Now, LLM or Human?\" (abstract page via alphaXiv; the full paper was not opened)",
+    url: "https://arxiv.org/abs/2612.36092",
+    problem: `<p>Coding agents ask for approval before acting and developers approve nearly everything, so vendors now let an LLM classifier decide some of those requests. The usual metric for that classifier is whether it catches dangerous actions. The authors ask a different question: what were developers doing at the approval moment besides approving or refusing, and what is lost when it is automated?</p>`,
+    solution: `<p>An observational analysis of real sessions from the SWE-chat dataset (Jan 22 to Sep 4, 2026): 88,787 tasks and 1,142,417 tool calls, covering the months when auto mode launched. They code the text developers typed when refusing, then compare human and classifier behavior on the same kinds of calls.</p>`,
+    technology: `<ul><li><strong>Typed refusals:</strong> 29% of default-mode refusals included text (437 texts); 64% directly redirected approach, scope or sequence, about 5% named danger</li><li><strong>Coded subset (280 redirects):</strong> 88% stated a requirement not given earlier, 69% chose among options that would have worked, 20% corrected an error</li><li><strong>Uptake:</strong> the agent's next relevant action followed the text 86% of the time and went against it 2%</li><li><strong>Shell commands:</strong> people refused 9.7 per 1,000 calls; the classifier blocked 1.7 per 1,000</li></ul>`,
+    architecture: `<p>The framing is that a permission request is also an occasion to specify the work. Splitting the decision into "may this run?" and "is this how you want it done?" lets the first be automated while the second stays available, which is the authors' proposal. They say their evidence does not test that design.</p>`,
+    learnings: `<ul><li><strong>Approval prompts carry specification,</strong> not only safety judgments; removing them removes cheap steering.</li><li><strong>Held edits matter:</strong> among 37 developers with at least 100 edits in each mode, 11.4 per 1,000 held edits were refused against 0.3 per 1,000 unheld ones, and unheld edits completed in a median 0.05 seconds, leaving no time to intervene.</li><li><strong>Auto mode's first-use effect was small:</strong> for 47 developers the share of tasks with a refusal fell 2.3 points from a 4.0% baseline, and interruptions and plan feedback showed no clear increase.</li></ul>`,
+    gaps: `<p>The authors name their own limits: it is observational and not randomized, developers still used ask-first modes for 47% of prompts afterward, the episode analysis covers only 280 redirect texts, and "not stated earlier" ignores instructions held in project files, so it overcounts new requirements. Most importantly, the classifier and humans were not scored on the same actions, so the rates measure intervention, not safety; this paper does not show the classifier is less safe. I read the abstract-level summary, not the full text. The auto-mode classifier's own detection numbers come from other, vendor-adjacent analyses and are not in this entry.</p>`,
+    fixes: `<ul><li>If you gate agent actions with a classifier, log what a human would have typed and add a cheap way to attach a note to an approved action.</li><li>Evaluate approval automation on two axes: dangerous actions caught, and redirections lost.</li><li>Keep a human hold on actions whose approach matters, such as edits, even when shell commands are auto-approved.</li></ul>`,
+    takeaway: `<p>Agent governance includes preserving the human's chance to steer. Measure it, because a classifier that is safe on danger can still be quietly removing specification.</p>`
+  },
+  {
+    edition: 23,
+    id: "mcp-server-cves-late-dec",
+    group: "protocol",
+    org: "MCP server ecosystem",
+    title: "Late-December MCP server CVEs share one pattern: agent-supplied strings reaching shells, templates and stored credentials",
+    hook: "An AWS Serverless MCP server flaw let agent-supplied values add CloudFormation resources including IAM roles, an ECC hook let a server name run shell commands, and one-mcp let non-admin users read stored service credentials. I found no spec news this week.",
+    source: "CVE aggregator and search pages (vuln.today, cve.now, govly, strix.ai); NVD entries not opened",
+    url: "https://vuln.today/cve/CVE-2026-159135",
+    problem: `<p>MCP servers sit between a model and real systems, and the strings a model produces become inputs to shells, deployment templates and credential stores. Several recent CVE entries show the same failure in different products.</p>`,
+    solution: `<p>These are advisories, not a design. As reported by aggregators: the AWS Serverless MCP Server (CVE-2026-155803, reported Dec 26) in versions before 0.2.5 with write access enabled let agent-supplied deployment values add arbitrary CloudFormation resources, including IAM roles. ECC (CVE-2026-160584, listed with CVSS 7.5 or 7.7 depending on source) allowed OS command injection when an unsanitized MCP server name reached a hook, triggerable through prompt injection that causes a failing MCP call. one-mcp (CVE-2026-159135, Dec 23, HIGH 7.1) let authenticated non-administrative users read stored MCP service credentials.</p>`,
+    technology: `<ul><li><strong>AWS Serverless MCP Server:</strong> fixed in 0.2.5</li><li><strong>ECC:</strong> command injection through a health-check hook</li><li><strong>one-mcp:</strong> information disclosure on an MCP market endpoint</li><li><strong>Earlier context:</strong> an mcp-shell-server git injection (Dec 11) and five MCP CVEs published Nov 27</li></ul>`,
+    architecture: `<p>The common shape is a trusted component taking model-produced text at face value. In the AWS case the privilege amplifier is the deployment tool's write mode; in the ECC case it is a string interpolated into a shell command.</p>`,
+    learnings: `<ul><li><strong>Write-capable MCP servers need input validation as strict as a public API,</strong> because the caller can be steered by a prompt injection.</li><li><strong>Server names and other metadata are inputs too.</strong></li><li><strong>Credential stores behind an MCP market need role checks,</strong> not only authentication.</li></ul>`,
+    gaps: `<p>All of this is from secondary aggregator pages and I could not confirm any entry against NVD, so severity scores and versions may differ. I did not read any vendor advisory. The MCP project's own blog was unreachable this run and the search found no December spec change, so this section is security-only and thin. It connects to the MCP gateway in edition 022: a gateway that authorizes each call helps only if the servers behind it validate their inputs.</p>`,
+    fixes: `<ul><li>Run write-capable MCP servers read-only by default and enable writes per task.</li><li>Allow-list parameters that reach shells, templates and IAM-bearing deploy calls.</li><li>Upgrade the AWS Serverless MCP Server to 0.2.5 or later if you use it.</li></ul>`,
+    takeaway: `<p>Treat every MCP server as an internet-facing API whose caller can be manipulated by text.</p>`
+  },
+  {
+    edition: 23,
+    id: "vllm-v036-fp8-kv-rust-frontend",
+    group: "serving",
+    org: "vLLM",
+    title: "vLLM v0.36.0 adds native FP8 KV attention on Hopper and Anthropic-style messages in its Rust frontend",
+    hook: "1,055 commits from 427 contributors on Dec 25. The release notes I could read list new kernels and model support but no removals; the previous release's deprecations, including the legacy entry points, are due in v0.37.0.",
+    source: "vLLM GitHub releases page (v0.36.0, v0.35.0); the first part of the page only",
+    url: "https://github.com/vllm-project/vllm/releases",
+    problem: `<p>Serving cost is dominated by KV-cache memory and kernel efficiency, and teams that run both OpenAI-style and Anthropic-style clients need more than one API surface from the same engine.</p>`,
+    solution: `<p>v0.36.0 (Dec 25) adds Qwen4 mixture-of-experts support across NVIDIA, AMD ROCm and Intel XPU; native FP8-KV attention on Hopper SM90 through FlashAttention 4; Anthropic <code>/v1/messages</code> support in the Rust frontend; and Humming WNA16 linear kernels reported at 1.1x to 3.4x end-to-end throughput on NVIDIA. The ROCm image moves to PyTorch 2.14.</p>`,
+    technology: `<ul><li><strong>Attention:</strong> FP8 KV on Hopper SM90 via FlashAttention 4</li><li><strong>Frontend:</strong> Rust, now with an Anthropic messages endpoint</li><li><strong>Models:</strong> Qwen4 MoE on three hardware families</li><li><strong>Before this:</strong> v0.35.0 (Dec 8) removed Mamba1, the lm-format-enforcer backend and several flags and models, made embedding and lm_head LoRA opt-in, and deprecated the legacy <code>grpc_server</code>, <code>api_server</code> and <code>run_batch</code> entry points for removal in v0.37.0</li></ul>`,
+    architecture: `<p>The direction across the last three releases is a Rust frontend taking over the API surface while the Python entry points are removed on a schedule, and a default KV cache that sizes itself from memory left after warmup (v0.34.0).</p>`,
+    learnings: `<ul><li><strong>Plan the v0.37.0 entry-point removal now</strong> if you launch vLLM through the legacy modules.</li><li><strong>FP8 KV changes memory per token,</strong> so retest your concurrency limits and long-context accuracy.</li></ul>`,
+    gaps: `<p>The page was truncated and the visible portion lists no breaking changes for v0.36.0, so I cannot say there are none. The throughput figures are the project's own release-note claims, with no workload given in what I read, and I ran no benchmark. Whether FP8 KV costs accuracy on your tasks is not addressed.</p>`,
+    fixes: `<ul><li>Read the full v0.36.0 notes before upgrading.</li><li>Move launch scripts off <code>api_server</code> and <code>run_batch</code> before v0.37.0.</li><li>Evaluate FP8 KV on your own retrieval-heavy long prompts.</li></ul>`,
+    takeaway: `<p>vLLM is converging on a Rust API layer and quantized KV by default. Treat the deprecation schedule as the actionable part.</p>`
   }
 ];
 
@@ -5415,43 +5630,43 @@ const GROUPS = [
 
 const SIGNAL = [
   {
-    "n": "Claude Code 2.1.347 to 2.1.353 (Dec 14 to 18): proxy path change on Jan 5, 64 concurrent subagents, MCP event subscriptions, and two breaking changes",
-    "d": "From the Claude Code changelog; I read 2.1.346 to 2.1.353 and 2.1.350 and 2.1.351 list only bug fixes. Breaking in 2.1.347: when CLAUDE_CONFIG_DIR is set, ~/.claude instructions stop loading (add @~/.claude/CLAUDE.md to the config folder's CLAUDE.md to keep them), and Bash allow rules such as Bash(rm *) no longer cover commands run through xargs. 2.1.349: opt-in beta for subscribing to events from MCP servers on Pro, Max and Ultra, the default cap on concurrent subagents goes from 20 to 64 (32 with 4 GB of memory or less), and a command to an unallowed site now fails at once instead of prompting. 2.1.352: from Jan 5, 2027 all paid subscriptions behind a proxy or custom CA send some requests to paths under /v1/messages/, so proxy rules should match that prefix; /code-review --stack reviews a branch with the branches under it. 2.1.353: Opus 4.1 retires on Bedrock on Jan 8, 2027. If you run a gateway, the Jan 5 date is the one to act on."
+    "n": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 (Dec 21): same prices, new structured-output and thinking behavior, Enterprise opt-out date Jan 5",
+    "d": "From Anthropic's own changelog page plus search-result summaries. Both models are generally available on paid plans, with Sonnet 5.6 on the Free plan, and on AWS, Google Cloud and Microsoft Foundry; model IDs are claude-opus-5-6 and claude-sonnet-5-6, and 1M context is per Claude Code's changelog. Developer-platform changes that can break integrations: structured outputs no longer guarantee a schema match, thinking summaries no longer stream, and thinking is always on in Sonnet 5.6. Enterprise access is off by default and, on January 5, access and defaults update from current settings unless an owner opts out first. Press coverage reports unchanged pricing and a safety hold on Opus 5.6 with redirects to older models for blocked requests, and a classifier that blocks outside research on LLM pretraining; I did not find those on Anthropic's page, so treat them as unconfirmed. If you pin models in CI or run structured outputs, check both changes before upgrading.",
+    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
   },
   {
-    "n": "Anthropic's \"Unhobbling Agent Harnesses\" playbook: strip scaffolding the new models do not need, with numbers from a toy benchmark",
-    "d": "Via InfoQ's summary of Anthropic's post; I did not open the original. Reported cost increases on a toy support-desk benchmark with no accuracy gain: re-verifying after every refund about +23%, a reviewer on every tool call about +89%, a mandatory specialist about +55%, and IMPORTANT or CRITICAL emphasis about +11%. A 6,000-token budget shown as a countdown resolved 41% of late-shift tickets against 100% with a 40,000-token budget. Claude Code removed over 80% of its system prompt for Opus 5 and Fable 5 with no measurable loss on coding evals, and audit commands (/doctor prompt-audit, /claude-api harness-audit) are said to cut cost about 23% on planted anti-patterns. Most figures come from one toy benchmark, and commenters questioned why an empty-folder Claude Code session still grows from about 40k to nearly 80k tokens. This is the opposite pressure from OpenAI's factory in this edition's SYSTEMS section, where structure was added around the agent; the shared answer is to measure which structure still earns its cost."
+    "n": "Claude Code 2.1.354 to 2.1.358 (Dec 21 to 24): 5.6 becomes the default, with breaking changes for pinned setups",
+    "d": "From the Claude Code changelog; 2.1.355 to 2.1.357 list only bug fixes and 2.1.358 only makes Windows auto mode check an rm with an unwritten target in Git Bash. 2.1.354 is the one to read. Breaking: on Sonnet 5.6, CLAUDE_CODE_EXTRA_BODY setting thinking to disabled or between_tools returns an error (pin Sonnet 5.5 or remove it). Saved Opus 5.5 and Sonnet 5.5 picks move to 5.6, effort starts at medium on 5.6 and saved effort and auto-compact settings do not carry over, and self-hosted runners and gateways may need ANTHROPIC_DEFAULT_OPUS_MODEL and ANTHROPIC_DEFAULT_SONNET_MODEL set or sessions can fail or switch models. Also: mcp_tool hooks may run twice instead of blocking unless onFailure is set to block, managed PostToolUse hooks can no longer turn a failed tool call into a success, plugins from npm need npm 7 or later, and the SubagentStop change from 2.1.353 was reverted. Additions include Shift+Up and Down to set effort and a sandbox.filesystem.ask setting.",
+    "url": "https://code.claude.com/docs/en/changelog"
   },
   {
-    "n": "Thinking Machines opens Inkling Interaction in limited preview (Dec 17); Mercor confirms an incident that paused customer projects",
-    "d": "Secondary sources only (The Next Web, Emergent, TechCrunch via search). Inkling Interaction is a real-time voice, video and screen model, reportedly in the Inkling 2 family at about 410B total and 11.6B active parameters (one outlet's figure); a free US web demo allows up to six minutes per session and 15 a day, developer access is limited to design partners and MCP tools are API-only. The benchmark standing rests mainly on the company's own table. Separately, Mercor's CEO confirmed on Dec 17 that a security incident, contained within 24 hours, led some customers to pause projects; reports tie pauses to Google and Anthropic, Mercor has not named customers or said what data was involved, and it is not established that this is connected to Mercor's earlier LiteLLM-linked breach."
-  },
-  {
-    "n": "Hugging Face adds Container Repos for OCI images, and AWS open-sources an Agent Tokenomics Framework",
-    "d": "From InfoQ summaries; I did not open the primary pages. Hugging Face (Dec 9): images served from cr.hf.co on the Xet backend, stored uncompressed so a push uploads only changed chunks; its docs example says a 2 GB layer with a 100 MB change can transfer roughly 100 MB instead of 2 GB, and one engineer reported an SGLang image pulling in 66.5 s against 121.2 s from Docker Hub. Uncompressed layers get different digests and use more storage; --preserve-digests keeps pinned digests but uploads changed layers in full. AWS (Dec 14): a reference implementation for token-cost control on Bedrock AgentCore and Strands, with per-user quotas and a hook that checks the quota before every model call. AWS publishes no savings figures for the sample app, and it is tied to AgentCore and Strands."
+    "n": "Hugging Face adds a local LLM leaderboard with quantized variants; Qwen4-35B-A3B tops trending models",
+    "d": "Secondary source only (LLM Daily, Dec 22 and 23); I did not open Hugging Face. The leaderboard reportedly includes quantized model variants, which is the useful part for anyone choosing a local model under a memory budget, since full-precision rankings do not transfer. Qwen4-35B-A3B is a mixture-of-experts model with image-text input under Apache-2.0 and had 11,117 likes on the trending list; vLLM v0.36.0 added Qwen4 MoE support the same week. Treat the leaderboard's methodology as unverified until you read it, given this edition's BenchJack-style concern that a score can reflect the harness. Not a funding week: LLM Daily reported no funding or M&A for Dec 21 to 23.",
+    "url": "https://buttondown.com/agent-k/archive/llm-daily-december-22-2026/"
   }
 ];
 
 const REPOS = [
   {
-    "n": "Shubhamsaboo/awesome-llm-apps",
-    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-    "d": "148.7k stars, 21.9k forks, Apache-2.0, about 111 stars a day on LLM Daily's Dec 20 list. New to the digest. A large collection of runnable example apps: starter and advanced agents, agent skills, MCP agents, RAG tutorials, LLM apps with memory, plus Google ADK and OpenAI Agents SDK crash courses. Interesting as a map of patterns rather than a dependency; I did not read the code quality of individual examples, so treat the RAG tutorials as starting points to compare against your hybrid-retrieval stack."
+    "n": "microsoft/FreeHand",
+    "url": "https://github.com/microsoft/FreeHand",
+    "d": "14.9k stars, 1.3k forks, MIT, created Nov 17. New to the digest. From the search listing: the bitter lesson applied to agent harnesses, arguing that preset workflows help weaker models but hold frontier ones back, so it keeps a single bash tool. I could not open the README, so I have not seen its evidence. Worth reading beside Databricks' note this edition that its lead agent needed defined roles, and Strands' harness search: three views on how much scaffolding to keep."
   },
   {
-    "n": "OpenBB-finance/OpenBB",
-    "url": "https://github.com/OpenBB-finance/OpenBB",
-    "d": "76.7k stars, 8.0k forks, Apache-2.0. New to the digest, and an established project rather than a new one. An open data platform for analysts, quants and AI agents that exposes financial and economic data through Python, Excel, a workspace, REST and MCP servers. Worth a look as an example of one data layer serving humans and agents through the same interfaces; a separate repo, agents-for-openbb, covers agents in its workspace. The page showed no release information."
+    "n": "Covex-Code/covex-neuron",
+    "url": "https://github.com/Covex-Code/covex-neuron",
+    "d": "3.4k stars, 1.8k forks, Apache-2.0, created Dec 5. New to the digest. Described as a performance-engineered LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM. A fork-to-star ratio that high suggests people are copying it to try it, but I did not open the repo, so I have no benchmark or hardware-support detail. Relevant if you are pricing serving on Trainium rather than GPUs."
   },
   {
-    "n": "CherryHQ/cherry-studio",
-    "url": "https://github.com/CherryHQ/cherry-studio",
-    "d": "54.6k stars, 5.4k forks, AGPL-3.0 for the community edition with a commercial exemption by contact. New to the digest. A desktop AI workspace for Windows, macOS and Linux with agents that have their own instructions, models and tool permissions, Skills and MCP server support, scheduled tasks and messaging-platform channels. The licence matters if you plan to embed it; no release was listed on the page."
+    "n": "StanislavV01/pdfctx",
+    "url": "https://github.com/StanislavV01/pdfctx",
+    "flag": "retrieval",
+    "d": "1.2k stars, MIT, created Nov 27, 16 forks. New to the digest. Document retrieval for agents over PDF, Word, PowerPoint and HTML, with a local MCP server; the description claims the same FinanceBench accuracy as PageIndex (97%) with no LLM at indexing time. That is the repo's own claim from the search listing and I could not check it, so treat it as a candidate to benchmark against your own index, not a result."
   },
   {
-    "n": "anthropics/knowledge-work-plugins",
-    "url": "https://github.com/anthropics/knowledge-work-plugins",
-    "d": "38.5k stars, 4.3k forks, Apache-2.0, 1,171 commits. New to the digest. Eleven Anthropic-built plugins for Claude Cowork (sales, legal, finance, data, enterprise search, customer support and others), each a manifest plus a .mcp.json for tool connections, slash commands and skills; installable in Claude Code with claude plugin marketplace add. A good template for how a plugin bundles MCP connections with domain skills. The README says pull requests here are not actively maintained, and third-party plugins go through the directory instead."
+    "n": "mirabase/mirabase",
+    "url": "https://github.com/mirabase/mirabase",
+    "d": "1.8k stars, 132 forks, Apache-2.0, created Dec 7. New to the digest. An open-source memory and context system for agents: files in, context out, with versioned files, searchable knowledge and long-term memory compiled into context. From the search listing only; I did not open the README, so I do not know the retrieval method or any numbers. Compare with claude-mem, which appeared in an earlier edition."
   }
 ];
 
@@ -5467,7 +5682,7 @@ const FIELDS = [
   {k: "takeaway",     l: "Architectural takeaway", cls: "field-take"}
 ];
 
-const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026", 21: "Sun, Dec 13, 2026", 22: "Sun, Dec 20, 2026"};
+const EDITION_DATES = {7: "Wed, Sep 16, 2026", 8: "Sun, Sep 20, 2026", 9: "Wed, Sep 23, 2026", 10: "Sun, Sep 27, 2026", 11: "Sun, Oct 04, 2026", 12: "Sun, Oct 18, 2026", 13: "Sun, Oct 25, 2026", 14: "Sun, Oct 25, 2026", 15: "Wed, Oct 28, 2026", 16: "Sun, Nov 01, 2026", 17: "Wed, Nov 04, 2026", 18: "Thu, Nov 12, 2026", 19: "Sun, Nov 22, 2026", 20: "Sun, Nov 29, 2026", 21: "Sun, Dec 13, 2026", 22: "Sun, Dec 20, 2026", 23: "Sun, Dec 27, 2026"};
 
 BRIEFS.forEach(b => { if (!b.edition) b.edition = CURRENT_EDITION; });
 
